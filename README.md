@@ -27,6 +27,8 @@ python3 -m http.server 8000 --directory dist
 
 联想卡可加入复习，翻开答案后按回忆结果安排下次练习。
 
+课内和复习卡上都可以打开「跟写面板」。用鼠标、手指或触控笔沿着范字写，再隐藏范字回忆。小测和未揭晓答案的步骤提供空白的三行手写区。最近 20 页手写保存在当前浏览器。
+
 ## 修改项目
 
 该项目使用 HTML、CSS 和原生 JavaScript，打开即可运行。
@@ -34,6 +36,7 @@ python3 -m http.server 8000 --directory dist
 - [音标课程](dist/phonics.js) 包含口形提示、实物联想、例词和听辨题。
 - [词汇、短句和对话](dist/course.js) 包含学习卡、情景任务和示范回答。
 - [应用逻辑](dist/app.js) 负责学习流程、复习、录音回放和进度保存。
+- [跟写面板](dist/writing-pad.js) 负责范字、书写轨迹和本地保存。
 - [样式](dist/style.css) 和 [入口页面](dist/index.html) 定义界面。
 
 ## 项目来源与许可

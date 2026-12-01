@@ -12,8 +12,25 @@
 <a class="brand" href="#home" aria-label="声芽英语首页"><span class="mark" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M10 25c-6-5-4-15 5-18 9-3 19 1 21 10 2 10-8 17-19 14l-7 4z" fill="#d8ecac"/><path d="M15 22v-4m5 8V14m5 10v-7m5 3v-2" stroke="#1b5039" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>声芽英语</span></a>
 <nav aria-label="主导航" id="nav"></nav><button class="profile" data-action="progress" aria-label="查看我的学习进度"><span data-icon="sprout"></span></button>
 </div></header>
-<main id="main" tabindex="-1"></main>
+<main id="main" tabindex="-1">
+  <div id="main-content"></div>
+  <aside id="writing-panel" class="panel writing-panel" aria-labelledby="writing-title" hidden>
+    <div class="writing-header">
+      <h2 id="writing-title" tabindex="-1">跟写面板</h2>
+      <button type="button" class="iconBtn writing-close" aria-label="关闭跟写面板">×</button>
+    </div>
+    <p class="writing-hint"></p>
+    <div class="writing-examples" hidden></div>
+    <div class="writing-toolbar">
+      <button type="button" class="soft writing-guide" aria-pressed="false" hidden>范字</button>
+      <button type="button" class="secondary writing-undo" disabled>撤销</button>
+      <button type="button" class="secondary writing-clear" disabled>清空</button>
+    </div>
+    <canvas class="writing-board" role="img" aria-label="三行手写区，可用鼠标、手指或触控笔书写">手写区需要支持画布的浏览器。</canvas>
+    <p class="writing-status sub" role="status"></p>
+  </aside>
+</main>
 <footer><span>声芽英语 <i>SoundSprout</i></span><button data-action="sources">开源项目与素材</button></footer>
 <dialog id="modal"><div class="dialogTop"><h2 id="dialogTitle"></h2><button class="iconBtn" data-action="close" aria-label="关闭">×</button></div><div id="dialogBody"></div></dialog><div role="status" aria-live="polite" id="toast"></div>
-<script src="icons.js"></script><script src="phonics.js"></script><script src="course.js"></script><script src="app.js"></script>
+<script src="icons.js"></script><script src="phonics.js"></script><script src="course.js"></script><script src="writing-pad.js"></script><script src="app.js"></script>
 </body></html>
