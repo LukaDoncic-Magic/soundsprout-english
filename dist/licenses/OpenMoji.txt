@@ -1,0 +1,8 @@
+All mnemonic graphics in art/objects were designed by OpenMoji, the open-source
+emoji and icon project (HfG Schwäbisch Gmünd, Benedikt Groß, Daniel Utz, students
+and contributors). The graphics are licensed under CC BY-SA 4.0.
+https://openmoji.org/
+https://github.com/hfg-gmuend/openmoji
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+The SVG assets were selected from the @iconify-json/openmoji 1.2.34 distribution
+and packaged as individual files. The underlying artwork is unchanged.

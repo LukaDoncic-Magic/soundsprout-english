@@ -1,0 +1,59 @@
+音标与例词资源
+
+例词的美式词典音标由 CMUdict 的 ARPAbet 数据转换为教学用 IPA，保留轻重音和 r 音色的区别。
+原项目 https://github.com/cmusphinx/cmudict
+词典分发版 https://github.com/words/cmu-pronouncing-dictionary （npm 3.0.0）
+相关许可见 CMUdict-LICENSE.txt 和 cmu-pronouncing-dictionary-ISC.txt。
+
+标注为 Ruben Schachtenhaufen 的 IPA 示范来自作者本人录制的音档。部分辅音附带元音演示发音位置。
+https://github.com/NewDanishPhonetics/IPA-sound-files/tree/81c8086257d84f5e434790603bb39b901df8143c
+CC0 1.0 Universal，许可见 IPA-recordings-CC0.txt。
+
+标注为 meSpeak 的音标示范由 meSpeak 2.0.2（en-us）生成。/ɹ/、/tʃ/、/dʒ/ 后接弱元音以便听清开头。
+生成工具 https://github.com/mikolalysenko/mespeak （软件包仅用于制作音频）
+全部美式例词音频由 Piper en_US-ljspeech-medium 合成。
+https://github.com/OHF-Voice/piper1-gpl
+https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium
+
+音标	例词	CMU 原始条目	教学音标	音标示范来源
+i	sheep	SH IY1 P	ʃip	Ruben Schachtenhaufen (CC0): i.wav
+ɪ	ship	SH IH1 P	ʃɪp	meSpeak 2.0.2, en-us
+ɛ	bed	B EH1 D	bɛd	Ruben Schachtenhaufen (CC0): ɛ.wav
+æ	cat	K AE1 T	kæt	Ruben Schachtenhaufen (CC0): æ.wav
+ʌ	cup	K AH1 P	kʌp	Ruben Schachtenhaufen (CC0): ʌ.wav
+ə	sofa	S OW1 F AH0	ˈsoʊfə	meSpeak 2.0.2, en-us
+ɑ	sock	S AA1 K	sɑk	Ruben Schachtenhaufen (CC0): ɑ.wav
+ɔ	ball	B AO1 L	bɔl	Ruben Schachtenhaufen (CC0): ɔ.wav
+ʊ	book	B UH1 K	bʊk	meSpeak 2.0.2, en-us
+u	boot	B UW1 T	but	Ruben Schachtenhaufen (CC0): u.wav
+eɪ	cake	K EY1 K	keɪk	meSpeak 2.0.2, en-us
+aɪ	kite	K AY1 T	kaɪt	meSpeak 2.0.2, en-us
+ɔɪ	coin	K OY1 N	kɔɪn	meSpeak 2.0.2, en-us
+oʊ	boat	B OW1 T	boʊt	meSpeak 2.0.2, en-us
+aʊ	cow	K AW1	kaʊ	meSpeak 2.0.2, en-us
+ɝ	bird	B ER1 D	bɝd	meSpeak 2.0.2, en-us
+ɚ	tiger	T AY1 G ER0	ˈtaɪɡɚ	meSpeak 2.0.2, en-us
+ɹ	ring	R IH1 NG	ɹɪŋ	meSpeak 2.0.2, en-us
+l	lamp	L AE1 M P	læmp	Ruben Schachtenhaufen (CC0): l.wav
+p	pen	P EH1 N	pɛn	Ruben Schachtenhaufen (CC0): pʰ.wav
+b	bag	B AE1 G	bæɡ	Ruben Schachtenhaufen (CC0): b.wav
+t	tea	T IY1	ti	Ruben Schachtenhaufen (CC0): tʰ.wav
+d	door	D AO1 R	dɔɹ	Ruben Schachtenhaufen (CC0): d.wav
+k	key	K IY1	ki	Ruben Schachtenhaufen (CC0): kʰ.wav
+ɡ	goat	G OW1 T	ɡoʊt	Ruben Schachtenhaufen (CC0): g.wav
+f	fish	F IH1 SH	fɪʃ	Ruben Schachtenhaufen (CC0): f.wav
+v	van	V AE1 N	væn	Ruben Schachtenhaufen (CC0): v.wav
+θ	thumb	TH AH1 M	θʌm	Ruben Schachtenhaufen (CC0): θ.wav
+ð	feather	F EH1 DH ER0	ˈfɛðɚ	Ruben Schachtenhaufen (CC0): ð.wav
+s	sun	S AH1 N	sʌn	Ruben Schachtenhaufen (CC0): s.wav
+z	zip	Z IH1 P	zɪp	Ruben Schachtenhaufen (CC0): z.wav
+ʃ	shoe	SH UW1	ʃu	Ruben Schachtenhaufen (CC0): ʃ.wav
+ʒ	treasure	T R EH1 ZH ER0	ˈtɹɛʒɚ	Ruben Schachtenhaufen (CC0): ʒ.wav
+tʃ	chair	CH EH1 R	tʃɛɹ	meSpeak 2.0.2, en-us
+dʒ	jam	JH AE1 M	dʒæm	meSpeak 2.0.2, en-us
+m	moon	M UW1 N	mun	Ruben Schachtenhaufen (CC0): m.wav
+n	net	N EH1 T	nɛt	Ruben Schachtenhaufen (CC0): n.wav
+ŋ	king	K IH1 NG	kɪŋ	Ruben Schachtenhaufen (CC0): ŋ.wav
+h	hat	HH AE1 T	hæt	Ruben Schachtenhaufen (CC0): h.wav
+w	web	W EH1 B	wɛb	Ruben Schachtenhaufen (CC0): w.wav
+j	yarn	Y AA1 R N	jɑɹn	Ruben Schachtenhaufen (CC0): j.wav

@@ -1,0 +1,13 @@
+课程词句音频
+
+这些音频根据本软件编写的英文词句在本地预先合成。使用 Piper 与 en_US-ljspeech-medium 美式英语声音，单声道 WAV，采样率 22,050 Hz。
+
+Piper 项目
+https://github.com/OHF-Voice/piper1-gpl
+
+声音模型与来源
+https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium
+https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD
+
+模型卡列出的训练语料为公共领域的 LJ Speech Dataset。
+https://keithito.com/LJ-Speech-Dataset/

@@ -1,0 +1,330 @@
+声芽英语 · 开源资源与许可
+
+学习流程参考
+Qwerty Learner — 发音、音标和默写
+https://github.com/RealKai42/qwerty-learner
+Enjoy — 逐句跟读和录音回放
+https://github.com/ZuodaoTech/everyone-can-use-english
+课程、联想提示与练习界面为独立实现。
+
+素材许可
+
+
+OpenMoji.txt
+
+All mnemonic graphics in art/objects were designed by OpenMoji, the open-source
+emoji and icon project (HfG Schwäbisch Gmünd, Benedikt Groß, Daniel Utz, students
+and contributors). The graphics are licensed under CC BY-SA 4.0.
+https://openmoji.org/
+https://github.com/hfg-gmuend/openmoji
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+The SVG assets were selected from the @iconify-json/openmoji 1.2.34 distribution
+and packaged as individual files. The underlying artwork is unchanged.
+
+
+Lucide-LICENSE.txt
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Phonics-sources.txt
+
+音标与例词资源
+
+例词的美式词典音标由 CMUdict 的 ARPAbet 数据转换为教学用 IPA，保留轻重音和 r 音色的区别。
+原项目 https://github.com/cmusphinx/cmudict
+词典分发版 https://github.com/words/cmu-pronouncing-dictionary （npm 3.0.0）
+相关许可见 CMUdict-LICENSE.txt 和 cmu-pronouncing-dictionary-ISC.txt。
+
+标注为 Ruben Schachtenhaufen 的 IPA 示范来自作者本人录制的音档。部分辅音附带元音演示发音位置。
+https://github.com/NewDanishPhonetics/IPA-sound-files/tree/81c8086257d84f5e434790603bb39b901df8143c
+CC0 1.0 Universal，许可见 IPA-recordings-CC0.txt。
+
+标注为 meSpeak 的音标示范由 meSpeak 2.0.2（en-us）生成。/ɹ/、/tʃ/、/dʒ/ 后接弱元音以便听清开头。
+生成工具 https://github.com/mikolalysenko/mespeak （软件包仅用于制作音频）
+全部美式例词音频由 Piper en_US-ljspeech-medium 合成。
+https://github.com/OHF-Voice/piper1-gpl
+https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium
+
+音标	例词	CMU 原始条目	教学音标	音标示范来源
+i	sheep	SH IY1 P	ʃip	Ruben Schachtenhaufen (CC0): i.wav
+ɪ	ship	SH IH1 P	ʃɪp	meSpeak 2.0.2, en-us
+ɛ	bed	B EH1 D	bɛd	Ruben Schachtenhaufen (CC0): ɛ.wav
+æ	cat	K AE1 T	kæt	Ruben Schachtenhaufen (CC0): æ.wav
+ʌ	cup	K AH1 P	kʌp	Ruben Schachtenhaufen (CC0): ʌ.wav
+ə	sofa	S OW1 F AH0	ˈsoʊfə	meSpeak 2.0.2, en-us
+ɑ	sock	S AA1 K	sɑk	Ruben Schachtenhaufen (CC0): ɑ.wav
+ɔ	ball	B AO1 L	bɔl	Ruben Schachtenhaufen (CC0): ɔ.wav
+ʊ	book	B UH1 K	bʊk	meSpeak 2.0.2, en-us
+u	boot	B UW1 T	but	Ruben Schachtenhaufen (CC0): u.wav
+eɪ	cake	K EY1 K	keɪk	meSpeak 2.0.2, en-us
+aɪ	kite	K AY1 T	kaɪt	meSpeak 2.0.2, en-us
+ɔɪ	coin	K OY1 N	kɔɪn	meSpeak 2.0.2, en-us
+oʊ	boat	B OW1 T	boʊt	meSpeak 2.0.2, en-us
+aʊ	cow	K AW1	kaʊ	meSpeak 2.0.2, en-us
+ɝ	bird	B ER1 D	bɝd	meSpeak 2.0.2, en-us
+ɚ	tiger	T AY1 G ER0	ˈtaɪɡɚ	meSpeak 2.0.2, en-us
+ɹ	ring	R IH1 NG	ɹɪŋ	meSpeak 2.0.2, en-us
+l	lamp	L AE1 M P	læmp	Ruben Schachtenhaufen (CC0): l.wav
+p	pen	P EH1 N	pɛn	Ruben Schachtenhaufen (CC0): pʰ.wav
+b	bag	B AE1 G	bæɡ	Ruben Schachtenhaufen (CC0): b.wav
+t	tea	T IY1	ti	Ruben Schachtenhaufen (CC0): tʰ.wav
+d	door	D AO1 R	dɔɹ	Ruben Schachtenhaufen (CC0): d.wav
+k	key	K IY1	ki	Ruben Schachtenhaufen (CC0): kʰ.wav
+ɡ	goat	G OW1 T	ɡoʊt	Ruben Schachtenhaufen (CC0): g.wav
+f	fish	F IH1 SH	fɪʃ	Ruben Schachtenhaufen (CC0): f.wav
+v	van	V AE1 N	væn	Ruben Schachtenhaufen (CC0): v.wav
+θ	thumb	TH AH1 M	θʌm	Ruben Schachtenhaufen (CC0): θ.wav
+ð	feather	F EH1 DH ER0	ˈfɛðɚ	Ruben Schachtenhaufen (CC0): ð.wav
+s	sun	S AH1 N	sʌn	Ruben Schachtenhaufen (CC0): s.wav
+z	zip	Z IH1 P	zɪp	Ruben Schachtenhaufen (CC0): z.wav
+ʃ	shoe	SH UW1	ʃu	Ruben Schachtenhaufen (CC0): ʃ.wav
+ʒ	treasure	T R EH1 ZH ER0	ˈtɹɛʒɚ	Ruben Schachtenhaufen (CC0): ʒ.wav
+tʃ	chair	CH EH1 R	tʃɛɹ	meSpeak 2.0.2, en-us
+dʒ	jam	JH AE1 M	dʒæm	meSpeak 2.0.2, en-us
+m	moon	M UW1 N	mun	Ruben Schachtenhaufen (CC0): m.wav
+n	net	N EH1 T	nɛt	Ruben Schachtenhaufen (CC0): n.wav
+ŋ	king	K IH1 NG	kɪŋ	Ruben Schachtenhaufen (CC0): ŋ.wav
+h	hat	HH AE1 T	hæt	Ruben Schachtenhaufen (CC0): h.wav
+w	web	W EH1 B	wɛb	Ruben Schachtenhaufen (CC0): w.wav
+j	yarn	Y AA1 R N	jɑɹn	Ruben Schachtenhaufen (CC0): j.wav
+
+
+CMUdict-LICENSE.txt
+
+Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+   The contents of this file are deemed to be source code.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in
+   the documentation and/or other materials provided with the
+   distribution.
+
+This work was supported in part by funding from the Defense Advanced
+Research Projects Agency, the Office of Naval Research and the National
+Science Foundation of the United States of America, and by member
+companies of the Carnegie Mellon Sphinx Speech Consortium. We acknowledge
+the contributions of many volunteers to the expansion and improvement of
+this dictionary.
+
+THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY ``AS IS'' AND
+ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY
+NOR ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+cmu-pronouncing-dictionary-ISC.txt
+
+ISC License
+
+Copyright (c) 2015 Zeke Sikelianos <zeke@sikelianos.com>
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+IPA-recordings-CC0.txt
+
+Creative Commons Legal Code
+
+CC0 1.0 Universal
+
+    CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE
+    LEGAL SERVICES. DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN
+    ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS
+    INFORMATION ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES
+    REGARDING THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS
+    PROVIDED HEREUNDER, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM
+    THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED
+    HEREUNDER.
+
+Statement of Purpose
+
+The laws of most jurisdictions throughout the world automatically confer
+exclusive Copyright and Related Rights (defined below) upon the creator
+and subsequent owner(s) (each and all, an "owner") of an original work of
+authorship and/or a database (each, a "Work").
+
+Certain owners wish to permanently relinquish those rights to a Work for
+the purpose of contributing to a commons of creative, cultural and
+scientific works ("Commons") that the public can reliably and without fear
+of later claims of infringement build upon, modify, incorporate in other
+works, reuse and redistribute as freely as possible in any form whatsoever
+and for any purposes, including without limitation commercial purposes.
+These owners may contribute to the Commons to promote the ideal of a free
+culture and the further production of creative, cultural and scientific
+works, or to gain reputation or greater distribution for their Work in
+part through the use and efforts of others.
+
+For these and/or other purposes and motivations, and without any
+expectation of additional consideration or compensation, the person
+associating CC0 with a Work (the "Affirmer"), to the extent that he or she
+is an owner of Copyright and Related Rights in the Work, voluntarily
+elects to apply CC0 to the Work and publicly distribute the Work under its
+terms, with knowledge of his or her Copyright and Related Rights in the
+Work and the meaning and intended legal effect of CC0 on those rights.
+
+1. Copyright and Related Rights. A Work made available under CC0 may be
+protected by copyright and related or neighboring rights ("Copyright and
+Related Rights"). Copyright and Related Rights include, but are not
+limited to, the following:
+
+  i. the right to reproduce, adapt, distribute, perform, display,
+     communicate, and translate a Work;
+ ii. moral rights retained by the original author(s) and/or performer(s);
+iii. publicity and privacy rights pertaining to a person's image or
+     likeness depicted in a Work;
+ iv. rights protecting against unfair competition in regards to a Work,
+     subject to the limitations in paragraph 4(a), below;
+  v. rights protecting the extraction, dissemination, use and reuse of data
+     in a Work;
+ vi. database rights (such as those arising under Directive 96/9/EC of the
+     European Parliament and of the Council of 11 March 1996 on the legal
+     protection of databases, and under any national implementation
+     thereof, including any amended or successor version of such
+     directive); and
+vii. other similar, equivalent or corresponding rights throughout the
+     world based on applicable law or treaty, and any national
+     implementations thereof.
+
+2. Waiver. To the greatest extent permitted by, but not in contravention
+of, applicable law, Affirmer hereby overtly, fully, permanently,
+irrevocably and unconditionally waives, abandons, and surrenders all of
+Affirmer's Copyright and Related Rights and associated claims and causes
+of action, whether now known or unknown (including existing as well as
+future claims and causes of action), in the Work (i) in all territories
+worldwide, (ii) for the maximum duration provided by applicable law or
+treaty (including future time extensions), (iii) in any current or future
+medium and for any number of copies, and (iv) for any purpose whatsoever,
+including without limitation commercial, advertising or promotional
+purposes (the "Waiver"). Affirmer makes the Waiver for the benefit of each
+member of the public at large and to the detriment of Affirmer's heirs and
+successors, fully intending that such Waiver shall not be subject to
+revocation, rescission, cancellation, termination, or any other legal or
+equitable action to disrupt the quiet enjoyment of the Work by the public
+as contemplated by Affirmer's express Statement of Purpose.
+
+3. Public License Fallback. Should any part of the Waiver for any reason
+be judged legally invalid or ineffective under applicable law, then the
+Waiver shall be preserved to the maximum extent permitted taking into
+account Affirmer's express Statement of Purpose. In addition, to the
+extent the Waiver is so judged Affirmer hereby grants to each affected
+person a royalty-free, non transferable, non sublicensable, non exclusive,
+irrevocable and unconditional license to exercise Affirmer's Copyright and
+Related Rights in the Work (i) in all territories worldwide, (ii) for the
+maximum duration provided by applicable law or treaty (including future
+time extensions), (iii) in any current or future medium and for any number
+of copies, and (iv) for any purpose whatsoever, including without
+limitation commercial, advertising or promotional purposes (the
+"License"). The License shall be deemed effective as of the date CC0 was
+applied by Affirmer to the Work. Should any part of the License for any
+reason be judged legally invalid or ineffective under applicable law, such
+partial invalidity or ineffectiveness shall not invalidate the remainder
+of the License, and in such case Affirmer hereby affirms that he or she
+will not (i) exercise any of his or her remaining Copyright and Related
+Rights in the Work or (ii) assert any associated claims and causes of
+action with respect to the Work, in either case contrary to Affirmer's
+express Statement of Purpose.
+
+4. Limitations and Disclaimers.
+
+ a. No trademark or patent rights held by Affirmer are waived, abandoned,
+    surrendered, licensed or otherwise affected by this document.
+ b. Affirmer offers the Work as-is and makes no representations or
+    warranties of any kind concerning the Work, express, implied,
+    statutory or otherwise, including without limitation warranties of
+    title, merchantability, fitness for a particular purpose, non
+    infringement, or the absence of latent or other defects, accuracy, or
+    the present or absence of errors, whether or not discoverable, all to
+    the greatest extent permissible under applicable law.
+ c. Affirmer disclaims responsibility for clearing rights of other persons
+    that may apply to the Work or any use thereof, including without
+    limitation any person's Copyright and Related Rights in the Work.
+    Further, Affirmer disclaims responsibility for obtaining any necessary
+    consents, permissions or other rights required for any use of the
+    Work.
+ d. Affirmer understands and acknowledges that Creative Commons is not a
+    party to this document and has no duty or obligation with respect to
+    this CC0 or use of the Work.
+
+
+SOURCES.txt
+
+课程词句音频
+
+这些音频根据本软件编写的英文词句在本地预先合成。使用 Piper 与 en_US-ljspeech-medium 美式英语声音，单声道 WAV，采样率 22,050 Hz。
+
+Piper 项目
+https://github.com/OHF-Voice/piper1-gpl
+
+声音模型与来源
+https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium
+https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD
+
+模型卡列出的训练语料为公共领域的 LJ Speech Dataset。
+https://keithito.com/LJ-Speech-Dataset/
