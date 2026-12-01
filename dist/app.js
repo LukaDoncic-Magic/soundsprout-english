@@ -81,9 +81,48 @@ function talk(l,i){const t=l.turns[i];return '<div class="learnTop">角色扮演
  (turnExample?'<div class="cueBox"><strong>一种自然的回答</strong><p lang="en">'+esc(t.model)+'</p>'+audioButton(t.modelAudio,'听回答','link',t.model)+'<div class="detailText">也可以说 '+t.alternatives.map(esc).join(' / ')+'</div></div>':'')+
  (turnAnswered?'<p class="feedback">对照场景目标和示范，听听自己有没有把意思说清楚。</p>':'')
 }
+function writingToggle() {
+ return '<button type="button" class="secondary writing-toggle" data-writing-toggle aria-controls="writing-panel" aria-expanded="false"><span aria-hidden="true">✎</span> 跟写面板</button>';
+}
+function writingExample(card) {
+ if (card.symbol) return {key:'symbol',label:'音标',text:card.symbol};
+ return {key:'word',label:card.stage==='words'?'单词':'短句',text:card.en};
+}
+function writingExercise(page, lesson) {
+ if (page === 'cards' && cards[reviewKey]) {
+  return {
+   id:'review/'+reviewKey,
+   examples:face?[writingExample(cards[reviewKey])]:[],
+   hint:face?'对照答案，把刚才想起的内容再写一遍。':'先看画面，试着把想起的内容写下来。'
+  };
+ }
+ if (page !== 'lesson' || !lesson) return null;
+ const step = currentStep(lesson);
+ if (step.type === 'finish') return null;
+ if (step.type === 'quiz') {
+  return {id:lesson.id+'/quiz',examples:[],hint:'听题或看提示，在这里写下你的想法。'};
+ }
+ if (step.type === 'turn') {
+  return {
+   id:lesson.id+'/turn/'+step.i,
+   examples:turnExample?[{key:'reply',label:'示范回答',text:lesson.turns[step.i].model}]:[],
+   hint:turnExample?'对照示范，也可以写下自己的说法。':'先想象场景，再把你想说的话写下来。'
+  };
+ }
+ const card = cards[keyFor(lesson,step.i)];
+ const learning = step.type === 'card';
+ const examples = learning || face || passed ? [writingExample(card)] : [];
+ if (learning && card.symbol) examples.push({key:'word',label:'例词',text:card.en});
+ return {
+  id:card.key+'/'+step.type,
+  examples,
+  showGuide:learning,
+  hint:learning?'沿着浅色范字写一遍，再试试关掉范字独立写。':'凭画面或声音回忆，写下你想到的内容。'
+ };
+}
 function study(l){const all=steps(l),idx=Math.min(Number(state.sessions[l.id])||0,all.length-1),st=all[idx];
  const done=st.type==='finish';const canContinue=st.type==='card'||(st.type==='recall'&&(passed||(!l.cards[st.i].symbol&&l.stage!=='words'&&face)))||(st.type==='quiz'&&passed)||(st.type==='turn'&&turnAnswered);
- return '<div class="narrow"><a class="back" href="#'+(l.stage==='talk'?'talk':'route/'+l.stage)+'">'+icon('chevron-left')+' 返回'+(l.stage==='talk'?'情景对话':'学习路线')+'</a><div class="lessonTitle">'+badge(l.stage)+'<div><div class="tag">'+stages[l.stage].name+'</div><h1>'+esc(l.title)+'</h1></div></div><div class="stepHeader"><div class="spread"><span class="sub">'+sectionTitle(st.type)+'</span><span class="sub">'+(done?'已完成':('步骤 '+(idx+1)+' / '+(all.length-1)))+'</span></div><div class="meter"><span style="width:'+Math.round(idx/(all.length-1)*100)+'%"></span></div></div><article class="panel learnCard">'+
+ return '<div class="narrow"><a class="back" href="#'+(l.stage==='talk'?'talk':'route/'+l.stage)+'">'+icon('chevron-left')+' 返回'+(l.stage==='talk'?'情景对话':'学习路线')+'</a><div class="lessonTitle">'+badge(l.stage)+'<div><div class="tag">'+stages[l.stage].name+'</div><h1>'+esc(l.title)+'</h1></div></div><div class="stepHeader"><div class="spread"><span class="sub">'+sectionTitle(st.type)+'</span><div class="stepActions"><span class="sub">'+(done?'已完成':('步骤 '+(idx+1)+' / '+(all.length-1)))+'</span>'+(done?'':writingToggle())+'</div></div><div class="meter"><span style="width:'+Math.round(idx/(all.length-1)*100)+'%"></span></div></div><article class="panel learnCard">'+
  (done?'<div class="recallScene"><span class="roundSymbol sound" style="margin:auto">'+icon('check')+'</span><h2 class="question">学完了「'+esc(l.title)+'」</h2><p>本课的 '+l.cards.length+' 张联想卡已放入复习。下次先凭画面回忆，再听一遍。</p></div>':st.type==='card'?studyCard(l,st.i):st.type==='recall'?recall(l,st.i):st.type==='quiz'?quiz(l):talk(l,st.i))+'</article><div class="lessonFoot">'+
  (done?'<a class="secondary" href="#cards/saved">复习联想卡</a>'+ (lessons.indexOf(l)<lessons.length-1?btn('学习下一课','start','primary','data-id="'+lessons[lessons.indexOf(l)+1].id+'"'):'<a class="primary" href="#home">返回首页</a>'):btn(idx?'上一步':'返回课程','prev','secondary')+btn(st.type==='card'?'试着回忆':idx===all.length-2?'完成本课':'下一步','next','primary',canContinue?'':'disabled'))+'</div></div>'
 }
@@ -92,7 +131,7 @@ function reviewPool(filter){return Object.values(cards).filter(c=>filter==='save
 function review(filter='all'){
  const pool=reviewPool(filter);reviewIdx=Math.min(Math.max(reviewIdx,0),Math.max(0,pool.length-1));const c=pool[reviewIdx];reviewKey=c?.key||'';
  const filters=[['all','全部'],['due','到期复习'],['saved','我的复习'],...Object.entries(stages).map(([k,v])=>[k,v.name])];
- const body=c?'<div class="reviewCenter"><article class="panel learnCard"><div class="learnTop"><span class="tag">'+stages[c.stage].name+'</span><span>'+ (reviewIdx+1)+' / '+pool.length+'</span></div><div class="recallScene">'+object(c)+'</div><h2>'+esc(face?(c.symbol?'/'+c.symbol+'/ · '+c.en:c.en):(c.symbol?'从画面想起音标':'从画面想起英语'))+'</h2><div class="cueBox"><strong>'+ (face?'联想与发音':'记忆线索')+'</strong><p>'+esc(face?(c.anchor||c.cue):mnemonic(c))+'</p></div>'+noteView(c.key)+
+ const body=c?'<div class="reviewCenter"><article class="panel learnCard"><div class="learnTop"><span class="tag">'+stages[c.stage].name+'</span><div class="stepActions"><span>'+ (reviewIdx+1)+' / '+pool.length+'</span>'+writingToggle()+'</div></div><div class="recallScene">'+object(c)+'</div><h2>'+esc(face?(c.symbol?'/'+c.symbol+'/ · '+c.en:c.en):(c.symbol?'从画面想起音标':'从画面想起英语'))+'</h2><div class="cueBox"><strong>'+ (face?'联想与发音':'记忆线索')+'</strong><p>'+esc(face?(c.anchor||c.cue):mnemonic(c))+'</p></div>'+noteView(c.key)+
  (face?'<p>'+esc(c.zh)+'　'+esc(c.ipa?'/'+c.ipa+'/':'')+'</p><div class="controls">'+(c.soundAudio?audioButton(c.soundAudio,'听音标示范','soft'):'')+audioButton(c.audio,'听示范','soft',c.en)+'</div><div class="controls">'+btn('还没记住','rate','secondary','data-level="again"')+btn('想起来了','rate','primary','data-level="good"')+'</div>':btn('想好了，看答案','flip','primary'))+'</article><div class="lessonFoot">'+btn('上一张','reviewPrev','secondary',reviewIdx?'':'disabled')+btn('下一张','reviewNext','secondary',reviewIdx<pool.length-1?'':'disabled')+'</div></div>':
  '<div class="panel blank"><h2>'+ (filter==='due'?'暂时没有到期的卡片':'还没有收藏的卡片')+'</h2><p class="intro">学完一课，或在学习卡上点「加入复习」，就能在这里练习。</p><a class="primary" href="#route/sound">去学音标</a></div>';
  return '<h1>联想卡片</h1><p class="intro">先看画面、做动作，说出你想起的声音或英语，再翻开答案。</p><div class="tabs">'+filters.map(([k,v])=>'<a class="pill '+(filter===k?'on':'')+'" href="#cards/'+k+'">'+v+'</a>').join('')+'</div>'+body
@@ -106,7 +145,8 @@ function render(top=false){
  const [page,arg]=parts();const l=byId[arg];let active=page==='lesson'?(l?.stage==='talk'?'talk':'route'):page||'home';
  if(!navs.some(n=>n[0]===active))active='home';
  $('#nav').innerHTML=navs.map(([id,ic,name])=>'<a class="'+(active===id?'active':'')+'" '+(active===id?'aria-current="page"':'')+' href="#'+id+'">'+icon(ic)+name+'</a>').join('');
- $('#main').innerHTML=page==='lesson'&&l?study(l):page==='route'?route(arg):page==='talk'?route('talk',true):page==='cards'?review(arg||'all'):home();
+ $('#main-content').innerHTML=page==='lesson'&&l?study(l):page==='route'?route(arg):page==='talk'?route('talk',true):page==='cards'?review(arg||'all'):home();
+ window.writingPad.setContext(writingExercise(page,l));
  document.title=($('#main h1')?.textContent||'学习工作台')+' · 声芽英语';
  if(top){window.scrollTo(0,0);$('#main').focus({preventScroll:true})}
  syncRecorder()

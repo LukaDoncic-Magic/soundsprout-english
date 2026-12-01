@@ -6,3 +6,32 @@
 .pill{text-decoration:none}.choices{margin-top:14px}.nextArt{background:#d6e7cc;display:grid;place-items:center}.nextArt .object{width:55%;height:80%}.nextArt .object img{max-height:190px}.hero:has(.nextArt):after{display:none}#spell{margin:16px 0 4px}.learnTop button{font-size:13px}button.link:hover{background:#ffffff80}
 .miniObj .object{width:41px;height:41px}.stageRow:focus-visible{outline-offset:1px}.learnCard .choice:disabled{opacity:.75}.learnCard .choice.correct:disabled{opacity:1}.nextArt .object{font-size:100px}.dialogTop .iconBtn{line-height:1}.learnCard .secondary:hover,.learnCard .soft:hover{filter:brightness(.97)}
 @media(max-width:700px){.learnHero .bigIPA{font-size:38px}.nextArt .object{width:130px;height:130px}}
+
+/* The writing area stays beside the current exercise on wide screens. */
+#main-content{min-width:0}
+#main.writing-open{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);align-items:start;gap:24px}
+.stepActions{display:flex;align-items:center;gap:10px}
+.writing-toggle{padding:6px 11px;min-height:36px;font-size:14px;white-space:nowrap}
+.writing-toggle span{font-size:17px;line-height:1}
+.writing-toggle[aria-expanded="true"]{background:#e6efdf;border-color:#a2ba9a;color:var(--dark)}
+.writing-panel{position:sticky;top:16px;min-width:0;margin-top:36px;padding:20px}
+.writing-panel [hidden]{display:none}
+.writing-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.writing-header .iconBtn{font-size:24px;line-height:1}
+.writing-hint{color:var(--muted);margin:6px 0 14px;font-size:14px}
+.writing-examples,.writing-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.writing-examples .pill[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}
+.writing-toolbar .soft,.writing-toolbar .secondary{min-height:36px;padding:6px 12px;font-size:14px}
+.writing-toolbar .writing-guide[aria-pressed="true"]{background:#dcebd4}
+.writing-board{display:block;width:100%;height:auto;aspect-ratio:1.58;border:1px solid #dedbc5;border-radius:12px;background:#fbf8ea;touch-action:none;cursor:crosshair;user-select:none}
+.writing-status{min-height:1.5em;margin-top:10px}
+@media(max-width:1030px){
+  #main.writing-open{display:block}
+  .writing-panel{position:static;max-width:790px;margin:20px auto 0;scroll-margin-block:12px}
+  .writing-board{max-height:290px}
+}
+@media(max-width:450px){
+  .writing-panel{padding:15px}
+  .stepActions{gap:6px}
+  .writing-toggle{padding-inline:8px;font-size:13px}
+}
