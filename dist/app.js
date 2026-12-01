@@ -90,9 +90,11 @@ function writingExample(card) {
 }
 function writingExercise(page, lesson) {
  if (page === 'cards' && cards[reviewKey]) {
+  const card = cards[reviewKey];
   return {
    id:'review/'+reviewKey,
-   examples:face?[writingExample(cards[reviewKey])]:[],
+   examples:face?[writingExample(card)]:[],
+   ipa:Boolean(card.symbol),
    hint:face?'对照答案，把刚才想起的内容再写一遍。':'先看画面，试着把想起的内容写下来。'
   };
  }
@@ -100,7 +102,7 @@ function writingExercise(page, lesson) {
  const step = currentStep(lesson);
  if (step.type === 'finish') return null;
  if (step.type === 'quiz') {
-  return {id:lesson.id+'/quiz',examples:[],hint:'听题或看提示，在这里写下你的想法。'};
+  return {id:lesson.id+'/quiz',examples:[],ipa:lesson.stage==='sound',hint:'听题或看提示，在这里写下你的想法。'};
  }
  if (step.type === 'turn') {
   return {
@@ -116,8 +118,9 @@ function writingExercise(page, lesson) {
  return {
   id:card.key+'/'+step.type,
   examples,
+  ipa:Boolean(card.symbol),
   showGuide:learning,
-  hint:learning?'沿着浅色范字写一遍，再试试关掉范字独立写。':'凭画面或声音回忆，写下你想到的内容。'
+  hint:learning?'照着范字练一遍，再隐藏范字试着回忆。':'凭画面或声音回忆，写下你想到的内容。'
  };
 }
 function study(l){const all=steps(l),idx=Math.min(Number(state.sessions[l.id])||0,all.length-1),st=all[idx];

@@ -11,22 +11,28 @@
   const undo = panel.querySelector('.writing-undo');
   const clear = panel.querySelector('.writing-clear');
   const status = panel.querySelector('.writing-status');
+  const modeButtons = panel.querySelectorAll('[data-writing-mode]');
+  const keyboard = panel.querySelector('.writing-keyboard');
+  const textInput = panel.querySelector('#writing-text');
+  const textModel = panel.querySelector('.writing-model');
+  const modelValue = textModel.querySelector('strong');
+  const ipaPicker = panel.querySelector('.writing-ipa');
+  const symbolButtons = panel.querySelector('.writing-symbols');
   const board = panel.querySelector('.writing-board');
   const ink = board.getContext('2d');
 
-  const storageKey = 'soundsprout.zh.writing.v1';
   const pageLimit = 20;
   const strokeLimit = 100;
   const pointLimit = 160;
   const coordinateScale = 1000;
   const baselines = [0.28, 0.57, 0.86];
 
-  const pages = new Map();
-  let storageAvailable = true;
+  let mode = 'keyboard';
   let exercise = null;
   let activePage = '';
   let strokes = [];
   let clearedStrokes = [];
+  let clearedText = '';
   let pointerId = null;
   let stroke = null;
   let exampleIndex = 0;
@@ -34,39 +40,65 @@
   let panelOpen = false;
   let frame = 0;
 
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (Array.isArray(saved)) {
-      for (const entry of saved.slice(-pageLimit)) {
-        if (!Array.isArray(entry) || typeof entry[0] !== 'string' || !Array.isArray(entry[1])) continue;
-        const valid = entry[1].slice(0, strokeLimit).filter(points =>
-          Array.isArray(points) && points.length >= 2 && points.length <= pointLimit * 2 &&
-          points.length % 2 === 0 && points.every(n => Number.isInteger(n) && n >= 0 && n <= coordinateScale)
-        );
-        if (valid.length) pages.set(entry[0], valid);
+  function draftStore(storageKey, normalize) {
+    const pages = new Map();
+    let available = true;
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (Array.isArray(saved)) {
+        for (const entry of saved.slice(-pageLimit)) {
+          if (!Array.isArray(entry) || typeof entry[0] !== 'string') continue;
+          const draft = normalize(entry[1]);
+          if (draft.length) pages.set(entry[0], draft);
+        }
       }
+    } catch {
+      available = false;
     }
-  } catch {
-    storageAvailable = false;
+
+    return {
+      get available() { return available; },
+      read: page => pages.get(page),
+      save(page, draft) {
+        pages.delete(page);
+        if (draft.length) pages.set(page, draft);
+        if (pages.size > pageLimit) pages.delete(pages.keys().next().value);
+        try {
+          localStorage.setItem(storageKey, JSON.stringify([...pages]));
+          available = true;
+        } catch {
+          available = false;
+        }
+      }
+    };
   }
 
+  const handwritten = draftStore('soundsprout.zh.writing.v1', draft =>
+    Array.isArray(draft) ? draft.slice(0, strokeLimit).filter(points =>
+      Array.isArray(points) && points.length >= 2 && points.length <= pointLimit * 2 &&
+      points.length % 2 === 0 && points.every(n => Number.isInteger(n) && n >= 0 && n <= coordinateScale)
+    ) : []
+  );
+  const typed = draftStore('soundsprout.zh.typing.v1', draft =>
+    typeof draft === 'string' ? draft.slice(0, textInput.maxLength) : ''
+  );
+
   function showStatus(message) {
-    status.textContent = message || (storageAvailable
-      ? '最近 20 页手写保存在此浏览器。'
-      : '此浏览器无法保存手写，当前页面仍可练习。');
+    const store = mode === 'keyboard' ? typed : handwritten;
+    const content = message || (store.available
+      ? '最近 ' + pageLimit + ' 页' + (mode === 'keyboard' ? '键盘练习' : '手写') + '保存在此浏览器。'
+      : '此浏览器无法保存练习，当前页面仍可继续写。');
+    if (status.textContent !== content) status.textContent = content;
   }
 
   function savePage() {
-    pages.delete(activePage);
-    if (strokes.length) pages.set(activePage, strokes);
-    if (pages.size > pageLimit) pages.delete(pages.keys().next().value);
+    handwritten.save(activePage, strokes);
+    showStatus();
+    updateTools();
+  }
 
-    try {
-      localStorage.setItem(storageKey, JSON.stringify([...pages]));
-      storageAvailable = true;
-    } catch {
-      storageAvailable = false;
-    }
+  function saveText() {
+    typed.save(activePage, textInput.value);
     showStatus();
     updateTools();
   }
@@ -77,13 +109,21 @@
 
   function updateTools() {
     const example = currentExample();
+    const usingKeyboard = mode === 'keyboard';
+    const model = example && guideVisible ? example.text : '';
     guide.hidden = !example;
-    guide.setAttribute('aria-pressed', String(Boolean(example && guideVisible)));
+    guide.setAttribute('aria-pressed', String(Boolean(model)));
     guide.textContent = guideVisible ? '隐藏范字' : '显示范字';
     const label = '三行手写区，可用鼠标、手指或触控笔书写';
-    board.setAttribute('aria-label', example && guideVisible ? label + '。范字为 ' + example.text : label);
-    undo.disabled = !strokes.length && !clearedStrokes.length;
-    clear.disabled = !strokes.length;
+    board.setAttribute('aria-label', model ? label + '。范字为 ' + model : label);
+    textModel.hidden = !model;
+    modelValue.textContent = model;
+    undo.textContent = usingKeyboard ? '恢复清空' : '撤销';
+    undo.hidden = usingKeyboard && !clearedText;
+    undo.disabled = usingKeyboard ? !clearedText : !strokes.length && !clearedStrokes.length;
+    clear.disabled = usingKeyboard ? !textInput.value : !strokes.length;
+    ipaPicker.hidden = !exercise?.ipa || example?.key === 'word';
+    if (ipaPicker.hidden) ipaPicker.open = false;
   }
 
   function updateVisibility() {
@@ -99,8 +139,10 @@
       : exercise.id;
     if (key === activePage) return;
     activePage = key;
-    strokes = [...(pages.get(activePage) || [])];
+    strokes = [...(handwritten.read(activePage) || [])];
     clearedStrokes = [];
+    textInput.value = typed.read(activePage) || '';
+    clearedText = '';
     showStatus();
   }
 
@@ -130,6 +172,7 @@
     if (!sameOptions) {
       exampleIndex = 0;
       guideVisible = !sameExercise && next.showGuide;
+      if (!sameExercise) ipaPicker.open = false;
       loadPage();
       renderExamples();
     }
@@ -156,6 +199,7 @@
         }
         updateTools();
         scheduleDraw();
+        if (mode === 'keyboard') textInput.focus({preventScroll:true});
       });
       return button;
     }));
@@ -166,15 +210,15 @@
     panelOpen = nextOpen;
     updateVisibility();
     if (panelOpen) {
-      title.focus({preventScroll:true});
       panel.scrollIntoView({block:'nearest', inline:'nearest'});
+      (mode === 'keyboard' ? textInput : title).focus({preventScroll:true});
     } else {
       document.querySelector('[data-writing-toggle]')?.focus();
     }
   }
 
   function scheduleDraw() {
-    if (panelOpen && !frame) frame = requestAnimationFrame(draw);
+    if (panelOpen && mode === 'handwriting' && !frame) frame = requestAnimationFrame(draw);
   }
 
   function draw() {
@@ -306,7 +350,13 @@
   });
 
   undo.addEventListener('click', () => {
-    if (strokes.length) {
+    if (mode === 'keyboard') {
+      textInput.value = clearedText;
+      clearedText = '';
+      saveText();
+      showStatus('已恢复清空前的输入。');
+      textInput.focus({preventScroll:true});
+    } else if (strokes.length) {
       strokes.pop();
       savePage();
       showStatus('已撤销最后一笔。');
@@ -320,12 +370,61 @@
   });
 
   clear.addEventListener('click', () => {
+    if (mode === 'keyboard') {
+      clearedText = textInput.value;
+      textInput.value = '';
+      saveText();
+      showStatus('已清空。点击「恢复清空」可以找回。');
+      textInput.focus({preventScroll:true});
+      return;
+    }
     clearedStrokes = strokes;
     strokes = [];
     savePage();
     showStatus('已清空。点击「撤销」可以恢复。');
     scheduleDraw();
   });
+
+  textInput.addEventListener('input', () => {
+    clearedText = '';
+    saveText();
+  });
+
+  const ipaSymbols = new Set(window.PHONICS.flatMap(lesson =>
+    lesson.sounds.map(card => card.symbol).filter(symbol => /[^a-z]/i.test(symbol))
+  ));
+  for (const symbol of [...ipaSymbols, '/', 'ˈ', 'ˌ']) {
+    const button = document.createElement('button');
+    button.className = 'secondary writing-symbol';
+    button.type = 'button';
+    button.textContent = symbol;
+    button.addEventListener('click', () => {
+      const {selectionStart, selectionEnd, value, maxLength} = textInput;
+      if (value.length - (selectionEnd - selectionStart) + symbol.length > maxLength) return;
+      textInput.setRangeText(symbol, selectionStart, selectionEnd, 'end');
+      clearedText = '';
+      saveText();
+      textInput.focus({preventScroll:true});
+    });
+    symbolButtons.append(button);
+  }
+
+  for (const button of modeButtons) {
+    button.addEventListener('click', () => {
+      finishStroke();
+      mode = button.dataset.writingMode;
+      const usingKeyboard = mode === 'keyboard';
+      keyboard.hidden = !usingKeyboard;
+      board.hidden = usingKeyboard;
+      for (const option of modeButtons) {
+        option.setAttribute('aria-pressed', String(option === button));
+      }
+      showStatus();
+      updateTools();
+      scheduleDraw();
+      if (usingKeyboard) textInput.focus({preventScroll:true});
+    });
+  }
 
   close.addEventListener('click', () => setOpen(false));
   panel.addEventListener('keydown', event => {

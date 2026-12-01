@@ -19,10 +19,18 @@
 .writing-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .writing-header .iconBtn{font-size:24px;line-height:1}
 .writing-hint{color:var(--muted);margin:6px 0 14px;font-size:14px}
+.writing-modes{display:flex;gap:8px;margin:12px 0}
 .writing-examples,.writing-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.writing-examples .pill[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}
+.writing-examples .pill[aria-pressed="true"],.writing-modes .pill[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}
 .writing-toolbar .soft,.writing-toolbar .secondary{min-height:36px;padding:6px 12px;font-size:14px}
 .writing-toolbar .writing-guide[aria-pressed="true"]{background:#dcebd4}
+.writing-model{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:#f1f5e8;border:1px solid #dce5d4;border-radius:10px;padding:9px 12px;margin-bottom:10px}
+.writing-model span{font-size:14px;color:var(--muted)}
+.writing-model strong{font-size:19px;font-weight:620;overflow-wrap:anywhere}
+.writing-keyboard .field{background:#fbf8ea;border-color:#b6bfaa;font-family:ui-monospace,Menlo,monospace;font-size:17px;line-height:1.6;resize:vertical}
+.writing-ipa{margin-top:5px}
+.writing-symbols{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.writing-symbol{min-height:38px;min-width:36px;padding:5px 9px;font:17px Arial,sans-serif}
 .writing-board{display:block;width:100%;height:auto;aspect-ratio:1.58;border:1px solid #dedbc5;border-radius:12px;background:#fbf8ea;touch-action:none;cursor:crosshair;user-select:none}
 .writing-status{min-height:1.5em;margin-top:10px}
 @media(max-width:1030px){
