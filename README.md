@@ -31,7 +31,7 @@
 | macOS · Intel 芯片 | `mac-x64.dmg` |
 | Android 7.0 及以上 | `android.apk` |
 
-当前正式版为 **v1.0.0**。本文截图来自主分支，短剧配音和职场英语闯关也可以按下面的方式体验。各版本的系统要求和签名状态见 [发布说明](https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest)。
+本文截图来自主分支。各版本包含的功能、系统要求和签名状态见 [发布说明](https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest)。想体验主分支上的最新改动，可以按下一节从源码启动。
 
 ### 体验主分支
 
