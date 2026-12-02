@@ -31,6 +31,8 @@ python3 -m http.server 8000 --directory dist
 
 学习首页和情景对话还有「看图换词说整句」。用水、茶、咖啡、牛奶的图片练习 `Can I have …, please?`，依次完成听示范、整句听写、换词和独立点单。
 
+首页的「今日复练」会自动收集音标、拼写、课末小测和看图点单中的错题，每组最多 5 道。第一课的易混音用听音选图和拼写来练，点单错题会换一种饮品。独立答对后按 1、3、7、14、30 天的间隔复练。答错或看过答案后，下一次间隔缩短到约 10 分钟。记录保存在当前浏览器。
+
 ## 修改项目
 
 该项目使用 HTML、CSS 和原生 JavaScript，打开即可运行。
@@ -39,6 +41,7 @@ python3 -m http.server 8000 --directory dist
 - [词汇、短句和对话](dist/course.js) 包含学习卡、情景任务和示范回答。
 - [应用逻辑](dist/app.js) 负责学习流程、复习、录音回放和进度保存。
 - [看图换词练习](dist/picture-sentence.js) 负责咖啡店练习、整句核对和进度。
+- [今日复练](dist/daily-practice.js) 负责错题收集、重新出题和安排复练时间。
 - [跟写面板](dist/writing-pad.js) 负责键盘输入、手写、范字和本地保存。
 - [样式](dist/style.css) 和 [入口页面](dist/index.html) 定义界面。
 

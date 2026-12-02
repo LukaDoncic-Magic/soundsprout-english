@@ -40,7 +40,7 @@ function home(){
  const heroImg=first?'<img class="heroArt" src="'+resource('art/harbor.jpg')+'" alt="戴船长帽的小羊站在橘红色渡船上">':'<div class="heroArt nextArt">'+object(l.cards[0])+'</div>';
  return '<div class="heading"><h1>学习工作台</h1><span class="date">'+icon('calendar-days')+esc(date)+'</span></div>'+
  '<section class="hero">'+heroImg+'<div class="heroCopy"><div class="heroKicker"><span class="kickerDot"></span>今日推荐 <small>LESSON '+fmtIdx(lessons.indexOf(l)+1)+'</small></div><h2>'+esc(first?'一只羊，一艘船':l.title)+'</h2><p>'+esc(first?'想象小羊站在船头，用 sheep 和 ship 听出 /i/ 和 /ɪ/ 的区别。':l.intro)+'</p><div class="meta">'+icon(stages[l.stage].icon)+stages[l.stage].name+'<span>·</span>'+icon('clock-3')+'约 '+l.minutes+' 分钟</div><div class="heroBottom">'+btn(label,'start','primary','data-id="'+l.id+'"','play')+'</div></div></section>'+
- pictureSentence.entry()+
+ '<div class="homePractice">'+pictureSentence.entry()+dailyPractice.entry()+'</div>'+
  '<div class="homeGrid"><section><div class="sectionHead"><h2>学习路线</h2><span class="sub">已完成 '+learned+' / '+lessons.length+' 课</span></div><div class="panel routeList">'+Object.entries(stages).map(([id,s])=>{const ls=lessons.filter(l=>l.stage===id);return '<button class="stageRow" data-action="stage" data-stage="'+id+'">'+badge(id)+'<span class="stageText"><strong>'+s.name+'</strong><small>'+s.desc+'</small></span><span class="stageCount">'+ls.filter(l=>state.done.includes(l.id)).length+' / '+ls.length+' 课</span>'+icon('chevron-right')+'</button>'}).join('')+'</div></section>'+
  '<section><div class="sectionHead"><h2>联想卡片</h2><a class="link" href="#cards">全部卡片 '+icon('chevron-right')+'</a></div><div class="memoryTile"><div class="memoryTop"><span class="inline">'+icon('layers-3')+' 画面记忆</span><span>'+fmtIdx(previewIdx+1)+' / 03</span></div><div class="memoryBody">'+object(c)+'<div class="symbolWord" lang="en">'+esc(c.en)+'</div><div class="trans">'+(c.ipa?'/'+esc(c.ipa)+'/　·　':'')+esc(c.zh)+'</div></div><div class="memoryFoot">'+audioButton(c.audio,'听例词','link',c.en)+btn('换一张','preview','link','','shuffle')+'</div></div></section></div>'
 }
@@ -147,10 +147,10 @@ function progress(){
 }
 function sources(){openDialog('开源项目与素材','<div class="source"><strong>Qwerty Learner · 约 2.4 万星</strong><p>借鉴发音、音标提示和默写练习，用画面与声音引导英文拼写。</p><a href="https://github.com/RealKai42/qwerty-learner" target="_blank" rel="noreferrer">查看 GitHub 项目</a></div><div class="source"><strong>Enjoy · 所在仓库约 4.0 万星</strong><p>借鉴逐句听读与录音对比，用自己的声音练习对话。星数核对于 2026 年 12 月 1 日。</p><a href="https://github.com/ZuodaoTech/everyone-can-use-english" target="_blank" rel="noreferrer">查看 GitHub 项目</a></div><div class="source"><strong>课程、词典与音频</strong><p>中文联想和情景为本应用编写。美式例词参考 CMUdict，例词与课句使用 Piper 合成。音标示范包含真人录音和合成音频，部分辅音带有辅助元音。</p><a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noreferrer">CMUdict</a> · <a href="https://github.com/NewDanishPhonetics/IPA-sound-files" target="_blank" rel="noreferrer">IPA 音频</a> · <a href="https://github.com/OHF-Voice/piper1-gpl" target="_blank" rel="noreferrer">Piper</a></div><div class="source"><strong>插画与图标</strong><p>首课场景和咖啡店饮品图由 ImageGen 生成。记忆图示来自 OpenMoji（CC BY-SA 4.0），界面图标来自 Lucide（ISC / MIT）。</p><a href="https://openmoji.org/" target="_blank" rel="noreferrer">OpenMoji</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">图示许可</a> · <a href="https://lucide.dev/license" target="_blank" rel="noreferrer">Lucide 许可</a></div>'+ (window.LICENSE_TEXT?'<details><summary>素材授权原文</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(window.LICENSE_TEXT)+'</pre></details>':'<a href="licenses/notices.txt" target="_blank">素材授权原文</a>'))}
 function render(top=false){
- const [page,arg]=parts();const l=byId[arg];let active=page==='picture'?'talk':page==='lesson'?(l?.stage==='talk'?'talk':'route'):page||'home';
+ const [page,arg]=parts();const l=byId[arg];let active=page==='daily'?'home':page==='picture'?'talk':page==='lesson'?(l?.stage==='talk'?'talk':'route'):page||'home';
  if(!navs.some(n=>n[0]===active))active='home';
  $('#nav').innerHTML=navs.map(([id,ic,name])=>'<a class="'+(active===id?'active':'')+'" '+(active===id?'aria-current="page"':'')+' href="#'+id+'">'+icon(ic)+name+'</a>').join('');
- $('#main-content').innerHTML=page==='picture'?pictureSentence.view():page==='lesson'&&l?study(l):page==='route'?route(arg):page==='talk'?route('talk',true):page==='cards'?review(arg||'all'):home();
+ $('#main-content').innerHTML=page==='daily'?dailyPractice.view():page==='picture'?pictureSentence.view():page==='lesson'&&l?study(l):page==='route'?route(arg):page==='talk'?route('talk',true):page==='cards'?review(arg||'all'):home();
  window.writingPad.setContext(page==='picture'?pictureSentence.writingContext():writingExercise(page,l));
  document.title=($('#main h1')?.textContent||'学习工作台')+' · 声芽英语';
  if(top){window.scrollTo(0,0);$('#main').focus({preventScroll:true})}
@@ -187,20 +187,36 @@ function checkChoice(l,n){
  const st=currentStep(l);const q=st.type==='quiz'?l.quiz:null;
  const c=q?null:cards[keyFor(l,st.i)];const answer=q?q.answer:optionsFor(c).indexOf(c.symbol);choice=n;passed=n===answer;
  feedback=passed?(q?(q.explanation||q.explain||'答对了！'):('答对了！'+c.en+' 中的目标音是 /'+c.symbol+'/。')):(q?'再想一想场景，或重新听题，试试另一个选项。':'再做一次画面里的动作，听听例词，然后重选。');
- if(!passed&&c)remember(c.key);render();
+ if(!passed){
+  if(c) remember(c.key);
+  const added=c?dailyPractice.record('card',c.key):dailyPractice.recordQuiz(l);
+  if(added) feedback+=' 已加入今日复练。';
+ }
+ render();
  if(passed) $('.lessonFoot [data-action=next]')?.focus();
  else $('.choice[data-idx="'+n+'"]')?.focus()
 }
 function gradeReview(remembered){
  const item=state.saved[reviewKey]||{level:0,due:0};item.level=remembered?Math.min(item.level+1,5):0;
  const days=[0,1,3,7,14,30];item.due=Date.now()+(remembered?days[item.level]*86400000:600000);state.saved[reviewKey]=item;save();
+ if(!remembered) dailyPractice.record('card',reviewKey);
  toast(remembered?days[item.level]+' 天后再复习':'10 分钟后再复习');if(parts()[1]!=='due')reviewIdx=(reviewIdx+1)%Math.max(1,reviewPool(parts()[1]||'all').length);face=false;silence();render()
 }
+function clearPracticeMedia(){silence();cleanupRecording()}
 const pictureSentence=window.createPictureSentence({
- escape:esc,audioButton,resource,recorder,writingToggle,render,
- clearMedia:()=>{silence();cleanupRecording()},notify:toast
+ escape:esc,audioButton,resource,recorder,writingToggle,render,clearMedia:clearPracticeMedia,notify:toast,
+ onMistake:(drink,reason)=>dailyPractice.record('picture',reason,drink)
+});
+const dailyPractice=window.createDailyPractice({
+ escape:esc,audioButton,object,icon,mnemonic,recorder,render,clearMedia:clearPracticeMedia,notify:toast,
+ cards,lessons:byId,pictureSentence
 });
 document.addEventListener('click',e=>{
+ const dailyControl=e.target.closest('[data-daily-action]');
+ if(dailyControl&&!dailyControl.disabled&&parts()[0]==='daily'){
+  dailyPractice.action(dailyControl);
+  return;
+ }
  const pictureControl=e.target.closest('[data-picture-action]');
  if(pictureControl&&!pictureControl.disabled&&parts()[0]==='picture'){
   pictureSentence.action(pictureControl);
@@ -231,9 +247,10 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='picture-input')pictureSentence.input(e.target)});
 document.addEventListener('submit',e=>{
+ if(e.target.id==='daily-answer'){e.preventDefault();dailyPractice.submit($('#daily-input').value);return}
  if(e.target.id==='picture-answer'){e.preventDefault();pictureSentence.submit(e.target);return}
- if(e.target.id!=='spell')return;e.preventDefault();const l=byId[parts()[1]],c=cards[keyFor(l,currentStep(l).i)];const val=$('#spelling').value.trim();passed=val.toLowerCase()===c.en.toLowerCase();feedback=passed?'拼对了！ '+c.en:'再听一遍，回想画面，试着重新拼写。';if(!passed)remember(c.key);render();const field=$('#spelling');field.value=val;if(passed){$('.lessonFoot [data-action=next]')?.focus()}else{field.focus();field.select()}});
-window.addEventListener('hashchange',()=>{silence();cleanupRecording();resetInteractions();pictureSentence.leave();reviewIdx=0;render(true)});
+ if(e.target.id!=='spell')return;e.preventDefault();const l=byId[parts()[1]],c=cards[keyFor(l,currentStep(l).i)];const val=$('#spelling').value.trim();passed=val.toLowerCase()===c.en.toLowerCase();feedback=passed?'拼对了！ '+c.en:'再听一遍，回想画面，试着重新拼写。';if(!passed){remember(c.key);if(val&&dailyPractice.record('card',c.key))feedback+=' 已加入今日复练。'}render();const field=$('#spelling');field.value=val;if(passed){$('.lessonFoot [data-action=next]')?.focus()}else{field.focus();field.select()}});
+window.addEventListener('hashchange',()=>{silence();cleanupRecording();resetInteractions();pictureSentence.leave();dailyPractice.leave();reviewIdx=0;render(true)});
 window.addEventListener('pagehide',()=>{silence();cleanupRecording()});
 $('#modal').addEventListener('click',e=>{if(e.target===$('#modal')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
 $('.skip').addEventListener('click',e=>{e.preventDefault();$('#main').focus()});
