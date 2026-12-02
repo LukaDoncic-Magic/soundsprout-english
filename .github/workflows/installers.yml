@@ -8,6 +8,7 @@ on:
       - main
     paths:
       - '.github/workflows/installers.yml'
+      - '.github/scripts/check-webview.mjs'
       - 'android/**'
       - 'build/**'
       - 'src-tauri/**'
@@ -107,6 +108,19 @@ jobs:
           $version = node -p 'require("./package.json").version'
           New-Item -ItemType Directory -Path packages -Force | Out-Null
           Move-Item $installers[0].FullName "packages/SoundSprout-$version-win-${{ matrix.arch }}.exe"
+      - name: Exercise playback and recording on Windows
+        if: matrix.arch == 'x64'
+        shell: pwsh
+        env:
+          WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: --remote-debugging-port=9561 --autoplay-policy=no-user-gesture-required
+        run: |
+          $app = Start-Process -FilePath 'src-tauri/target/x86_64-pc-windows-msvc/release/SoundSprout.exe' -PassThru
+          try {
+            node .github/scripts/check-webview.mjs
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally {
+            Stop-Process -Id $app.Id -ErrorAction SilentlyContinue
+          }
       - name: Verify installer archive
         shell: pwsh
         run: |

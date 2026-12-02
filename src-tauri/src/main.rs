@@ -52,13 +52,13 @@ fn main() {
                     if url.scheme() == "https" && !app_origin(&url)
                         && url.username().is_empty() && url.password().is_none()
                     {
-                        let _ = open::that_detached(url.as_str());
+                        open::that_in_background(url.as_str());
                     }
                     NewWindowResponse::Deny
                 })
                 .on_permission_request(|view, kind| {
                     if matches!(kind, PermissionKind::Microphone) && view.url().is_ok_and(|url| app_origin(&url)) {
-                        PermissionResponse::Prompt
+                        PermissionResponse::Default
                     } else {
                         PermissionResponse::Deny
                     }
