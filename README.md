@@ -50,6 +50,7 @@ python3 -m http.server 8000 --directory dist
 | --- | --- |
 | 跟写面板 | 在课程或联想卡旁打开面板，用键盘跟写。音标可以点选插入，也可以切换到手写。 |
 | 看图换词说整句 | 看着饮品图练点单。先听示范，再听写整句，最后换一种饮品独立开口。 |
+| 听懂对方，再接一句 | 先听店员问话，再开口回答。输入堂食或外带，听店员接上一句。用过提示的句子会进入复练。 |
 | 今日复练 | 自动收集练习错题，每组最多 5 道。先练容易混淆的内容，答对后延长复练间隔。 |
 
 ## 项目结构
@@ -65,6 +66,7 @@ python3 -m http.server 8000 --directory dist
 | [dist/style.css](dist/style.css) | 页面样式与响应式布局 |
 | [dist/writing-pad.js](dist/writing-pad.js) | 键盘跟写、手写与范字 |
 | [dist/picture-sentence.js](dist/picture-sentence.js) | 看图换词、整句听写与独立点单 |
+| [dist/listen-reply.js](dist/listen-reply.js) | 听力提示、键盘回答与对话分支 |
 | [dist/daily-practice.js](dist/daily-practice.js) | 错题收集与复练安排 |
 
 ## 许可

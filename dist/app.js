@@ -46,7 +46,7 @@ function home(){
 }
 function route(stage,talkOnly=false){if(!stages[stage])stage='sound';const ls=lessons.filter(l=>l.stage===stage);const title=talkOnly?'情景对话':'学习路线';
  return '<h1>'+title+'</h1><p class="intro">'+(talkOnly?'听对方怎么说，想象自己就在现场，再用英语回答。':'从音标启蒙到生活对话。按顺序学，也可以打开感兴趣的一课。')+'</p>'+
- (stage==='talk'?pictureSentence.entry():'')+
+ (stage==='talk'?'<div class="homePractice">'+pictureSentence.entry()+listenReply.entry()+'</div>':'')+
  (!talkOnly?'<div class="tabs">'+Object.keys(stages).map(s=>'<a class="pill '+(s===stage?'on':'')+'" href="#route/'+s+'">'+stages[s].name+'</a>').join('')+'</div>':'')+
  '<div class="lessonGrid">'+ls.map((l,i)=>'<button class="lessonItem panel '+stage+'" data-action="start" data-id="'+l.id+'"><span class="topline"><span class="miniObj" aria-hidden="true">'+object(l.cards[0])+'</span><span>'+ (state.done.includes(l.id)?'✓ 已完成':state.sessions[l.id]!=null?'学习中':'约 '+l.minutes+' 分钟')+'</span></span><span class="tag">第 '+fmtIdx(i+1)+' 课</span><h3>'+esc(l.title)+'</h3><p>'+esc(l.intro)+'</p></button>').join('')+'</div>'
 }
@@ -147,10 +147,10 @@ function progress(){
 }
 function sources(){openDialog('开源项目与素材','<div class="source"><strong>Qwerty Learner · 约 2.4 万星</strong><p>借鉴发音、音标提示和默写练习，用画面与声音引导英文拼写。</p><a href="https://github.com/RealKai42/qwerty-learner" target="_blank" rel="noreferrer">查看 GitHub 项目</a></div><div class="source"><strong>Enjoy · 所在仓库约 4.0 万星</strong><p>借鉴逐句听读与录音对比，用自己的声音练习对话。星数核对于 2026 年 12 月 1 日。</p><a href="https://github.com/ZuodaoTech/everyone-can-use-english" target="_blank" rel="noreferrer">查看 GitHub 项目</a></div><div class="source"><strong>课程、词典与音频</strong><p>中文联想和情景为本应用编写。美式例词参考 CMUdict，例词与课句使用 Piper 合成。音标示范包含真人录音和合成音频，部分辅音带有辅助元音。</p><a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noreferrer">CMUdict</a> · <a href="https://github.com/NewDanishPhonetics/IPA-sound-files" target="_blank" rel="noreferrer">IPA 音频</a> · <a href="https://github.com/OHF-Voice/piper1-gpl" target="_blank" rel="noreferrer">Piper</a></div><div class="source"><strong>插画与图标</strong><p>首课场景和咖啡店饮品图由 ImageGen 生成。记忆图示来自 OpenMoji（CC BY-SA 4.0），界面图标来自 Lucide（ISC / MIT）。</p><a href="https://openmoji.org/" target="_blank" rel="noreferrer">OpenMoji</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">图示许可</a> · <a href="https://lucide.dev/license" target="_blank" rel="noreferrer">Lucide 许可</a></div>'+ (window.LICENSE_TEXT?'<details><summary>素材授权原文</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(window.LICENSE_TEXT)+'</pre></details>':'<a href="licenses/notices.txt" target="_blank">素材授权原文</a>'))}
 function render(top=false){
- const [page,arg]=parts();const l=byId[arg];let active=page==='daily'?'home':page==='picture'?'talk':page==='lesson'?(l?.stage==='talk'?'talk':'route'):page||'home';
+ const [page,arg]=parts();const l=byId[arg];let active=page==='daily'?'home':(page==='picture'||page==='listen-reply')?'talk':page==='lesson'?(l?.stage==='talk'?'talk':'route'):page||'home';
  if(!navs.some(n=>n[0]===active))active='home';
  $('#nav').innerHTML=navs.map(([id,ic,name])=>'<a class="'+(active===id?'active':'')+'" '+(active===id?'aria-current="page"':'')+' href="#'+id+'">'+icon(ic)+name+'</a>').join('');
- $('#main-content').innerHTML=page==='daily'?dailyPractice.view():page==='picture'?pictureSentence.view():page==='lesson'&&l?study(l):page==='route'?route(arg):page==='talk'?route('talk',true):page==='cards'?review(arg||'all'):home();
+ $('#main-content').innerHTML=page==='listen-reply'?listenReply.view():page==='daily'?dailyPractice.view():page==='picture'?pictureSentence.view():page==='lesson'&&l?study(l):page==='route'?route(arg):page==='talk'?route('talk',true):page==='cards'?review(arg||'all'):home();
  window.writingPad.setContext(page==='picture'?pictureSentence.writingContext():writingExercise(page,l));
  document.title=($('#main h1')?.textContent||'学习工作台')+' · 声芽英语';
  if(top){window.scrollTo(0,0);$('#main').focus({preventScroll:true})}
@@ -207,11 +207,20 @@ const pictureSentence=window.createPictureSentence({
  escape:esc,audioButton,resource,recorder,writingToggle,render,clearMedia:clearPracticeMedia,notify:toast,
  onMistake:(drink,reason)=>dailyPractice.record('picture',reason,drink)
 });
+const listenReply=window.createListenReply({
+ escape:esc,audioButton,icon,resource,recorder,render,play,clearMedia:clearPracticeMedia,notify:toast,
+ onHint:()=>dailyPractice.record('listen','cafe-service')
+});
 const dailyPractice=window.createDailyPractice({
  escape:esc,audioButton,object,icon,mnemonic,recorder,render,clearMedia:clearPracticeMedia,notify:toast,
- cards,lessons:byId,pictureSentence
+ cards,lessons:byId,pictureSentence,listenReply
 });
 document.addEventListener('click',e=>{
+ const replyControl=e.target.closest('[data-reply-action]');
+ if(replyControl&&!replyControl.disabled&&parts()[0]==='listen-reply'){
+  listenReply.action(replyControl);
+  return;
+ }
  const dailyControl=e.target.closest('[data-daily-action]');
  if(dailyControl&&!dailyControl.disabled&&parts()[0]==='daily'){
   dailyPractice.action(dailyControl);
@@ -245,12 +254,16 @@ document.addEventListener('click',e=>{
  case 'rate':gradeReview(d.level==='good');break
  }
 });
-document.addEventListener('input',e=>{if(e.target.id==='picture-input')pictureSentence.input(e.target)});
+document.addEventListener('input',e=>{
+ if(e.target.id==='picture-input')pictureSentence.input(e.target);
+ if(e.target.id==='reply-input')listenReply.input(e.target.value);
+});
 document.addEventListener('submit',e=>{
+ if(e.target.id==='reply-answer'){e.preventDefault();listenReply.submit($('#reply-input').value);return}
  if(e.target.id==='daily-answer'){e.preventDefault();dailyPractice.submit($('#daily-input').value);return}
  if(e.target.id==='picture-answer'){e.preventDefault();pictureSentence.submit(e.target);return}
  if(e.target.id!=='spell')return;e.preventDefault();const l=byId[parts()[1]],c=cards[keyFor(l,currentStep(l).i)];const val=$('#spelling').value.trim();passed=val.toLowerCase()===c.en.toLowerCase();feedback=passed?'拼对了！ '+c.en:'再听一遍，回想画面，试着重新拼写。';if(!passed){remember(c.key);if(val&&dailyPractice.record('card',c.key))feedback+=' 已加入今日复练。'}render();const field=$('#spelling');field.value=val;if(passed){$('.lessonFoot [data-action=next]')?.focus()}else{field.focus();field.select()}});
-window.addEventListener('hashchange',()=>{silence();cleanupRecording();resetInteractions();pictureSentence.leave();dailyPractice.leave();reviewIdx=0;render(true)});
+window.addEventListener('hashchange',()=>{silence();cleanupRecording();resetInteractions();pictureSentence.leave();listenReply.leave();dailyPractice.leave();reviewIdx=0;render(true)});
 window.addEventListener('pagehide',()=>{silence();cleanupRecording()});
 $('#modal').addEventListener('click',e=>{if(e.target===$('#modal')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
 $('.skip').addEventListener('click',e=>{e.preventDefault();$('#main').focus()});
