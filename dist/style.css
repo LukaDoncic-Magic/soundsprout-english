@@ -130,3 +130,39 @@
  .homePractice{grid-template-columns:1fr;gap:8px}
  .daily-entry-icon{width:38px;height:38px}
 }
+
+/* Listening and branching dialogue */
+.reply-page{max-width:980px;margin:0 auto}
+.reply-sub{margin:4px 0 19px}
+.reply-layout{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.15fr);gap:22px;align-items:start}
+.reply-scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.reply-photo{display:block;position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:13px;background:#e5efdf}
+.reply-photo img{position:absolute;inset:0 auto 0 0;width:200%;height:100%;max-width:none;object-fit:cover}
+.reply-photo[data-scene="go"] img{transform:translateX(-50%)}
+.reply-entry .reply-photo{width:46px;aspect-ratio:1;border-radius:8px;flex:none}
+.reply-entry .reply-photo img{object-fit:fill}
+.reply-task{min-width:0}
+.reply-task .intro{margin-bottom:12px}
+.reply-task .controls{margin:10px 0}
+.reply-task .feedback:empty{display:none}
+.reply-task form{margin:14px 0 8px}
+.reply-help .link{font-size:14px}
+.reply-caption b{font-size:20px;color:#204e34}
+.reply-caption .controls{margin-bottom:0}
+.reply-recognized{margin-top:7px;color:#385740;font-size:14px;font-weight:650}
+.reply-own-text{color:#203d2e;font-size:21px;margin-bottom:10px;overflow-wrap:anywhere}
+.reply-result-visual{position:relative;width:min(100%,270px);margin:0}
+.reply-result-visual figcaption{position:absolute;left:11px;bottom:11px;padding:4px 11px;border-radius:7px;background:#fffdf2;color:var(--ink);font-size:14px;font-weight:650}
+.daily-reply-scenes{max-width:255px;margin:10px 0}
+@media(max-width:730px){
+ .reply-layout{grid-template-columns:1fr;gap:13px}
+ .reply-layout .reply-scenes{max-width:420px}
+ .reply-layout .reply-scenes .reply-photo{aspect-ratio:4/5}
+ .reply-result-visual{width:min(46vw,175px)}
+ .reply-entry .reply-photo{width:38px}
+ .reply-sub{margin-bottom:13px}
+}
+@media(max-width:430px){
+ .reply-task .picture-input-row .primary{padding-inline:12px}
+ .reply-task .lessonFoot .primary,.reply-task .lessonFoot .secondary{padding-inline:11px}
+}

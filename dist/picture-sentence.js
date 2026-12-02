@@ -145,7 +145,7 @@ window.createPictureSentence = function createPictureSentence({
     if (done) {
       content = '<article class="panel blank picture-complete"><h2>你已经练完四个步骤</h2>'+
         '<p class="intro">下次看到菜单，试试用 <b lang="en">Can I have …, please?</b> 点自己想喝的饮品。</p>'+
-        '<div class="controls">'+control('再练一次','restart',{kind:'primary'})+'<a class="secondary" href="#talk">去练情景对话</a></div></article>';
+        '<div class="controls"><a class="primary" href="#listen-reply">接着练听力接话</a>'+control('再练一次','restart')+'<a class="secondary" href="#talk">去练情景对话</a></div></article>';
     } else {
       const nextLabel = ['开始听写','换一种饮品','自己点一杯','完成练习'][practice.step];
       const next = practice.step === 2 && !canAdvance() && practice.checked[id]
