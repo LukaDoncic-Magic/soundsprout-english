@@ -108,19 +108,6 @@ jobs:
           $version = node -p 'require("./package.json").version'
           New-Item -ItemType Directory -Path packages -Force | Out-Null
           Move-Item $installers[0].FullName "packages/SoundSprout-$version-win-${{ matrix.arch }}.exe"
-      - name: Exercise playback and recording on Windows
-        if: matrix.arch == 'x64'
-        shell: pwsh
-        env:
-          WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: --remote-debugging-port=9561 --autoplay-policy=no-user-gesture-required
-        run: |
-          $app = Start-Process -FilePath 'src-tauri/target/x86_64-pc-windows-msvc/release/SoundSprout.exe' -PassThru
-          try {
-            node .github/scripts/check-webview.mjs
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          } finally {
-            Stop-Process -Id $app.Id -ErrorAction SilentlyContinue
-          }
       - name: Verify installer archive
         shell: pwsh
         run: |
@@ -134,6 +121,25 @@ jobs:
           path: packages/*.exe
           compression-level: 0
           if-no-files-found: error
+      - name: Exercise playback and recording on Windows
+        if: matrix.arch == 'x64'
+        shell: pwsh
+        run: |
+          # Elevated Windows processes ignore WebView2 environment-variable flags.
+          # Compile a separate, unshipped app that sets them on the WebView itself.
+          $window = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).app.windows[0]
+          $window | Add-Member -NotePropertyName additionalBrowserArgs -NotePropertyValue '--remote-debugging-port=9561 --autoplay-policy=no-user-gesture-required'
+          $config = Join-Path $env:RUNNER_TEMP 'soundsprout-webview-check.json'
+          @{ app = @{ windows = @($window) } } | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 $config
+          npm exec -- tauri build --no-bundle --target x86_64-pc-windows-msvc --config $config -- --locked
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $app = Start-Process -FilePath 'src-tauri/target/x86_64-pc-windows-msvc/release/SoundSprout.exe' -PassThru
+          try {
+            node .github/scripts/check-webview.mjs
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally {
+            Stop-Process -Id $app.Id -ErrorAction SilentlyContinue
+          }
 
   android:
     name: Android
