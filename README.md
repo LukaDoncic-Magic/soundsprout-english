@@ -1,109 +1,125 @@
+<p align="center">
+  <img src="build/icon.png" alt="" width="76" height="76">
+</p>
+
 <h1 align="center">声芽英语</h1>
 
-<p align="center"><strong>SoundSprout English</strong></p>
+<p align="center"><strong>SoundSprout English · 从认识音标到开口对话</strong></p>
 
-<p align="center">面向中文零基础学习者的美式英语练习应用。<br>用画面和动作记住发音，从第一声跟读练到日常对话。</p>
+<p align="center">给中文零基础学习者的美式英语应用。用小羊和小船记读音，<br>再把学过的声音、单词和句子用到点单、问路、配音和职场对话里。</p>
 
 <p align="center">
-  <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest">下载安装包</a> ·
-  <a href="#快速开始">快速开始</a> ·
+  <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest"><strong>下载安装包</strong></a> ·
+  <a href="#体验主分支">体验主分支</a> ·
   <a href="#学习路线">学习路线</a> ·
-  <a href="#许可">MIT 许可</a>
+  <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/issues">问题反馈</a>
 </p>
 
 <p align="center">
-  <img src="dist/art/harbor.jpg" width="600" alt="声芽英语首课插图。一只戴着船长帽的小羊站在橘红色渡船上。">
+  <img src="docs/images/learning-home.webp" alt="声芽英语学习首页，展示羊和渡船的首课插画以及职场闯关、短剧配音等练习入口" width="1040">
 </p>
 
-## 快速开始
+## 快速上手
 
-1. 在 [GitHub Releases](https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest) 下载与你的设备对应的安装包。
-2. 安装并打开「声芽英语」，点击「开始学习」，进入第一课「绵羊和小船」。
+到 [GitHub Releases](https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest) 下载适合设备的安装包。打开声芽英语后，点击「开始学习」进入第一课《绵羊和小船》。课程、插图和示范音频随应用提供，学完可以在「今日复练」回顾练习中答错的内容。
 
-课程、图片和示范音频支持离线使用。学习进度和个人联想保存在当前应用中。
+| 设备 | 在发布页选择 |
+| --- | --- |
+| Windows · Intel 或 AMD | `win-x64.exe` |
+| Windows · ARM | `win-arm64.exe` |
+| macOS · Apple 芯片 | `mac-arm64.dmg` |
+| macOS · Intel 芯片 | `mac-x64.dmg` |
+| Android 7.0 及以上 | `android.apk` |
 
-也可以[下载源码 ZIP](https://github.com/LukaDoncic-Magic/soundsprout-english/archive/refs/heads/main.zip)，解压后在浏览器中打开 `dist/index.html`。使用网页版的跟读录音时，请在项目目录运行以下命令，再访问 [http://localhost:8000](http://localhost:8000) 并允许浏览器使用麦克风。
+当前正式版为 **v1.0.0**。本文截图来自主分支，短剧配音和职场英语闯关也可以按下面的方式体验。各版本的系统要求和签名状态见 [发布说明](https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest)。
+
+### 体验主分支
+
+[下载主分支源码 ZIP](https://github.com/LukaDoncic-Magic/soundsprout-english/archive/refs/heads/main.zip) 并解压，在浏览器中打开 `dist/index.html` 即可浏览和练习。需要跟读录音时，先在解压后的项目目录启动本地服务。
 
 ```sh
-python3 -m http.server 8000 --directory dist
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
+
+然后打开 [http://127.0.0.1:8000](http://127.0.0.1:8000)，按浏览器提示授予麦克风权限。Windows 上可以将 `python3` 换成 Python 安装提供的 `py` 或 `python`。网页版使用静态文件，运行这些练习无需安装 Node.js。
 
 ## 学习路线
 
-课程共 **23 节**，包含 **41 个美式基础音标**和 **85 张联想卡**。
+主分支包含 **23 节课程、41 个美式基础音标和 85 张联想卡**。可以按顺序从音标学起，也可以先打开想练的情景。
 
-| 阶段 | 课数 | 学习内容 |
+| 阶段 | 课数 | 学完可以练什么 |
 | --- | ---: | --- |
-| 音标启蒙 | 11 | 看口形提示、听音标和例词，辨认容易混淆的声音。 |
-| 生活词汇 | 4 | 在具体场景中记单词，遮住英文后回忆并输入拼写。 |
-| 开口短句 | 4 | 听示范、慢速跟读、回放自己的录音，再凭画面说出短句。 |
-| 情景对话 | 4 | 练习初次见面、咖啡店点单、问路和约朋友，每个情景包含三轮对话。 |
+| 音标启蒙 | 11 | 用例词、口形和动作分辨相近的音 |
+| 生活词汇 | 4 | 从看到的事物想起单词，再遮住英文拼一遍 |
+| 开口短句 | 4 | 从慢速跟读练到凭画面说出整句 |
+| 情景对话 | 4 | 完成初次见面、咖啡店点单、问路和约朋友的对话 |
 
-例如，在第一课里，给小羊拍照时微微展开嘴角，跟读 `sheep` 的 /i/。再想象放松笑容看小船驶来，跟读 `ship` 的 /ɪ/。最后遮住英文，凭画面和发音动作把声音想起来。
-
-可以把联想卡加入复习，记录自己的记忆线索，并按回忆结果安排下一次练习。
+第一课用 **sheep（绵羊）** 和 **ship（船）** 区分 `/i/` 和 `/ɪ/`。先看小羊坐在船头的图，再听两个词、对照口形跟读。回顾时遮住英文，用画面想起单词和声音。你也可以给联想卡写下自己的记忆线索。
 
 ## 专项练习
 
-| 功能 | 怎么练 |
+### 给短剧配音
+
+在《拿错雨伞》或《火车换站台》中选一个角色。听对方说话，录下自己的台词，最后回听两个人的整段对话。可以对照示范，单独挑一句重录。
+
+<img src="docs/images/short-drama.webp" alt="短剧配音的录音轮次，左边是雨伞插图，右边是英文台词、联想提示和录音按钮" width="840">
+
+### 职场英语闯关
+
+老板说 “They’re all urgent.”，你用 “Which one should I do first?” 问清优先级。选对英文就能反击 Boss，通关后用赢来的屎币解锁下一关。后续还会练读英文工作记录，以及问清加薪的时间和金额。
+
+<img src="docs/images/office-english.webp" alt="职场英语闯关的反击成功页面，显示双方血量、英文回应和慢速跟读控件" width="840">
+
+| 还想练什么 | 在应用里打开 |
 | --- | --- |
-| 跟写面板 | 在课程或联想卡旁打开面板，用键盘跟写。音标可以点选插入，也可以切换到手写。 |
-| 看图换词说整句 | 看着饮品图练点单。先听示范，再听写整句，最后换一种饮品独立开口。 |
-| 听懂对方，再接一句 | 先听店员问话，再开口回答。输入堂食或外带，听店员接上一句。用过提示的句子会进入复练。 |
-| 英语寻物闯关 | 在房间里听词认物、听句找位置，再用英语回答。每局更换物品和藏放位置。 |
-| 60 秒听音拼词 | 听常用词的发音，用键盘或点字母拼写。可以挑战个人纪录，也可以不限时练习，拼错或跳过的词会进入今日复练。 |
-| 给短剧配音 | 在「拿错雨伞」和「火车换站台」中选一个角色，逐句录音，回听你的声音与系统台词接成的整段短剧。 |
-| 职场英语闯关 | 听 Boss 出招，用英文回应打掉血量。三关练确认优先级、核对工作记录和追问加薪，通关后用屎币解锁新情景。 |
-| 今日复练 | 自动收集练习错题，每组最多 5 道。先练容易混淆的内容，答对后延长复练间隔。 |
+| 看图换词，用同一个句型点不同饮品 | **看图换词说整句** |
+| 听店员提问，用英语回答堂食或外带 | **听懂对方，再接一句** |
+| 听单词认物，听句子找位置 | **英语寻物闯关** |
+| 听发音拼单词，可挑战 60 秒纪录或不限时练习 | **60 秒听音拼词** |
+| 键盘跟写、点选音标或用鼠标和手指手写 | **跟写面板** |
+| 按到期时间回顾易错的词和句子 | **今日复练** |
 
-## 安装包
+## 离线使用与学习进度
 
-在发布页的「Assets」中选择与你设备对应的文件。
+课程、图示、音频和练习可离线使用。学习进度、个人联想和错题保存在当前浏览器或安装的应用中。跟读和配音录音用于当次回听。清除浏览器站点数据也会清除该浏览器里的学习记录。
 
-| 平台 | 安装文件 |
+从旧桌面版升级到 Tauri 版时，先关闭旧版。Tauri 版首次启动会尝试迁移旧版学习进度。
+
+## 开发与构建
+
+网页端使用 HTML、CSS 和原生 JavaScript。桌面源码采用 Tauri，Android 源码采用 Capacitor。
+
+<details>
+<summary>从源码构建安装包</summary>
+
+在项目根目录用 Node.js 22 或更新版本运行 `npm ci`。桌面构建需要 Rust 和对应平台的编译工具。Android 构建需要 JDK 21 和 Android SDK 36。
+
+| 平台 | 命令 |
 | --- | --- |
-| macOS | Apple 芯片选择 `mac-arm64.dmg`，Intel 芯片选择 `mac-x64.dmg`。打开后将应用拖入「应用程序」。 |
-| Windows | Intel 或 AMD 电脑选择 `win-x64.exe`，Windows on ARM 设备选择 `win-arm64.exe`。运行安装程序并按提示操作。 |
-| Android | Android 7.0 及以上下载 `android.apk`，在手机上打开并按系统提示安装。 |
+| macOS | `npm run package:mac` |
+| Windows | `npm run package:win` |
+| Android | `npm run android:sync`，在 `android` 目录运行 `./gradlew assembleDebug`（Windows 为 `gradlew.bat assembleDebug`） |
 
-发布说明会注明各平台的签名状态。首次录音时，请按系统提示授予麦克风权限。
+如需指定桌面架构，可在打包命令后追加 `-- --target <Rust target>`。桌面包位于 `src-tauri/target` 下的 `release/bundle`，Android 调试包位于 `android/app/build/outputs/apk/debug`。从源码构建的 Windows 安装包在设备缺少 WebView2 时会联网下载该组件。
 
-轻量桌面版使用 macOS 的 WebKit 和 Windows 的 WebView2。Windows 缺少 WebView2 时，安装程序会联网下载安装该组件。课程、插图和示范音频随包提供，安装后可以离线使用。旧版桌面应用的学习进度会在轻量版首次读取时迁移。升级前请先关闭旧版。
+[构建工作流](.github/workflows/installers.yml) 包含平台工具链与产物校验。正式发布 Android APK 时使用同一个发布密钥签名，并递增 `versionCode`，以便用户覆盖升级。
 
-### 从源码构建
+</details>
 
-先运行 `npm ci`（需要 Node.js 22 或更新版本）。构建桌面包还需要 Rust 和对应平台的编译工具。
+<details>
+<summary>项目目录</summary>
 
-| 平台 | 打包命令 |
+| 路径 | 内容 |
 | --- | --- |
-| macOS | `npm run package:mac`。跨架构构建时加 `-- --target x86_64-apple-darwin` 或 `-- --target aarch64-apple-darwin`。 |
-| Windows | `npm run package:win`。跨架构构建时加 `-- --target x86_64-pc-windows-msvc` 或 `-- --target aarch64-pc-windows-msvc`。 |
-| Android | `npm run android:sync` 后，在 `android` 目录运行 `./gradlew assembleDebug`。需要 JDK 21 和 Android SDK 36。 |
+| [`dist/index.html`](dist/index.html) · [`dist/app.js`](dist/app.js) | 应用入口、导航和学习流程 |
+| [`dist/phonics.js`](dist/phonics.js) · [`dist/course.js`](dist/course.js) | 音标课程、词汇、短句与对话 |
+| [`dist/`](dist/) | 专项练习、插图、示范音频与样式 |
+| [`src-tauri/`](src-tauri/) · [`android/`](android/) | 桌面端和 Android 的打包工程 |
 
-本地桌面安装包位于 `src-tauri/target` 下的 `release/bundle` 目录。Android APK 输出到 `android/app/build/outputs/apk/debug`。
+</details>
 
-[GitHub Actions](https://github.com/LukaDoncic-Magic/soundsprout-english/actions?query=workflow%3A%22Build+installers%22) 同时构建 Android 调试 APK 和未签名的发布 APK。打包负责人使用同一个发布密钥签署各版本 APK，以支持后续覆盖升级。Android 的 `versionCode` 在每次正式发布时递增。
-
-## 项目结构
-
-应用使用 HTML、CSS 和原生 JavaScript，浏览器可以直接运行静态文件。
-
-| 文件 | 用途 |
-| --- | --- |
-| [dist/index.html](dist/index.html) | 应用入口 |
-| [dist/app.js](dist/app.js) | 学习流程、练习交互和进度保存 |
-| [dist/phonics.js](dist/phonics.js) | 音标、口形提示、例词与听辨题 |
-| [dist/course.js](dist/course.js) | 生活词汇、开口短句与情景对话 |
-| [dist/style.css](dist/style.css) | 页面样式与响应式布局 |
-| [dist/writing-pad.js](dist/writing-pad.js) | 键盘跟写、手写与范字 |
-| [dist/picture-sentence.js](dist/picture-sentence.js) | 看图换词、整句听写与独立点单 |
-| [dist/listen-reply.js](dist/listen-reply.js) | 听力提示、键盘回答与对话分支 |
-| [dist/seek-room.js](dist/seek-room.js) | 寻物关卡、语音线索与位置问答 |
-| [dist/word-sprint.js](dist/word-sprint.js) | 听音拼词、限时挑战和个人纪录 |
-| [dist/short-drama.js](dist/short-drama.js) | 双角色配音、逐句重录与整段回听 |
-| [dist/office-english.js](dist/office-english.js) | 职场英语战斗、跟读、关卡和屎币进度 |
-| [dist/daily-practice.js](dist/daily-practice.js) | 错题收集与复练安排 |
+欢迎通过 [Issues](https://github.com/LukaDoncic-Magic/soundsprout-english/issues) 反馈课程内容或使用问题。提交时附上平台、应用版本和遇到问题的课名，会更容易定位。
 
 ## 许可
 
-原创程序代码采用 [MIT 许可证](LICENSE)。图示、词典数据、音频等第三方素材遵循各自的许可，详见 [素材与授权说明](dist/licenses/notices.txt)。
+原创代码采用 [MIT 许可证](LICENSE)。课程音频、词典和图示的授权信息见 [素材与授权说明](dist/licenses/notices.txt)。
