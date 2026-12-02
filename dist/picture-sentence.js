@@ -58,7 +58,7 @@ window.createPictureSentence = function createPictureSentence({
   }
 
   function playExample(id, label = '听示范') {
-    return audioButton('phrases/cafe-'+id+'.wav',label,'soft',sentence(id));
+    return audioButton('phrases/cafe-'+id+'.flac',label,'soft',sentence(id));
   }
 
   function photo(id, decorative = false) {

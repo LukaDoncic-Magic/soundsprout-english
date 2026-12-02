@@ -10,10 +10,9 @@ on:
       - '.github/workflows/installers.yml'
       - 'android/**'
       - 'build/**'
-      - 'desktop/**'
+      - 'src-tauri/**'
       - 'dist/**'
       - 'capacitor.config.json'
-      - 'electron-builder.yml'
       - 'package.json'
       - 'package-lock.json'
 
@@ -33,8 +32,6 @@ jobs:
             runner: macos-15
           - arch: x64
             runner: macos-15-intel
-    env:
-      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -44,7 +41,18 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npm run package:mac -- --${{ matrix.arch }}
+      - name: Build the installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=${{ matrix.arch == 'x64' && 'x86_64-apple-darwin' || 'aarch64-apple-darwin' }}
+          rustup target add "$target"
+          npm run package:mac -- --target "$target" -- --locked
+          dmg=$(find "src-tauri/target/$target/release/bundle/dmg" -maxdepth 1 -name '*.dmg' -type f -print -quit)
+          test -n "$dmg"
+          version=$(node -p 'require("./package.json").version')
+          mkdir -p packages
+          mv "$dmg" "packages/SoundSprout-$version-mac-${{ matrix.arch }}.dmg"
       - name: Verify disk image and application
         shell: bash
         run: |
@@ -86,7 +94,19 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npm run package:win -- --${{ matrix.arch }}
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $target = '${{ matrix.arch == 'x64' && 'x86_64-pc-windows-msvc' || 'aarch64-pc-windows-msvc' }}'
+          rustup target add $target
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run package:win -- --target $target -- --locked
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $installers = Get-ChildItem "src-tauri/target/$target/release/bundle/nsis" -Filter '*.exe' -File
+          if ($installers.Count -ne 1) { throw 'Expected one Windows installer' }
+          $version = node -p 'require("./package.json").version'
+          New-Item -ItemType Directory -Path packages -Force | Out-Null
+          Move-Item $installers[0].FullName "packages/SoundSprout-$version-win-${{ matrix.arch }}.exe"
       - name: Verify installer archive
         shell: pwsh
         run: |
@@ -133,6 +153,7 @@ jobs:
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$apk"
           unzip -t "$apk"
           unzip -p "$apk" assets/public/listen-reply.js >/dev/null
+          unzip -p "$apk" assets/public/phrases/seek-room/where-bag.flac >/dev/null
           version=$(node -p 'require("./package.json").version')
           mkdir -p packages
           cp "$apk" "packages/SoundSprout-$version-android.apk"
@@ -148,7 +169,8 @@ jobs:
           apk=android/app/build/outputs/apk/release/app-release-unsigned.apk
           "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "$apk"
           unzip -tq "$apk"
-          unzip -p "$apk" assets/public/listen-reply.js >/dev/null
+          unzip -p "$apk" assets/public/seek-room.js >/dev/null
+          unzip -p "$apk" assets/public/phrases/seek-room/where-bag.flac >/dev/null
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: soundsprout-android-release-unsigned

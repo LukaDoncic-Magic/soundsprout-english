@@ -50,6 +50,7 @@ python3 -m http.server 8000 --directory dist
 | 跟写面板 | 在课程或联想卡旁打开面板，用键盘跟写。音标可以点选插入，也可以切换到手写。 |
 | 看图换词说整句 | 看着饮品图练点单。先听示范，再听写整句，最后换一种饮品独立开口。 |
 | 听懂对方，再接一句 | 先听店员问话，再开口回答。输入堂食或外带，听店员接上一句。用过提示的句子会进入复练。 |
+| 英语寻物闯关 | 在房间里听词认物、听句找位置，再用英语回答。每局更换物品和藏放位置。 |
 | 今日复练 | 自动收集练习错题，每组最多 5 道。先练容易混淆的内容，答对后延长复练间隔。 |
 
 ## 安装包
@@ -64,17 +65,19 @@ python3 -m http.server 8000 --directory dist
 
 发布说明会注明各平台的签名状态。首次录音时，请按系统提示授予麦克风权限。
 
+轻量桌面版使用 macOS 的 WebKit 和 Windows 的 WebView2。Windows 缺少 WebView2 时，安装程序会联网下载安装该组件。课程、插图和示范音频随包提供，安装后可以离线使用。旧版桌面应用的学习进度会在轻量版首次读取时迁移。升级前请先关闭旧版。
+
 ### 从源码构建
 
-先运行 `npm ci`（需要 Node.js 22 或更新版本），再选择对应平台的命令。
+先运行 `npm ci`（需要 Node.js 22 或更新版本）。构建桌面包还需要 Rust 和对应平台的编译工具。
 
 | 平台 | 打包命令 |
 | --- | --- |
-| macOS | `npm run package:mac -- --arm64`，Intel 芯片改为 `--x64` |
-| Windows | `npm run package:win -- --x64`，ARM 设备改为 `--arm64` |
+| macOS | `npm run package:mac`。跨架构构建时加 `-- --target x86_64-apple-darwin` 或 `-- --target aarch64-apple-darwin`。 |
+| Windows | `npm run package:win`。跨架构构建时加 `-- --target x86_64-pc-windows-msvc` 或 `-- --target aarch64-pc-windows-msvc`。 |
 | Android | `npm run android:sync` 后，在 `android` 目录运行 `./gradlew assembleDebug`。需要 JDK 21 和 Android SDK 36。 |
 
-桌面安装包输出到 `packages`。Android APK 输出到 `android/app/build/outputs/apk/debug`。
+本地桌面安装包位于 `src-tauri/target` 下的 `release/bundle` 目录。Android APK 输出到 `android/app/build/outputs/apk/debug`。
 
 [GitHub Actions](https://github.com/LukaDoncic-Magic/soundsprout-english/actions?query=workflow%3A%22Build+installers%22) 同时构建 Android 调试 APK 和未签名的发布 APK。打包负责人使用同一个发布密钥签署各版本 APK，以支持后续覆盖升级。Android 的 `versionCode` 在每次正式发布时递增。
 
@@ -92,6 +95,7 @@ python3 -m http.server 8000 --directory dist
 | [dist/writing-pad.js](dist/writing-pad.js) | 键盘跟写、手写与范字 |
 | [dist/picture-sentence.js](dist/picture-sentence.js) | 看图换词、整句听写与独立点单 |
 | [dist/listen-reply.js](dist/listen-reply.js) | 听力提示、键盘回答与对话分支 |
+| [dist/seek-room.js](dist/seek-room.js) | 寻物关卡、语音线索与位置问答 |
 | [dist/daily-practice.js](dist/daily-practice.js) | 错题收集与复练安排 |
 
 ## 许可

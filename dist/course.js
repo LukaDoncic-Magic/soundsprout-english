@@ -12,7 +12,7 @@ window.COURSE_LESSONS = [
         "cue": "新同学走近了，你转向他，挥手打招呼。",
         "emoji": "👋",
         "note": "招呼别人时说 Hello! 更随意时也可以说 Hi!",
-        "audio": "phrases/voice-001.wav"
+        "audio": "phrases/voice-001.flac"
       },
       {
         "en": "name",
@@ -20,7 +20,7 @@ window.COURSE_LESSONS = [
         "cue": "胸前有一张名牌，你指向上面写着的名字。",
         "emoji": "🏷️",
         "note": "my name 是“我的名字”。把自己的名字接在 My name is 后面。",
-        "audio": "phrases/voice-002.wav"
+        "audio": "phrases/voice-002.flac"
       },
       {
         "en": "friend",
@@ -28,7 +28,7 @@ window.COURSE_LESSONS = [
         "cue": "你把认识很久的朋友介绍给新同学。",
         "emoji": "🤝",
         "note": "a friend 是“一位朋友”。试着边指合照边读。",
-        "audio": "phrases/voice-003.wav"
+        "audio": "phrases/voice-003.flac"
       },
       {
         "en": "bye",
@@ -36,7 +36,7 @@ window.COURSE_LESSONS = [
         "cue": "下课了，你背起书包，在门边挥手道别。",
         "emoji": "🚪",
         "note": "离开时说 Bye! 也可以说 Goodbye!",
-        "audio": "phrases/voice-004.wav"
+        "audio": "phrases/voice-004.flac"
       }
     ],
     "quiz": {
@@ -64,7 +64,7 @@ window.COURSE_LESSONS = [
         "cue": "拧开透明水瓶，把清水倒进玻璃杯。",
         "emoji": "💧",
         "note": "点水可以说 Water, please.",
-        "audio": "phrases/voice-005.wav"
+        "audio": "phrases/voice-005.flac"
       },
       {
         "en": "tea",
@@ -72,7 +72,7 @@ window.COURSE_LESSONS = [
         "cue": "提起茶包的小标签，热水慢慢变成茶色。",
         "emoji": "🍵",
         "note": "点茶可以说 Tea, please.",
-        "audio": "phrases/voice-006.wav"
+        "audio": "phrases/voice-006.flac"
       },
       {
         "en": "coffee",
@@ -80,7 +80,7 @@ window.COURSE_LESSONS = [
         "cue": "磨好的咖啡豆散发香味，深色液体滴进马克杯。",
         "emoji": "☕",
         "note": "点一杯咖啡可以说 A coffee, please.",
-        "audio": "phrases/voice-007.wav"
+        "audio": "phrases/voice-007.flac"
       },
       {
         "en": "milk",
@@ -88,7 +88,7 @@ window.COURSE_LESSONS = [
         "cue": "从冰箱拿出牛奶盒，杯底变成一片白色。",
         "emoji": "🥛",
         "note": "with milk 表示“加牛奶”。",
-        "audio": "phrases/voice-008.wav"
+        "audio": "phrases/voice-008.flac"
       }
     ],
     "quiz": {
@@ -116,7 +116,7 @@ window.COURSE_LESSONS = [
         "cue": "地图上有一列小火车，你用笔圈出它停靠的地方。",
         "emoji": "🚉",
         "note": "train station 指火车站。",
-        "audio": "phrases/voice-009.wav"
+        "audio": "phrases/voice-009.flac"
       },
       {
         "en": "left",
@@ -124,7 +124,7 @@ window.COURSE_LESSONS = [
         "cue": "站在路口，伸出左手，往左侧的小店指。",
         "emoji": "👈",
         "note": "turn left 是“向左转”。",
-        "audio": "phrases/voice-010.wav"
+        "audio": "phrases/voice-010.flac"
       },
       {
         "en": "right",
@@ -132,7 +132,7 @@ window.COURSE_LESSONS = [
         "cue": "站在同一个路口，换用右手指向街对面。",
         "emoji": "👉",
         "note": "turn right 是“向右转”。",
-        "audio": "phrases/voice-011.wav"
+        "audio": "phrases/voice-011.flac"
       },
       {
         "en": "straight",
@@ -140,7 +140,7 @@ window.COURSE_LESSONS = [
         "cue": "食指沿桌面向前滑，一直走到桌边。",
         "emoji": "⬆️",
         "note": "go straight 是“一直往前走”。",
-        "audio": "phrases/voice-012.wav"
+        "audio": "phrases/voice-012.flac"
       }
     ],
     "quiz": {
@@ -168,7 +168,7 @@ window.COURSE_LESSONS = [
         "cue": "日历上星期六和星期日挨在一起，你给这两格画圈。",
         "emoji": "🗓️",
         "note": "this weekend 是“这个周末”。",
-        "audio": "phrases/voice-013.wav"
+        "audio": "phrases/voice-013.flac"
       },
       {
         "en": "park",
@@ -176,7 +176,7 @@ window.COURSE_LESSONS = [
         "cue": "你在地图上点了一片有草坪、长椅和步道的绿地。",
         "emoji": "🌳",
         "note": "at the park 是“在公园”。",
-        "audio": "phrases/voice-014.wav"
+        "audio": "phrases/voice-014.flac"
       },
       {
         "en": "morning",
@@ -184,7 +184,7 @@ window.COURSE_LESSONS = [
         "cue": "太阳刚升起来，你在早餐旁放好当天的日程表。",
         "emoji": "🌅",
         "note": "in the morning 是“在上午”。",
-        "audio": "phrases/voice-015.wav"
+        "audio": "phrases/voice-015.flac"
       },
       {
         "en": "afternoon",
@@ -192,7 +192,7 @@ window.COURSE_LESSONS = [
         "cue": "吃过午饭后，手机显示两点，你准备出门。",
         "emoji": "🌤️",
         "note": "in the afternoon 是“在下午”。",
-        "audio": "phrases/voice-016.wav"
+        "audio": "phrases/voice-016.flac"
       }
     ],
     "quiz": {
@@ -220,7 +220,7 @@ window.COURSE_LESSONS = [
         "cue": "你指向自己胸口，对第一次见面的人说出名字。",
         "emoji": "🙋",
         "note": "I'm 是 I am 的缩写。把 Lin 换成你自己的名字。",
-        "audio": "phrases/voice-017.wav"
+        "audio": "phrases/voice-017.flac"
       },
       {
         "en": "What's your name?",
@@ -228,7 +228,7 @@ window.COURSE_LESSONS = [
         "cue": "对方的名牌翻过去了，你想知道怎么称呼对方。",
         "emoji": "🏷️",
         "note": "What's 是 What is 的缩写。your 指对方的。",
-        "audio": "phrases/voice-018.wav"
+        "audio": "phrases/voice-018.flac"
       },
       {
         "en": "Nice to meet you.",
@@ -236,7 +236,7 @@ window.COURSE_LESSONS = [
         "cue": "互报姓名后，你微笑着和新同学握手。",
         "emoji": "🤝",
         "note": "这句话常在第一次见面时说。",
-        "audio": "phrases/voice-019.wav"
+        "audio": "phrases/voice-019.flac"
       },
       {
         "en": "Nice to meet you, too.",
@@ -244,7 +244,7 @@ window.COURSE_LESSONS = [
         "cue": "对方先伸出手说很高兴认识你，你握住他的手回应。",
         "emoji": "🫱",
         "note": "句末的 too 表示“也”。",
-        "audio": "phrases/voice-020.wav"
+        "audio": "phrases/voice-020.flac"
       }
     ],
     "quiz": {
@@ -272,7 +272,7 @@ window.COURSE_LESSONS = [
         "cue": "抬头看菜单，指向咖啡杯图案，向店员点单。",
         "emoji": "☕",
         "note": "I'd like 表示“我想要”。也可以换成 I'd like some tea, please.",
-        "audio": "phrases/voice-021.wav"
+        "audio": "phrases/voice-021.flac"
       },
       {
         "en": "Small, please.",
@@ -280,7 +280,7 @@ window.COURSE_LESSONS = [
         "cue": "店员把大小两个杯子放在一起，你指小杯。",
         "emoji": "🥤",
         "note": "对方问 Small or large? 时可以这样回答。",
-        "audio": "phrases/voice-022.wav"
+        "audio": "phrases/voice-022.flac"
       },
       {
         "en": "With milk, please.",
@@ -288,7 +288,7 @@ window.COURSE_LESSONS = [
         "cue": "看见牛奶壶，你做出往咖啡里倒奶的动作。",
         "emoji": "🥛",
         "note": "with 表示“带有、加上”。",
-        "audio": "phrases/voice-023.wav"
+        "audio": "phrases/voice-023.flac"
       },
       {
         "en": "That's all, thanks.",
@@ -296,7 +296,7 @@ window.COURSE_LESSONS = [
         "cue": "店员问还要什么时，你合上菜单，微笑致谢。",
         "emoji": "✅",
         "note": "Anything else? 表示“还需要别的吗？”",
-        "audio": "phrases/voice-024.wav"
+        "audio": "phrases/voice-024.flac"
       }
     ],
     "quiz": {
@@ -324,7 +324,7 @@ window.COURSE_LESSONS = [
         "cue": "你遇到一位路人，开口问路前先引起他的注意。",
         "emoji": "🙋",
         "note": "把 Excuse me. 放在请求或问路前面。",
-        "audio": "phrases/voice-025.wav"
+        "audio": "phrases/voice-025.flac"
       },
       {
         "en": "Where's the train station?",
@@ -332,7 +332,7 @@ window.COURSE_LESSONS = [
         "cue": "手机地图没有定位，你指向火车图标向路人求助。",
         "emoji": "🚉",
         "note": "Where's 是 Where is 的缩写。也可以把 the train station 换成 the park。",
-        "audio": "phrases/voice-026.wav"
+        "audio": "phrases/voice-026.flac"
       },
       {
         "en": "Go straight.",
@@ -340,7 +340,7 @@ window.COURSE_LESSONS = [
         "cue": "你的食指从地图上的小人出发，沿着马路直走。",
         "emoji": "⬆️",
         "note": "go 表示“走”。配合向前的手势记忆。",
-        "audio": "phrases/voice-027.wav"
+        "audio": "phrases/voice-027.flac"
       },
       {
         "en": "Do I turn left here?",
@@ -348,7 +348,7 @@ window.COURSE_LESSONS = [
         "cue": "你在十字路口停下，伸出左手再次确认。",
         "emoji": "👈",
         "note": "把 left 换成 right，就能确认是否右转。",
-        "audio": "phrases/voice-028.wav"
+        "audio": "phrases/voice-028.flac"
       }
     ],
     "quiz": {
@@ -376,7 +376,7 @@ window.COURSE_LESSONS = [
         "cue": "你打开周末的日历，两格都是空白，准备约朋友。",
         "emoji": "📅",
         "note": "这里的 free 是“有空”。",
-        "audio": "phrases/voice-029.wav"
+        "audio": "phrases/voice-029.flac"
       },
       {
         "en": "Let's meet at the park.",
@@ -384,7 +384,7 @@ window.COURSE_LESSONS = [
         "cue": "你把手机地图上公园的位置发给朋友。",
         "emoji": "🌳",
         "note": "Let's 表示“我们……吧”。",
-        "audio": "phrases/voice-030.wav"
+        "audio": "phrases/voice-030.flac"
       },
       {
         "en": "How about two?",
@@ -392,7 +392,7 @@ window.COURSE_LESSONS = [
         "cue": "朋友问几点见，你把时钟指针拨到两点。",
         "emoji": "🕑",
         "note": "当双方已经知道在商量时间时，two 可以直接指两点。",
-        "audio": "phrases/voice-031.wav"
+        "audio": "phrases/voice-031.flac"
       },
       {
         "en": "See you then.",
@@ -400,7 +400,7 @@ window.COURSE_LESSONS = [
         "cue": "时间地点都定好了，你点下日历里的保存。",
         "emoji": "👋",
         "note": "then 指刚才说好的那个时间。",
-        "audio": "phrases/voice-032.wav"
+        "audio": "phrases/voice-032.flac"
       }
     ],
     "quiz": {
@@ -428,7 +428,7 @@ window.COURSE_LESSONS = [
         "cue": "英语角门口有人朝你走来微笑挥手，你也挥挥手。",
         "emoji": "👋",
         "note": "对方说 Hi 或 Hello 时，你也可以用这两个词回应。",
-        "audio": "phrases/voice-033.wav"
+        "audio": "phrases/voice-033.flac"
       },
       {
         "en": "I'm Lin.",
@@ -436,7 +436,7 @@ window.COURSE_LESSONS = [
         "cue": "指着胸前写有“林”的名牌，告诉对方你的名字。",
         "emoji": "🏷️",
         "note": "换成自己的名字也可以。",
-        "audio": "phrases/voice-034.wav"
+        "audio": "phrases/voice-034.flac"
       },
       {
         "en": "Nice to meet you, too.",
@@ -444,7 +444,7 @@ window.COURSE_LESSONS = [
         "cue": "对方说很高兴认识你，你伸手回应。",
         "emoji": "🤝",
         "note": "留意回应结尾的 too。",
-        "audio": "phrases/voice-020.wav"
+        "audio": "phrases/voice-020.flac"
       }
     ],
     "quiz": {
@@ -468,8 +468,8 @@ window.COURSE_LESSONS = [
           "Hi!",
           "Hi there!"
         ],
-        "audio": "phrases/voice-035.wav",
-        "modelAudio": "phrases/voice-033.wav"
+        "audio": "phrases/voice-035.flac",
+        "modelAudio": "phrases/voice-033.flac"
       },
       {
         "en": "I'm Sam. What's your name?",
@@ -481,8 +481,8 @@ window.COURSE_LESSONS = [
           "My name is Lin.",
           "Hi, I'm Lin."
         ],
-        "audio": "phrases/voice-036.wav",
-        "modelAudio": "phrases/voice-034.wav"
+        "audio": "phrases/voice-036.flac",
+        "modelAudio": "phrases/voice-034.flac"
       },
       {
         "en": "Nice to meet you, Lin.",
@@ -494,8 +494,8 @@ window.COURSE_LESSONS = [
           "It's nice to meet you, too.",
           "You too!"
         ],
-        "audio": "phrases/voice-037.wav",
-        "modelAudio": "phrases/voice-020.wav"
+        "audio": "phrases/voice-037.flac",
+        "modelAudio": "phrases/voice-020.flac"
       }
     ]
   },
@@ -512,7 +512,7 @@ window.COURSE_LESSONS = [
         "cue": "店员拿起笔，等你指向菜单上的饮品。",
         "emoji": "📋",
         "note": "听到 like，就准备说出想点的东西。",
-        "audio": "phrases/voice-038.wav"
+        "audio": "phrases/voice-038.flac"
       },
       {
         "en": "Small or large?",
@@ -520,7 +520,7 @@ window.COURSE_LESSONS = [
         "cue": "店员举起两个不同大小的杯子等你选。",
         "emoji": "🥤",
         "note": "or 把两种选择连在一起。",
-        "audio": "phrases/voice-039.wav"
+        "audio": "phrases/voice-039.flac"
       },
       {
         "en": "Anything else?",
@@ -528,7 +528,7 @@ window.COURSE_LESSONS = [
         "cue": "店员看着点单屏幕，等你决定是否加点。",
         "emoji": "🧾",
         "note": "不加点时可以说 That's all, thanks.",
-        "audio": "phrases/voice-040.wav"
+        "audio": "phrases/voice-040.flac"
       }
     ],
     "quiz": {
@@ -552,8 +552,8 @@ window.COURSE_LESSONS = [
           "A coffee, please.",
           "Can I have a coffee, please?"
         ],
-        "audio": "phrases/voice-041.wav",
-        "modelAudio": "phrases/voice-021.wav"
+        "audio": "phrases/voice-041.flac",
+        "modelAudio": "phrases/voice-021.flac"
       },
       {
         "en": "Small or large?",
@@ -565,8 +565,8 @@ window.COURSE_LESSONS = [
           "A small one, please.",
           "A small coffee, please."
         ],
-        "audio": "phrases/voice-039.wav",
-        "modelAudio": "phrases/voice-022.wav"
+        "audio": "phrases/voice-039.flac",
+        "modelAudio": "phrases/voice-022.flac"
       },
       {
         "en": "Anything else?",
@@ -578,8 +578,8 @@ window.COURSE_LESSONS = [
           "No, thanks.",
           "That's it, thank you."
         ],
-        "audio": "phrases/voice-040.wav",
-        "modelAudio": "phrases/voice-024.wav"
+        "audio": "phrases/voice-040.flac",
+        "modelAudio": "phrases/voice-024.flac"
       }
     ]
   },
@@ -596,7 +596,7 @@ window.COURSE_LESSONS = [
         "cue": "你举着地图张望，一位路人走上前来。",
         "emoji": "🗺️",
         "note": "这时可以直接说出自己想找的地方。",
-        "audio": "phrases/voice-042.wav"
+        "audio": "phrases/voice-042.flac"
       },
       {
         "en": "Go straight to the corner.",
@@ -604,7 +604,7 @@ window.COURSE_LESSONS = [
         "cue": "沿着人行道向前走，在两条街交接的地方停下。",
         "emoji": "📍",
         "note": "corner 就是街角。",
-        "audio": "phrases/voice-043.wav"
+        "audio": "phrases/voice-043.flac"
       },
       {
         "en": "Yes, turn left there.",
@@ -612,7 +612,7 @@ window.COURSE_LESSONS = [
         "cue": "路人指向前方街角，再用手往左一划。",
         "emoji": "👈",
         "note": "there 指对方刚说过或指过的地方。",
-        "audio": "phrases/voice-044.wav"
+        "audio": "phrases/voice-044.flac"
       }
     ],
     "quiz": {
@@ -636,8 +636,8 @@ window.COURSE_LESSONS = [
           "Where is the train station?",
           "Excuse me, where's the train station?"
         ],
-        "audio": "phrases/voice-042.wav",
-        "modelAudio": "phrases/voice-026.wav"
+        "audio": "phrases/voice-042.flac",
+        "modelAudio": "phrases/voice-026.flac"
       },
       {
         "en": "Go straight to the corner.",
@@ -649,8 +649,8 @@ window.COURSE_LESSONS = [
           "Turn left at the corner?",
           "Do I turn left at the corner?"
         ],
-        "audio": "phrases/voice-043.wav",
-        "modelAudio": "phrases/voice-045.wav"
+        "audio": "phrases/voice-043.flac",
+        "modelAudio": "phrases/voice-045.flac"
       },
       {
         "en": "Yes, turn left there. The station is on your right.",
@@ -662,8 +662,8 @@ window.COURSE_LESSONS = [
           "Thanks so much.",
           "Thanks for your help."
         ],
-        "audio": "phrases/voice-046.wav",
-        "modelAudio": "phrases/voice-047.wav"
+        "audio": "phrases/voice-046.flac",
+        "modelAudio": "phrases/voice-047.flac"
       }
     ]
   },
@@ -680,7 +680,7 @@ window.COURSE_LESSONS = [
         "cue": "朋友的消息弹出，你看了一眼空白的周末日历。",
         "emoji": "📅",
         "note": "Yes, I am. 可以回答“是的，我有空”。",
-        "audio": "phrases/voice-029.wav"
+        "audio": "phrases/voice-029.flac"
       },
       {
         "en": "Where should we meet?",
@@ -688,7 +688,7 @@ window.COURSE_LESSONS = [
         "cue": "地图打开了，朋友等你选见面地点。",
         "emoji": "📍",
         "note": "听到 where，回答一个地点。",
-        "audio": "phrases/voice-048.wav"
+        "audio": "phrases/voice-048.flac"
       },
       {
         "en": "What time works for you?",
@@ -696,7 +696,7 @@ window.COURSE_LESSONS = [
         "cue": "朋友点开时钟，等你提一个合适的时间。",
         "emoji": "🕑",
         "note": "听到 what time，回答一个时间。",
-        "audio": "phrases/voice-049.wav"
+        "audio": "phrases/voice-049.flac"
       }
     ],
     "quiz": {
@@ -720,8 +720,8 @@ window.COURSE_LESSONS = [
           "Saturday afternoon works for me.",
           "I'm free on Saturday afternoon."
         ],
-        "audio": "phrases/voice-029.wav",
-        "modelAudio": "phrases/voice-050.wav"
+        "audio": "phrases/voice-029.flac",
+        "modelAudio": "phrases/voice-050.flac"
       },
       {
         "en": "Great! Where should we meet?",
@@ -733,8 +733,8 @@ window.COURSE_LESSONS = [
           "How about the park?",
           "At the park."
         ],
-        "audio": "phrases/voice-051.wav",
-        "modelAudio": "phrases/voice-030.wav"
+        "audio": "phrases/voice-051.flac",
+        "modelAudio": "phrases/voice-030.flac"
       },
       {
         "en": "What time works for you?",
@@ -746,8 +746,8 @@ window.COURSE_LESSONS = [
           "Two o'clock works for me.",
           "Let's meet at two."
         ],
-        "audio": "phrases/voice-049.wav",
-        "modelAudio": "phrases/voice-031.wav"
+        "audio": "phrases/voice-049.flac",
+        "modelAudio": "phrases/voice-031.flac"
       }
     ]
   }

@@ -2,3 +2,5 @@
 .openai/
 node_modules/
 packages/
+src-tauri/target/
+src-tauri/gen/
