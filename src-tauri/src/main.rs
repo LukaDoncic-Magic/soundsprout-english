@@ -28,7 +28,11 @@ fn main() {
             });
             let mut initialize = format!(
                 "window.LICENSE_TEXT = {};",
-                serde_json::to_string(include_str!("../../dist/licenses/notices.txt"))?
+                serde_json::to_string(concat!(
+                    include_str!("../../LICENSE"),
+                    "\n\n",
+                    include_str!("../../dist/licenses/notices.txt")
+                ))?
             );
             if let Some(progress) = progress.filter(|progress| !progress.is_empty()) {
                 initialize.push_str(&format!(
@@ -52,7 +56,7 @@ fn main() {
                     if url.scheme() == "https" && !app_origin(&url)
                         && url.username().is_empty() && url.password().is_none()
                     {
-                        open::that_in_background(url.as_str());
+                        let _ = open::that(url.as_str());
                     }
                     NewWindowResponse::Deny
                 })
