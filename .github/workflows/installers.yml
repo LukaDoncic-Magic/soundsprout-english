@@ -1,0 +1,157 @@
+name: Build installers
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dev
+      - main
+    paths:
+      - '.github/workflows/installers.yml'
+      - 'android/**'
+      - 'build/**'
+      - 'desktop/**'
+      - 'dist/**'
+      - 'capacitor.config.json'
+      - 'electron-builder.yml'
+      - 'package.json'
+      - 'package-lock.json'
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-15
+          - arch: x64
+            runner: macos-15-intel
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run package:mac -- --${{ matrix.arch }}
+      - name: Verify disk image and application
+        shell: bash
+        run: |
+          set -euo pipefail
+          dmg=$(find packages -maxdepth 1 -name '*.dmg' -type f -print -quit)
+          test -n "$dmg"
+          hdiutil verify "$dmg"
+          mount="$RUNNER_TEMP/soundsprout-disk"
+          mkdir -p "$mount"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$dmg"
+          trap 'hdiutil detach "$mount"' EXIT
+          app=$(find "$mount" -maxdepth 1 -name '*.app' -print -quit)
+          test -n "$app"
+          codesign --verify --deep --strict "$app"
+          plutil -extract NSMicrophoneUsageDescription raw "$app/Contents/Info.plist"
+          executable=$(plutil -extract CFBundleExecutable raw "$app/Contents/Info.plist")
+          lipo "$app/Contents/MacOS/$executable" -verify_arch "${{ matrix.arch == 'x64' && 'x86_64' || 'arm64' }}"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: soundsprout-macos-${{ matrix.arch }}
+          path: packages/*.dmg
+          compression-level: 0
+          if-no-files-found: error
+
+  windows:
+    name: Windows (${{ matrix.arch }})
+    runs-on: windows-2025
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run package:win -- --${{ matrix.arch }}
+      - name: Verify installer archive
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem packages -Filter '*.exe' -File
+          if ($installer.Count -ne 1) { throw 'Expected one Windows installer' }
+          7z t $installer.FullName
+          if ($LASTEXITCODE -ne 0) { throw 'Installer archive is invalid' }
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: soundsprout-windows-${{ matrix.arch }}
+          path: packages/*.exe
+          compression-level: 0
+          if-no-files-found: error
+
+  android:
+    name: Android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - run: npm ci --no-audit --no-fund
+      - run: npm run android:sync
+      - name: Install Android build tools
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: 'platforms;android-36 build-tools;36.0.0'
+      - name: Build Android APKs
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug assembleRelease
+      - name: Verify APK signature and bundled course
+        run: |
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$apk"
+          unzip -t "$apk"
+          unzip -p "$apk" assets/public/listen-reply.js >/dev/null
+          version=$(node -p 'require("./package.json").version')
+          mkdir -p packages
+          cp "$apk" "packages/SoundSprout-$version-android.apk"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: soundsprout-android
+          path: packages/*.apk
+          compression-level: 0
+          if-no-files-found: error
+      - name: Verify the release APK before signing
+        run: |
+          set -euo pipefail
+          apk=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "$apk"
+          unzip -tq "$apk"
+          unzip -p "$apk" assets/public/listen-reply.js >/dev/null
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: soundsprout-android-release-unsigned
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+          compression-level: 0
+          if-no-files-found: error

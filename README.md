@@ -5,7 +5,7 @@
 <p align="center">面向中文零基础学习者的美式英语练习应用。<br>用画面和动作记住发音，从第一声跟读练到日常对话。</p>
 
 <p align="center">
-  <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/archive/refs/heads/main.zip">下载 ZIP</a> ·
+  <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest">下载安装包</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="#学习路线">学习路线</a> ·
   <a href="#许可">MIT 许可</a>
@@ -17,13 +17,12 @@
 
 ## 快速开始
 
-1. 点击上方「下载 ZIP」，解压项目。
-2. 用浏览器打开解压目录里的 `dist/index.html`。
-3. 在学习首页点击「开始学习」，进入第一课「绵羊和小船」。
+1. 在 [GitHub Releases](https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest) 下载与你的设备对应的安装包。
+2. 安装并打开「声芽英语」，点击「开始学习」，进入第一课「绵羊和小船」。
 
-课程、图片和示范音频都随项目提供。学习进度和个人联想保存在当前浏览器。
+课程、图片和示范音频支持离线使用。学习进度和个人联想保存在当前应用中。
 
-要使用跟读录音，在已安装 Python 3 的电脑上进入项目目录运行下方命令。然后访问 [http://localhost:8000](http://localhost:8000)，在录音时允许浏览器使用麦克风。
+也可以[下载源码 ZIP](https://github.com/LukaDoncic-Magic/soundsprout-english/archive/refs/heads/main.zip)，解压后在浏览器中打开 `dist/index.html`。使用网页版的跟读录音时，请在项目目录运行以下命令，再访问 [http://localhost:8000](http://localhost:8000) 并允许浏览器使用麦克风。
 
 ```sh
 python3 -m http.server 8000 --directory dist
@@ -52,6 +51,32 @@ python3 -m http.server 8000 --directory dist
 | 看图换词说整句 | 看着饮品图练点单。先听示范，再听写整句，最后换一种饮品独立开口。 |
 | 听懂对方，再接一句 | 先听店员问话，再开口回答。输入堂食或外带，听店员接上一句。用过提示的句子会进入复练。 |
 | 今日复练 | 自动收集练习错题，每组最多 5 道。先练容易混淆的内容，答对后延长复练间隔。 |
+
+## 安装包
+
+在发布页的「Assets」中选择与你设备对应的文件。
+
+| 平台 | 安装文件 |
+| --- | --- |
+| macOS | Apple 芯片选择 `mac-arm64.dmg`，Intel 芯片选择 `mac-x64.dmg`。打开后将应用拖入「应用程序」。 |
+| Windows | Intel 或 AMD 电脑选择 `win-x64.exe`，Windows on ARM 设备选择 `win-arm64.exe`。运行安装程序并按提示操作。 |
+| Android | Android 7.0 及以上下载 `android.apk`，在手机上打开并按系统提示安装。 |
+
+发布说明会注明各平台的签名状态。首次录音时，请按系统提示授予麦克风权限。
+
+### 从源码构建
+
+先运行 `npm ci`（需要 Node.js 22 或更新版本），再选择对应平台的命令。
+
+| 平台 | 打包命令 |
+| --- | --- |
+| macOS | `npm run package:mac -- --arm64`，Intel 芯片改为 `--x64` |
+| Windows | `npm run package:win -- --x64`，ARM 设备改为 `--arm64` |
+| Android | `npm run android:sync` 后，在 `android` 目录运行 `./gradlew assembleDebug`。需要 JDK 21 和 Android SDK 36。 |
+
+桌面安装包输出到 `packages`。Android APK 输出到 `android/app/build/outputs/apk/debug`。
+
+[GitHub Actions](https://github.com/LukaDoncic-Magic/soundsprout-english/actions?query=workflow%3A%22Build+installers%22) 同时构建 Android 调试 APK 和未签名的发布 APK。打包负责人使用同一个发布密钥签署各版本 APK，以支持后续覆盖升级。Android 的 `versionCode` 在每次正式发布时递增。
 
 ## 项目结构
 

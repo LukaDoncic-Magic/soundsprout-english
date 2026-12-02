@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.lukadoncicmagic.soundsprout",
+  "appName": "声芽英语",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#184c38"
+  }
+}
