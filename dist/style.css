@@ -269,3 +269,53 @@ button.seek-pin:hover{filter:brightness(1.16)}
  .sprint-stats dt{font-size:12px}
  .sprint-keys{gap:6px}
 }
+
+.homePractice .dub-entry{grid-column:1/-1;min-height:70px;background:#eceff0;border-color:#d2dce0}
+.homePractice .dub-entry:hover{background:#e2eaed;border-color:#a9c0c8}
+.dub-entry-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:10px;background:#dbe8ed;color:#284f60}
+.dub-entry-icon .icon{width:24px;height:24px}
+.dub-page{max-width:1010px;margin:0 auto}
+.dub-page h1{margin-bottom:14px}
+.dub-page :focus-visible{outline:3px solid #2f785d;outline-offset:3px}
+.dub-library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.dub-card{overflow:hidden}
+.dub-art{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#e4ebea}
+.dub-card>div{padding:17px 20px 20px}
+.dub-card h2,.dub-scene h2,.dub-stage h2,.dub-result h2{margin:0 0 8px}
+.dub-card .dub-location,.dub-location{margin:0 0 6px;font-size:14px;color:#426253;font-weight:680}
+.dub-card p{margin:0 0 15px;color:#4b6355}
+.dub-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:start;gap:18px}
+.dub-scene{border:1px solid #dce2d9;border-radius:14px;overflow:hidden;background:#f0f4ef}
+.dub-scene h2,.dub-scene p{margin-inline:15px}
+.dub-scene h2{margin-top:13px}
+.dub-scene p{margin-top:5px;margin-bottom:13px;color:#455f52}
+.dub-stage,.dub-result{min-width:0;padding:clamp(15px,3vw,24px)}
+.dub-roles{display:grid;gap:9px;margin:14px 0}
+.dub-role{padding:12px 14px;background:#eff4ef;border:1px solid #e0e8df;border-radius:8px}
+.dub-role h3{font-size:17px;margin:0 0 8px}
+.dub-privacy,.dub-play-status{font-size:14px;color:#4b6254}
+.dub-line{margin:13px 0;padding:15px 16px;border-radius:10px;background:#edf2f5;border-left:4px solid #537b8d}
+.dub-line-mine{background:#edf4ed;border-left-color:#397758}
+.dub-speaker{margin:0 0 6px;color:#416052;font-size:14px;font-weight:750}
+.dub-english{font-size:clamp(22px,3vw,31px);line-height:1.21;font-weight:730;color:#203b31;margin:0 0 12px}
+.dub-line summary{color:#38604c;font-size:14px}
+.dub-line details p{margin:7px 0 0;color:#3e5147}
+.dub-demo{margin-bottom:13px}
+.dub-step{margin:14px 0 7px}
+.dub-page button{min-height:40px}
+.dub-result{max-width:780px;margin:0 auto}
+.dub-play-status{min-height:20px;margin:8px 0}
+.dub-track{display:grid;gap:7px;margin:12px 0 20px;padding:0;list-style:none}
+.dub-track li{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px 10px;border:1px solid transparent;border-radius:8px;background:#f2f5f1}
+.dub-track li[aria-current="true"]{border-color:#62967a;background:#e2f0e5}
+.dub-track-number{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#dce9df;color:#32523f;font-size:13px;font-weight:750}
+.dub-track-role{font-size:13px;color:#486453;font-weight:650}
+.dub-track p{margin:3px 0 0;font-weight:650}
+@media(max-width:690px){
+ .dub-library,.dub-layout{grid-template-columns:1fr;gap:11px}
+ .dub-scene .dub-art{max-height:195px;object-fit:contain}
+ .dub-entry-icon{width:38px;height:38px}
+ .dub-card>div{padding:14px 15px 16px}
+ .dub-track li{padding:7px;grid-template-columns:23px minmax(0,1fr) auto;gap:6px}
+ .dub-track .secondary{padding-inline:9px}
+}
