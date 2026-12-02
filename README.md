@@ -51,6 +51,7 @@ python3 -m http.server 8000 --directory dist
 | 看图换词说整句 | 看着饮品图练点单。先听示范，再听写整句，最后换一种饮品独立开口。 |
 | 听懂对方，再接一句 | 先听店员问话，再开口回答。输入堂食或外带，听店员接上一句。用过提示的句子会进入复练。 |
 | 英语寻物闯关 | 在房间里听词认物、听句找位置，再用英语回答。每局更换物品和藏放位置。 |
+| 60 秒听音拼词 | 听常用词的发音，用键盘或点字母拼写。可以挑战个人纪录，也可以不限时练习，拼错或跳过的词会进入今日复练。 |
 | 今日复练 | 自动收集练习错题，每组最多 5 道。先练容易混淆的内容，答对后延长复练间隔。 |
 
 ## 安装包
@@ -96,6 +97,7 @@ python3 -m http.server 8000 --directory dist
 | [dist/picture-sentence.js](dist/picture-sentence.js) | 看图换词、整句听写与独立点单 |
 | [dist/listen-reply.js](dist/listen-reply.js) | 听力提示、键盘回答与对话分支 |
 | [dist/seek-room.js](dist/seek-room.js) | 寻物关卡、语音线索与位置问答 |
+| [dist/word-sprint.js](dist/word-sprint.js) | 听音拼词、限时挑战和个人纪录 |
 | [dist/daily-practice.js](dist/daily-practice.js) | 错题收集与复练安排 |
 
 ## 许可
