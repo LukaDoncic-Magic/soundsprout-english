@@ -154,6 +154,50 @@
 .reply-result-visual{position:relative;width:min(100%,270px);margin:0}
 .reply-result-visual figcaption{position:absolute;left:11px;bottom:11px;padding:4px 11px;border-radius:7px;background:#fffdf2;color:var(--ink);font-size:14px;font-weight:650}
 .daily-reply-scenes{max-width:255px;margin:10px 0}
+
+.homePractice .seek-entry{grid-column:1/-1;min-height:76px;background:#f4f1df;border-color:#e6ddbd}
+.homePractice .seek-entry:hover{background:#f0e8ca;border-color:#c8b87e}
+.seek-entry img{width:72px;height:54px;object-fit:cover;border-radius:8px;flex:none}
+.seek-page{max-width:1080px;margin:0 auto}
+.seek-heading{margin-bottom:18px}
+.seek-heading .sub{color:var(--green);font-weight:750}
+.seek-heading h1{margin:2px 0 0}
+.seek-layout{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(0,1fr);gap:18px;align-items:start}
+.seek-scene{position:relative;overflow:hidden;border-radius:16px;background:#e8ddbb;border:1px solid #d9cfac}
+.seek-scene>img{display:block;width:100%;height:auto}
+.seek-pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(44px,8vw,68px);height:clamp(44px,8vw,68px);border:2px solid #fffdf4;border-radius:50%;background:#28563b;color:#fff;font-size:19px;font-weight:800;box-shadow:0 3px 11px #30220966;padding:4px}
+.seek-pin.under-chair{left:15%;top:79%}
+.seek-pin.on-bed{left:47%;top:56%}
+.seek-pin.by-window{left:81%;top:45%}
+.seek-pin.seek-object{background:#fff9e8;color:#33332b;border-color:#fffdf4}
+.seek-pin .object{display:grid;place-items:center;width:100%;height:100%;font-size:clamp(22px,5vw,40px)}
+.seek-pin .object img{max-width:82%;max-height:82%;width:auto;height:auto}
+.seek-pin.seek-found{box-shadow:0 0 0 3px #397647,0 3px 10px #30220985}
+.seek-pin.seek-miss{box-shadow:0 0 0 3px #a42f26,0 3px 10px #30220985}
+button.seek-pin:hover{filter:brightness(1.16)}
+.seek-pin:focus-visible{outline:3px solid #142719;outline-offset:4px}
+.seek-task{padding:20px}
+.seek-task h2{margin:0 0 10px;line-height:1.25}
+.seek-task .intro{margin:0 0 12px}
+.seek-task .feedback:empty{display:none}
+.seek-task form{margin-top:14px}
+.seek-task form label{display:block;margin-bottom:5px;font-weight:650}
+.seek-task .picture-input-row .field{min-width:0}
+.seek-help{margin:10px 0}
+.seek-help p{margin:5px 0}
+.seek-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0 0 14px}
+.seek-steps li{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:8px;background:#eef1e8;color:#435746;font-size:14px}
+.seek-steps li span{display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:50%;background:#e0e9d8;font-weight:750}
+.seek-steps li .icon{width:14px;height:14px}
+.seek-steps [aria-current="step"]{background:#dcebd1;color:#183c29;font-weight:750}
+.seek-steps .passed span{color:white;background:#397647}
+@media(max-width:720px){
+ .seek-layout{grid-template-columns:1fr;gap:11px}
+ .seek-task{padding:15px}
+ .seek-steps li{padding:6px;font-size:12px;gap:4px}
+ .seek-steps li span{width:18px;height:18px}
+ .seek-entry img{width:55px;height:48px}
+}
 @media(max-width:730px){
  .reply-layout{grid-template-columns:1fr;gap:13px}
  .reply-layout .reply-scenes{max-width:420px}

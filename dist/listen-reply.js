@@ -3,15 +3,15 @@
 window.createListenReply = function createListenReply({
   escape, audioButton, icon, resource, recorder, render, play, clearMedia, notify, onHint
 }) {
-  const question = {text:'For here or to go?', audio:'phrases/listen-cafe-question.wav'};
+  const question = {text:'For here or to go?', audio:'phrases/listen-cafe-question.flac'};
   const branches = {
     here: {
       name:'在店里喝',
       alt:'咖啡店的餐桌、椅子和桌上的陶瓷杯',
       answer:'For here, please.',
-      answerAudio:'phrases/listen-cafe-here-answer.wav',
+      answerAudio:'phrases/listen-cafe-here-answer.flac',
       clerk:'Sure, you can take a seat.',
-      clerkAudio:'phrases/listen-cafe-here-clerk.wav',
+      clerkAudio:'phrases/listen-cafe-here-clerk.flac',
       meaning:'好的，你可以找个位置坐。',
       forms:['for here','here','dine in','eat in','for here is fine','i will have it here',
         'ill have it here','id like it for here','i want to drink it here','can i have it for here']
@@ -20,9 +20,9 @@ window.createListenReply = function createListenReply({
       name:'打包带走',
       alt:'柜台上折好袋口的牛皮纸外带袋和带盖咖啡杯',
       answer:'To go, please.',
-      answerAudio:'phrases/listen-cafe-go-answer.wav',
+      answerAudio:'phrases/listen-cafe-go-answer.flac',
       clerk:"Sure, I'll put it in a bag.",
-      clerkAudio:'phrases/listen-cafe-go-clerk.wav',
+      clerkAudio:'phrases/listen-cafe-go-clerk.flac',
       meaning:'好的，我帮你装进袋子里。',
       forms:['to go','takeout','take out','takeaway','take away','i will take it to go',
         'ill take it to go','id like it to go','can i get it to go','can i have it to go']
