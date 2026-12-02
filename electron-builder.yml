@@ -1,0 +1,31 @@
+appId: io.github.lukadoncicmagic.soundsprout
+productName: 声芽英语
+executableName: SoundSprout
+asar: true
+npmRebuild: false
+artifactName: SoundSprout-${version}-${os}-${arch}.${ext}
+directories:
+  output: packages
+files:
+  - dist/**
+  - desktop/main.cjs
+  - LICENSE
+mac:
+  category: public.app-category.education
+  icon: build/icon.png
+  identity: "-"
+  hardenedRuntime: false
+  notarize: false
+  extendInfo:
+    NSMicrophoneUsageDescription: 声芽英语使用麦克风录制你的跟读和对话，供你在本机回听。
+win:
+  icon: build/icon.png
+  target: nsis
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: 声芽英语
+dmg:
+  title: 声芽英语

@@ -53,6 +53,22 @@ python3 -m http.server 8000 --directory dist
 | 听懂对方，再接一句 | 先听店员问话，再开口回答。输入堂食或外带，听店员接上一句。用过提示的句子会进入复练。 |
 | 今日复练 | 自动收集练习错题，每组最多 5 道。先练容易混淆的内容，答对后延长复练间隔。 |
 
+## 安装包
+
+安装包内置课程、图片和示范音频。macOS 使用 `.dmg`，Windows 使用 `.exe`，Android 使用 `.apk`。选择与你电脑芯片对应的版本。
+
+在 [GitHub Actions](https://github.com/LukaDoncic-Magic/soundsprout-english/actions?query=workflow%3A%22Build+installers%22) 打开成功的构建，下载对应平台的产物。当前构建用于测试安装。macOS 使用本地签名，Windows 安装包未做发行签名，Android 使用调试签名。
+
+本地打包先运行 `npm ci`（需要 Node.js 22 或更新版本），再按平台运行：
+
+| 平台 | 打包命令 |
+| --- | --- |
+| macOS | `npm run package:mac -- --arm64`，Intel 芯片改为 `--x64` |
+| Windows | `npm run package:win -- --x64`，ARM 设备改为 `--arm64` |
+| Android | `npm run android:sync` 后，在 `android` 目录运行 `./gradlew assembleDebug`。需要 JDK 21 和 Android SDK 36。 |
+
+桌面安装包输出到 `packages`。Android APK 输出到 `android/app/build/outputs/apk/debug`。
+
 ## 项目结构
 
 应用使用 HTML、CSS 和原生 JavaScript，浏览器可以直接运行静态文件。
