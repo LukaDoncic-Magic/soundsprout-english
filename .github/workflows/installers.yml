@@ -61,7 +61,7 @@ jobs:
           codesign --verify --deep --strict "$app"
           plutil -extract NSMicrophoneUsageDescription raw "$app/Contents/Info.plist"
           executable=$(plutil -extract CFBundleExecutable raw "$app/Contents/Info.plist")
-          lipo -verify_arch "${{ matrix.arch == 'x64' && 'x86_64' || 'arm64' }}" "$app/Contents/MacOS/$executable"
+          lipo "$app/Contents/MacOS/$executable" -verify_arch "${{ matrix.arch == 'x64' && 'x86_64' || 'arm64' }}"
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: soundsprout-macos-${{ matrix.arch }}
@@ -121,7 +121,9 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run android:sync
       - name: Install Android build tools
-        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: 'platforms;android-36 build-tools;36.0.0'
       - name: Build Android APK
         working-directory: android
         run: ./gradlew --no-daemon assembleDebug
