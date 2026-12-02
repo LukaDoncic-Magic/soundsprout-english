@@ -29,6 +29,8 @@ python3 -m http.server 8000 --directory dist
 
 课内和复习卡上都可以打开「跟写面板」。默认使用键盘输入，音标练习可点选 IPA 符号，也可切换到三行手写区。先照着范字练习，再隐藏范字回忆。最近 20 页键盘练习和 20 页手写分别保存在当前浏览器。
 
+学习首页和情景对话还有「看图换词说整句」。用水、茶、咖啡、牛奶的图片练习 `Can I have …, please?`，依次完成听示范、整句听写、换词和独立点单。
+
 ## 修改项目
 
 该项目使用 HTML、CSS 和原生 JavaScript，打开即可运行。
@@ -36,11 +38,14 @@ python3 -m http.server 8000 --directory dist
 - [音标课程](dist/phonics.js) 包含口形提示、实物联想、例词和听辨题。
 - [词汇、短句和对话](dist/course.js) 包含学习卡、情景任务和示范回答。
 - [应用逻辑](dist/app.js) 负责学习流程、复习、录音回放和进度保存。
+- [看图换词练习](dist/picture-sentence.js) 负责咖啡店练习、整句核对和进度。
 - [跟写面板](dist/writing-pad.js) 负责键盘输入、手写、范字和本地保存。
 - [样式](dist/style.css) 和 [入口页面](dist/index.html) 定义界面。
 
 ## 项目来源与许可
 
-交互参考了 [Qwerty Learner](https://github.com/RealKai42/qwerty-learner) 的发音和默写练习，以及 [Enjoy](https://github.com/ZuodaoTech/everyone-can-use-english) 的逐句跟读和录音回放。课程与界面为独立实现。
+交互参考了 [Qwerty Learner](https://github.com/RealKai42/qwerty-learner) 的发音和默写练习，以及 [Enjoy](https://github.com/ZuodaoTech/everyone-can-use-english) 的逐句跟读和录音回放，以及 [Earthworm](https://github.com/cuixueshe/earthworm) 的整句输入与听写。课程与界面为独立实现。
 
 本项目的原创程序代码采用 [MIT 许可证](LICENSE)。第三方图示、音频、词典数据和图标请按 [素材授权说明](dist/licenses/notices.txt) 使用。OpenMoji 图示适用 CC BY-SA 4.0，包含于课程中的其他素材以对应的来源和许可为准。
+
+咖啡店饮品配图由 ImageGen 生成。配图提示为「四格丝网印刷风咖啡店菜单，依次画清水、茶、咖啡和牛奶，无文字」。
