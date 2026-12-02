@@ -418,3 +418,85 @@ button.seek-pin:hover{filter:brightness(1.16)}
  .office-level{padding:12px 14px}
 }
 @media(prefers-reduced-motion:reduce){.office-impact{animation:none}}
+
+/* Coffee shop listening practice */
+.homePractice .shop-entry{grid-column:1/-1;min-height:70px;background:#faeedb;border-color:#e6cfa9}
+.homePractice .shop-entry:hover{background:#f6e5c9;border-color:#d6b87d}
+.shop-entry small,.shop-entry .picture-entry-action{color:#694a28}
+.shop-page{--shop-ink:#302c22;--shop-muted:#685b48;--shop-line:#e6d8c2;--shop-amber:#925323;max-width:1040px;margin:0 auto;color:var(--shop-ink)}
+.shop-page :focus-visible{outline:3px solid #986130;outline-offset:3px}
+.shop-page .primary{background:#85501f}
+.shop-page .primary:hover:not(:disabled){background:#663a16}
+.shop-page .soft{background:#f3e1c4;color:#664017}
+.shop-page .link{color:#734921}
+.shop-page .secondary{border-color:var(--shop-line)}
+.shop-page .panel{border-color:var(--shop-line)}
+.shop-page .controls button:not(.link){min-height:44px}
+.shop-heading,.shop-round-head,.shop-tray-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.shop-heading{margin-bottom:17px}
+.shop-heading p,.shop-round-head>p,.shop-tray-head>span{color:var(--shop-muted);font-size:14px;white-space:nowrap}
+.shop-cover{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);overflow:hidden;border:1px solid #e0c69e;border-radius:19px;background:#f6e7cc}
+.shop-cover-copy{padding:clamp(20px,4vw,43px);align-self:center}
+.shop-cover h2{font-size:clamp(27px,4vw,44px);line-height:1.18;color:#4c381e}
+.shop-cover p{color:#5d4d38;margin:11px 0 18px;max-width:280px}
+.shop-cover img{display:block;width:100%;height:100%;min-height:235px;aspect-ratio:3/2;object-fit:cover}
+.shop-shifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+.shop-page .shop-shift{--shift-accent:#926432;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:16px;border-top:4px solid var(--shift-accent)}
+.shop-shift[data-shop-shift="temperatures"]{--shift-accent:#42705e}
+.shop-shift[data-shop-shift="specials"]{--shift-accent:#86648a}
+.shop-shift-meta{display:flex;justify-content:space-between;gap:7px;align-self:stretch;color:var(--shift-accent);font-size:14px;font-weight:700}
+.shop-shift h3{font-size:19px}
+.shop-shift p:not(.shop-shift-meta){color:var(--shop-muted);font-size:15px}
+.shop-shift button{margin-top:auto}
+.shop-round-head{margin:0 0 12px;align-items:flex-end}
+.shop-round-head .link{margin-bottom:5px;padding-inline:0}
+.shop-round-head h2{font-size:clamp(21px,3vw,27px)}
+.shop-station{display:grid;grid-template-columns:minmax(255px,.88fr) minmax(0,1.12fr);align-items:start;gap:13px}
+.shop-ticket,.shop-prep,.shop-tray,.shop-recap{min-width:0;padding:clamp(14px,2.8vw,23px)}
+.shop-ticket{background:#fdf5e8;grid-column:1;grid-row:1}
+.shop-page .shop-ticket-changing{background:#ffeed8;border-left:4px solid #a35c34}
+.shop-ticket>p{margin-top:6px;color:var(--shop-muted)}
+.shop-prep{grid-column:2;grid-row:1/span 2}
+.shop-tray{grid-column:1;grid-row:2}
+.shop-listen{margin:12px 0 5px}
+.shop-transcript{margin-top:9px;padding:10px 12px;border-radius:10px;background:#fffaf1;border:1px solid var(--shop-line)}
+.shop-transcript[hidden],.shop-feedback:empty{display:none}
+.shop-line{margin:5px 0;font-weight:750;color:#50351f;font-size:clamp(20px,2.8vw,30px);line-height:1.28;overflow-wrap:anywhere}
+.shop-transcript .shop-line{font-size:clamp(18px,2.1vw,23px)}
+.shop-cue,.shop-original{margin-top:7px;font-size:15px;color:var(--shop-muted)}
+.shop-original{margin-bottom:9px;padding-bottom:7px;border-bottom:1px solid var(--shop-line)}
+.shop-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.shop-drink{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:6px 5px 8px;border:1px solid var(--shop-line);border-radius:11px;background:#fffaf3;font-size:16px}
+.shop-drink:hover{background:#faefd9}
+.shop-drink[aria-pressed="true"],.shop-option[aria-pressed="true"]{border-color:#a0612b;background:#f6e1bc;color:#573818}
+.shop-drink .drink-photo{width:100%;max-width:128px;border-radius:7px}
+.shop-drink small,.shop-option small{font-size:14px;color:#664d32;line-height:1.3;overflow-wrap:anywhere}
+.shop-options{min-inline-size:0;margin:12px 0 0;padding:0;border:0}
+.shop-options legend{font-size:15px;font-weight:700}
+.shop-options>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.shop-page .shop-option{display:grid;gap:0;min-height:46px;padding:4px 10px}
+.shop-place{margin:14px 0 0}
+.shop-empty{padding:12px;background:#fbf6ec;border-radius:9px;color:var(--shop-muted);margin:9px 0}
+.shop-cups,.shop-recap-list{display:grid;gap:6px;list-style:none;padding:0;margin:10px 0 13px}
+.shop-cups li,.shop-recap-list li{display:grid;gap:7px;align-items:center;background:#fbf6ec;border-radius:8px;padding:7px 9px}
+.shop-cups li{grid-template-columns:auto minmax(0,1fr) auto}
+.shop-cups .drink-photo{width:38px;border-radius:5px}
+.shop-cups strong,.shop-cups small,.shop-recap-list strong,.shop-recap-list span{display:block;overflow-wrap:anywhere}
+.shop-cups small,.shop-recap-list span{color:var(--shop-muted);font-size:14px}
+.shop-cup-actions{display:flex;flex-wrap:wrap;justify-content:flex-end}
+.shop-cup-actions button{min-height:40px;padding-inline:4px}
+.shop-feedback,.shop-help{margin:8px 0;color:#3c6246;font-size:15px}
+.shop-feedback.shop-error{color:#914f31}
+.shop-recap{max-width:780px;margin:0 auto}
+.shop-recap h2{margin-bottom:8px}
+.shop-ready{color:#64492d;font-weight:700}
+.shop-recap-list li{grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+.shop-recap-list .soft{max-width:200px;white-space:normal;font-size:14px;padding:6px 9px}
+@media(max-width:700px){
+ .shop-heading h1{font-size:clamp(25px,6vw,34px)}
+ .shop-cover,.shop-station,.shop-shifts{grid-template-columns:1fr;gap:9px}
+ .shop-cover-copy{grid-row:2}
+ .shop-cover img{aspect-ratio:1.9;min-height:0;max-height:240px}
+ .shop-ticket,.shop-prep,.shop-tray{grid-area:auto}
+ .shop-recap-list li{grid-template-columns:1fr;justify-items:start}
+}
