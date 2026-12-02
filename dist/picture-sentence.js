@@ -1,15 +1,15 @@
 'use strict';
 
 window.createPictureSentence = function createPictureSentence({
-  escape, audioButton, resource, recorder, writingToggle, render, clearMedia, notify
+  escape, audioButton, resource, recorder, writingToggle, render, clearMedia, notify, onMistake
 }) {
   const prefix = 'Can I have ';
   const ending = ', please?';
   const drinks = {
-    water: {name:'水', picture:'透明玻璃杯里的清水', phrase:'some water', alternatives:[]},
+    water: {name:'水', picture:'透明玻璃杯里的清水', phrase:'some water', alternatives:['water','a glass of water']},
     tea: {name:'茶', picture:'透明茶杯里的琥珀色茶和旁边的茶包', phrase:'some tea', alternatives:['tea','a tea','a cup of tea']},
     coffee: {name:'咖啡', picture:'白色杯子里的深色咖啡和旁边的咖啡豆', phrase:'a coffee', alternatives:['coffee','some coffee','a cup of coffee']},
-    milk: {name:'牛奶', picture:'玻璃杯里的白色牛奶和旁边的小奶壶', phrase:'some milk', alternatives:[]}
+    milk: {name:'牛奶', picture:'玻璃杯里的白色牛奶和旁边的小奶壶', phrase:'some milk', alternatives:['milk','a glass of milk']}
   };
   const drinkIds = Object.keys(drinks);
   const swapIds = ['tea','coffee'];
@@ -174,13 +174,32 @@ window.createPictureSentence = function createPictureSentence({
     return value.normalize('NFKC').toLowerCase().replace(/\p{P}+/gu,' ').trim().replace(/\s+/g,' ');
   }
 
+  function matches(id, value, allowAlternatives) {
+    const answer = normalize(value);
+    const phrases = [drinks[id].phrase, ...(allowAlternatives ? drinks[id].alternatives : [])];
+    return phrases.some(phrase => answer === normalize(prefix+phrase+ending));
+  }
+
+  function reviewExercise(previousDrink, reviews) {
+    const candidates = drinkIds.filter(id => id !== previousDrink);
+    const id = candidates[reviews % candidates.length];
+    return {
+      visual:'<figure class="daily-drink">'+photo(id)+'<figcaption>'+drinks[id].name+'</figcaption></figure>',
+      title:'换一杯，重新点单',
+      prompt:'看着饮品，先开口说一句完整的点单，再打出整句核对。',
+      answer:sentence(id),
+      explanation:'保留句子的开头和礼貌的结尾，中间换成你想喝的饮品。',
+      solutionAudio:playExample(id,'听完整示范'),
+      accept:value=>matches(id,value,true)
+    };
+  }
+
   function submit(form) {
     if (practice.step !== 1 && practice.step !== 2) return;
     const id = activeDrink();
     const value = form.querySelector('#picture-input').value;
     const answer = normalize(value);
-    const accepted = [drinks[id].phrase,...(practice.step===2?drinks[id].alternatives:[])]
-      .some(phrase=>answer===normalize(prefix+phrase+ending));
+    const accepted = matches(id,value,practice.step===2);
 
     practice.drafts[id] = value;
     wrong = !accepted;
@@ -195,6 +214,10 @@ window.createPictureSentence = function createPictureSentence({
       feedback = '再听一次，留意饮品前面的词和拼写。';
     } else {
       feedback = '句型对了。看看图，检查换进去的饮品和拼写。';
+    }
+    if (!accepted && answer) {
+      const missedEnding = answer.startsWith('can i have ') && !answer.endsWith(' please');
+      if (onMistake(id,missedEnding?'ending':'sentence')) feedback += ' 已加入今日复练。';
     }
     save();
     render();
@@ -258,5 +281,5 @@ window.createPictureSentence = function createPictureSentence({
     render(true);
   }
 
-  return {action, entry, input, leave, submit, view, writingContext};
+  return {action, entry, input, leave, reviewExercise, submit, view, writingContext};
 };
