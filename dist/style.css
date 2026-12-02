@@ -43,3 +43,65 @@
   .stepActions{gap:6px}
   .writing-toggle{padding-inline:8px;font-size:13px}
 }
+
+/* Picture-based sentence practice */
+.picture-entry{display:flex;align-items:center;gap:14px;margin:16px 0;padding:11px 15px;color:var(--ink);text-decoration:none;background:#f0f5e9;border:1px solid #d5e1cd;border-radius:13px}
+.picture-entry:hover{background:#e7f0de;border-color:#acc19e}
+.picture-entry strong,.picture-entry small{display:block}
+.picture-entry small{font-size:14px;color:#526b54}
+.picture-entry .drink-photo{width:46px;flex:none;border-radius:8px}
+.picture-entry-action{margin-left:auto;white-space:nowrap;color:var(--dark);font-weight:700;font-size:14px}
+.picture-page{max-width:970px;margin:0 auto}
+.picture-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.picture-heading .sub{margin-top:4px}
+.picture-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0;margin:19px 0;list-style:none}
+.picture-flow li{display:flex;align-items:center;gap:7px;min-height:39px;padding:6px 8px;background:#eff2eb;border-radius:8px;font-size:14px;color:#526050}
+.picture-flow li span{display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:50%;background:#e0e8da;color:#415740;font-size:12px;font-weight:750}
+.picture-flow [aria-current="step"]{background:#dcebd1;color:var(--dark);font-weight:750}
+.picture-flow [aria-current="step"] span,.picture-flow .passed span{background:var(--green);color:white}
+.picture-practice{display:grid;grid-template-columns:minmax(210px,.78fr) minmax(0,1.22fr);align-items:start;gap:20px}
+.picture-visual{position:relative;margin:0;border-radius:16px;overflow:hidden;isolation:isolate;background:#e4ecde}
+.picture-visual figcaption{position:absolute;left:12px;bottom:12px;border-radius:7px;background:#fffdf2;padding:4px 11px;color:var(--ink);font-size:14px;font-weight:700}
+.drink-photo{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#e7efdf}
+.drink-photo img{position:absolute;top:0;left:0;width:200%;height:200%;max-width:none;object-fit:fill}
+.drink-photo[data-drink="tea"] img{transform:translateX(-50%)}
+.drink-photo[data-drink="coffee"] img{transform:translateY(-50%)}
+.drink-photo[data-drink="milk"] img{transform:translate(-50%,-50%)}
+.picture-task{min-width:0;padding:21px 23px}
+.picture-tip{color:#536752;font-size:15px;margin:7px 0 13px}
+.picture-example{color:#244e38;font-size:clamp(20px,2.15vw,29px);line-height:1.45;font-weight:650;margin:12px 0;overflow-wrap:anywhere}
+.picture-example mark{color:#244e38;background:#dceacc;border-radius:4px;padding:1px .15em;box-decoration-break:clone}
+.picture-example .picture-slot{padding-inline:.55em;background:#f6eed8}
+.picture-input-row{display:flex;align-items:center;gap:8px}
+.picture-input-row .field{flex:1;margin:4px 0 0}
+.picture-input-row .primary{flex:none}
+.picture-task .feedback:empty{display:none}
+.picture-task .feedback{margin-top:6px}
+.picture-task form{margin:12px 0 6px}
+.picture-hint{padding:11px 13px;margin:10px 0;background:#f5f7ef;border-radius:9px}
+.picture-hint .picture-example{margin:4px 0 10px;font-size:20px}
+.picture-hint strong{color:#4d664b;font-size:14px}
+.picture-choice-count-2,.picture-choice-count-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.picture-choice{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 7px;border:1px solid var(--line);border-radius:9px;background:#fbfcf8;font-size:14px;text-align:left}
+.picture-choice:hover{border-color:#93ad8b}
+.picture-choice[aria-pressed="true"]{color:var(--dark);background:#e8f1df;border-color:#8fa687;font-weight:750}
+.picture-choice .drink-photo{width:38px;flex:none;border-radius:6px}
+.picture-complete .controls{justify-content:center}
+#main.writing-open .picture-practice{grid-template-columns:minmax(0,1fr)}
+#main.writing-open .picture-visual{max-width:260px}
+@media(max-width:700px){
+ .picture-practice{grid-template-columns:1fr;gap:12px}
+ .picture-visual{width:min(57vw,220px)}
+ .picture-task{padding:17px}
+ .picture-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:13px 0}
+ .picture-flow li{font-size:13px}
+ .picture-heading{align-items:start}
+ .picture-heading h1{font-size:clamp(20px,6vw,28px)}
+ .picture-entry{gap:9px;padding:9px}
+ .picture-entry .drink-photo{width:38px}
+ .picture-entry small,.picture-entry-action{font-size:12px}
+}
+@media(max-width:370px){
+ .picture-entry-action{display:none}
+ .picture-task .lessonFoot .primary,.picture-task .lessonFoot .secondary{padding-inline:10px}
+}

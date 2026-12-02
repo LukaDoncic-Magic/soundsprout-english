@@ -5,7 +5,9 @@ Qwerty Learner — 发音、音标和默写
 https://github.com/RealKai42/qwerty-learner
 Enjoy — 逐句跟读和录音回放
 https://github.com/ZuodaoTech/everyone-can-use-english
-课程、联想提示与练习界面为独立实现。
+Earthworm — 整句输入和听写
+https://github.com/cuixueshe/earthworm
+课程、联想提示与练习界面为独立实现。咖啡店四格配图由 ImageGen 生成。
 
 素材许可
 
