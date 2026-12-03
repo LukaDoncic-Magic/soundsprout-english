@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5eb">
+  <meta name="description" content="听见的是小羊还是小船？用一张图、两道听辨题练出你的第一句英语。">
+  <meta property="og:title" content="小羊坐错船 · 声芽英语">
+  <meta property="og:description" content="sheep 还是 ship？来玩一关约 60 秒的英语听辨挑战。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lukadoncic-magic.github.io/soundsprout-english/art/harbor.jpg">
+  <link rel="canonical" href="https://lukadoncic-magic.github.io/soundsprout-english/challenge/">
+  <link rel="stylesheet" href="challenge.css">
+  <script src="../phonics.js" defer></script>
+  <script src="challenge.js" defer></script>
+  <title>小羊坐错船 · 声芽英语</title>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="../index.html#home"><span class="brand-mark" aria-hidden="true">声</span>声芽英语</a>
+    <a class="text-link" href="../index.html#lesson/p1">第一课</a>
+  </header>
+  <main class="layout">
+    <section class="scene" aria-labelledby="title">
+      <div class="scene-copy">
+        <p class="context">英语听辨挑战 <span aria-hidden="true">·</span> 约 60 秒</p>
+        <h1 id="title">小羊坐错船</h1>
+        <p>码头广播说的是小羊还是小船？<br>听清两个词，再亲口说一句英语。</p>
+      </div>
+      <img src="../art/harbor.jpg" width="1100" height="733" alt="戴着船长帽的小羊站在渡船上">
+    </section>
+
+    <div class="game">
+      <noscript><p>请启用 JavaScript 开始试玩，或直接打开<a href="../index.html#lesson/p1">第一课</a>。</p></noscript>
+      <div class="game-content" hidden>
+        <ol class="steps" aria-label="试玩进度">
+          <li aria-current="step">联想</li>
+          <li>听辨</li>
+          <li>跟说</li>
+        </ol>
+        <section data-stage="learn">
+          <h2 tabindex="-1">先认识羊和船</h2>
+          <p class="instruction">给小羊拍照时微笑，小船驶来时放松嘴角。</p>
+          <div class="paired">
+            <button class="word-card" type="button" data-action="word" data-word="sheep">
+              <img src="../art/objects/ewe.svg" width="66" height="66" alt="">
+              <strong lang="en">sheep</strong>
+              <span class="word-detail">绵羊 <span aria-hidden="true">·</span> /i/</span>
+              <span class="audio-label"><span class="sound-icon" aria-hidden="true"></span>听绵羊</span>
+            </button>
+            <button class="word-card" type="button" data-action="word" data-word="ship">
+              <img src="../art/objects/ship.svg" width="66" height="66" alt="">
+              <strong lang="en">ship</strong>
+              <span class="word-detail">小船 <span aria-hidden="true">·</span> /ɪ/</span>
+              <span class="audio-label"><span class="sound-icon" aria-hidden="true"></span>听小船</span>
+            </button>
+          </div>
+          <button class="primary wide" type="button" data-action="start">开始听辨 <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section data-stage="listen" hidden>
+          <p class="question-number" id="question-number"></p>
+          <h2 tabindex="-1">你听到了哪一个？</h2>
+          <div class="question-controls">
+            <button class="secondary" type="button" data-action="question"><span class="sound-icon" aria-hidden="true"></span><span id="question-audio-label">播放题目</span></button>
+          </div>
+          <div class="paired" role="group" aria-label="听音选图">
+            <button class="word-card" type="button" data-action="answer" data-word="sheep" disabled>
+              <img src="../art/objects/ewe.svg" width="66" height="66" alt="">
+              <strong>绵羊</strong>
+            </button>
+            <button class="word-card" type="button" data-action="answer" data-word="ship" disabled>
+              <img src="../art/objects/ship.svg" width="66" height="66" alt="">
+              <strong>小船</strong>
+            </button>
+          </div>
+          <p class="feedback" id="answer-status" role="status" aria-atomic="true"></p>
+          <button class="primary wide" type="button" data-action="next" hidden></button>
+        </section>
+
+        <section data-stage="speak" hidden>
+          <h2 tabindex="-1">看着小船，跟说一句</h2>
+          <div class="sentence">
+            <img src="../art/objects/ship.svg" width="62" height="62" alt="">
+            <div><strong lang="en">I see a ship.</strong><p>我看到一艘小船。</p></div>
+          </div>
+          <div class="actions">
+            <button class="secondary" type="button" data-action="sentence"><span class="sound-icon" aria-hidden="true"></span>听整句</button>
+            <button class="primary" type="button" data-action="finish">我说完了 <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section data-stage="result" hidden>
+          <h2 tabindex="-1">通关！小羊找到了船</h2>
+          <p class="instruction" id="result-summary"></p>
+          <div class="sentence">
+            <img src="../art/objects/ship.svg" width="62" height="62" alt="">
+            <div><strong lang="en">I see a ship.</strong><p>我看到一艘小船。</p></div>
+          </div>
+          <div class="actions">
+            <button class="primary" type="button" data-action="share">发给朋友挑战</button>
+            <a class="secondary" href="../index.html#lesson/p1">继续学第一课 <span aria-hidden="true">→</span></a>
+          </div>
+          <p id="share-status" class="feedback" role="status"></p>
+          <div id="share-fallback" hidden>
+            <label for="share-url">长按或选中复制试玩链接</label>
+            <input id="share-url" type="url" readonly>
+          </div>
+          <button class="text-link retry" type="button" data-action="restart">再玩一次</button>
+        </section>
+        <p class="audio-status" id="audio-status" role="status"></p>
+        <audio id="player" preload="none"></audio>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><a href="../licenses/notices.txt">素材与许可</a></footer>
+</body>
+</html>
