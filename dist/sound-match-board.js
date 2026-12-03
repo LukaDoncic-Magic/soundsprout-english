@@ -3,7 +3,8 @@
 window.SoundMatchBoard = (() => {
   const size = 6;
   const length = size * size;
-  const pick = choices => choices[Math.floor(Math.random() * choices.length)];
+  const maxCascades = 16;
+  const pick = (choices, random = Math.random) => choices[Math.floor(random() * choices.length)];
 
   function neighbor(index, dx, dy) {
     const column = index % size + dx;
@@ -38,13 +39,20 @@ window.SoundMatchBoard = (() => {
     return [...found];
   }
 
-  function findMove(board, goal) {
+  function* legalMoves(board) {
     for (let index = 0; index < length; index++) {
       for (const next of [neighbor(index, 1, 0), neighbor(index, 0, 1)]) {
         if (next < 0 || board[index] === board[next]) continue;
         const moved = swap(board, index, next);
-        if (matches(moved).some(tile => !goal || moved[tile] === goal)) return [index, next];
+        const cleared = matches(moved);
+        if (cleared.length) yield {indices:[index, next], board:moved, cleared};
       }
+    }
+  }
+
+  function findMove(board, goal) {
+    for (const move of legalMoves(board)) {
+      if (!goal || move.cleared.some(tile => move.board[tile] === goal)) return move.indices;
     }
     return null;
   }
@@ -70,7 +78,7 @@ window.SoundMatchBoard = (() => {
     return fill(true);
   }
 
-  function refill(board, cleared, palette) {
+  function refill(board, cleared, palette, random) {
     const removed = new Set(cleared);
     const next = Array(length);
     const falling = [];
@@ -83,12 +91,12 @@ window.SoundMatchBoard = (() => {
         destination -= size;
       }
       for (; destination >= 0; destination -= size) {
-        next[destination] = pick(palette);
+        next[destination] = pick(palette, random);
         falling.push(destination);
       }
     }
     return { board: next, falling };
   }
 
-  return { size, neighbor, swap, matches, findMove, create, refill };
+  return { size, maxCascades, neighbor, swap, matches, legalMoves, findMove, create, refill };
 })();

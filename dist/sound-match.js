@@ -2,6 +2,7 @@
 
 window.createSoundMatch = function createSoundMatch({escape, icon, object, audioButton, play, render, stopAudio, notify}) {
   const boardRules = window.SoundMatchBoard;
+  const puzzleRules = window.SoundMatchPuzzles;
   const wordPairs = Object.fromEntries(window.PRACTICE_GAMES.rooms.map(room => [room.id, room]));
   const levels = [
     { id: 'harbor', name: '渡船的广播', room: wordPairs.harbor, extras: ['fish', 'key', 'cat'], moves: 10, quota: 3 },
@@ -17,6 +18,10 @@ window.createSoundMatch = function createSoundMatch({escape, icon, object, audio
     ]);
     level.palette = Object.keys(level.words);
   }
+  const puzzles = puzzleRules.levels.map(puzzle => ({
+    ...levels[0], ...puzzle, puzzle, palette:puzzleRules.palette
+  }));
+  const allLevels = [...levels, ...puzzles];
 
   const storageKey = 'soundsprout.zh.sound-match.v1';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -30,7 +35,7 @@ window.createSoundMatch = function createSoundMatch({escape, icon, object, audio
   function load() {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
-      if (Array.isArray(saved)) return saved.filter(id => levels.some(level => level.id === id));
+      if (Array.isArray(saved)) return saved.filter(id => allLevels.some(level => level.id === id));
     } catch {}
     return [];
   }
@@ -48,37 +53,43 @@ window.createSoundMatch = function createSoundMatch({escape, icon, object, audio
     return index === 0 || levels.slice(0, index).every(level => completed.includes(level.id));
   }
 
-  function entry() {
-    return `<a class="picture-entry game-entry" href="#sound-match">
-      <span class="game-entry-icon">${icon('layers-3')}</span>
-      <span><strong>听音三消</strong><small>听英文认物，交换棋子凑成三个</small></span>
+  function entry(rescue = false) {
+    return `<a class="picture-entry game-entry" href="#sound-match${rescue ? '/puzzles' : ''}">
+      <span class="game-entry-icon">${icon(rescue ? 'route' : 'layers-3')}</span>
+      <span><strong>${rescue ? '两步救小羊' : '听音三消'}</strong><small>${rescue ? '听懂英文目标，只用两步解开残局' : '听英文认物，交换棋子凑成三个'}</small></span>
       <span class="picture-entry-action">去闯关</span>
     </a>`;
   }
 
-  function hub() {
+  function hub(rescue = false) {
+    const deck = rescue ? puzzles : levels;
     return `<section class="sound-match-page">
       <div class="match-heading">
-        <h1>听音三消</h1>
-        <p>先听英文认出物品。再交换相邻棋子，收集三个连成一线的目标物品。</p>
+        <h1>${rescue ? '两步救小羊' : '听音三消'}</h1>
+        <p>${rescue ? '听广播认出目标物品，用两步收集六个。把同一张残局发给朋友，一起找走法。'
+          : '先听英文认出物品。再交换相邻棋子，收集三个连成一线的目标物品。'}</p>
       </div>
-      <div class="match-levels">${levels.map((level, index) => `<article class="panel match-level">
+      <nav class="match-switch" aria-label="三消玩法">
+        <a class="pill${rescue ? '' : ' on'}" href="#sound-match" ${rescue ? '' : 'aria-current="page"'}>听音三消</a>
+        <a class="pill${rescue ? ' on' : ''}" href="#sound-match/puzzles" ${rescue ? 'aria-current="page"' : ''}>两步救小羊</a>
+      </nav>
+      <div class="match-levels">${deck.map((level, index) => `<article class="panel match-level">
         <div class="match-level-art">${object({emoji:level.room.art})}</div>
         <h2>${level.name}</h2>
-        <p>${level.room.words.map(word => escape(word.en)).join(' / ')} · ${level.room.contrast}</p>
-        ${isUnlocked(index) ? `<a class="primary" href="#sound-match/${level.id}">${completed.includes(level.id) ? '再玩一次' : '开始闯关'}<span class="game-sr"> · ${level.name}</span></a>`
+        <p>${level.room.words.map(word => escape(word.en)).join(' / ')} · ${rescue ? '限两步' : level.room.contrast}</p>
+        ${(rescue || isUnlocked(index)) ? `<a class="primary" href="#sound-match/${level.id}">${completed.includes(level.id) ? '再玩一次' : '开始闯关'}<span class="game-sr"> · ${level.name}</span></a>`
           : '<span class="match-locked">通关上一关后解锁</span>'}
       </article>`).join('')}</div>
     </section>`;
   }
 
   function start(level) {
-    const targets = level.room.words.slice();
-    if (Math.random() < .5) targets.reverse();
+    const targets = level.puzzle ? level.room.words.filter(word => word.en === level.puzzle.goal) : level.room.words.slice();
+    if (!level.puzzle && Math.random() < .5) targets.reverse();
     run = {
       level, targets, moves: level.moves, mission: 0, phase: 'listen', heard: false, collected: 0,
       board: [], selected: -1, cursor: 0, hinted: [], clearing: [], falling: [], chain: 0,
-      busy: false, wrong: '', message: ''
+      busy: false, wrong: '', message: '', sharing: false, shareMessage: '', showShareLink: false
     };
   }
 
@@ -90,9 +101,9 @@ window.createSoundMatch = function createSoundMatch({escape, icon, object, audio
 
   function listen(game) {
     return `<div class="panel match-quiz">
-      <p class="match-overline">听音任务 ${game.mission + 1} / ${game.targets.length}</p>
+      <p class="match-overline">${game.level.puzzle ? '两步救小羊' : `听音任务 ${game.mission + 1} / ${game.targets.length}`}</p>
       <h2>广播说的是哪一样？</h2>
-      <p>确认听到的物品，就能开始收集。</p>
+      <p>${game.level.puzzle ? '选出听到的词，然后用两步收集六个对应棋子。' : '确认听到的物品，就能开始收集。'}</p>
       ${button(icon('volume-2') + (game.heard ? '再听一遍' : '播放英文'), 'listen', 'primary')}
       <div class="match-options" role="group" aria-label="选择听到的物品">
         ${game.level.room.words.map(word => button(object(word) + '<strong>' + escape(word.zh) + '</strong>', 'answer',
@@ -125,7 +136,7 @@ window.createSoundMatch = function createSoundMatch({escape, icon, object, audio
         <p class="match-status" role="status">${escape(game.message)}</p>
       </div>
       <div class="panel match-goal">
-        <p class="match-overline">收集任务 ${game.mission + 1} / ${game.targets.length}</p>
+        <p class="match-overline">${game.level.puzzle ? '残局目标' : `收集任务 ${game.mission + 1} / ${game.targets.length}`}</p>
         <div class="match-goal-header">${object(word)}<div><h2 lang="en">${word.en}</h2><p>${word.zh}</p></div></div>
         <div class="match-collection">
           <span>已收集</span><strong>${Math.min(game.collected, game.level.quota)} / ${game.level.quota}</strong>
@@ -135,6 +146,7 @@ window.createSoundMatch = function createSoundMatch({escape, icon, object, audio
         <div class="match-actions">
           ${audioButton(word.audio, '再听发音', 'secondary', word.en)}
           ${button('提示一步', 'hint', 'soft', game.busy ? 'disabled' : '')}
+          ${game.level.puzzle ? button('重来', 'retry', 'secondary', game.busy ? 'disabled' : '') : ''}
         </div>
         <p id="match-instructions" class="match-instructions">滑动或点选相邻的棋子，横竖凑成三个就能消除。<span class="match-keyboard-tip">键盘可按方向键移动，按回车选中。</span></p>
       </div>
@@ -143,28 +155,41 @@ window.createSoundMatch = function createSoundMatch({escape, icon, object, audio
 
   function result(game) {
     const won = game.phase === 'won';
-    const next = levels[levels.indexOf(game.level) + 1];
+    const rescue = Boolean(game.level.puzzle);
+    const deck = rescue ? puzzles : levels;
+    const next = deck[deck.indexOf(game.level) + 1];
+    const heading = won ? (rescue ? '残局解开了！' : '通关成功') : (game.moves ? '棋盘上没有可交换的组合' : '步数用完了');
+    const message = won
+      ? (rescue ? '成功收集六个目标棋子。发给朋友的是同一张残局。' : '两次听音收集都完成了。再听一次，记住它们的区别。')
+      : (rescue ? '再试一次。也可以发给朋友，一起找走法。' : '再试一局。可以用提示找出棋盘上的有效交换。');
     return `<div class="panel match-result">
-      <h2>${won ? '通关成功' : '步数用完了'}</h2>
-      <p>${won ? '两次听音收集都完成了。再听一次，记住它们的区别。' : '再试一局。可以用提示找出棋盘上的有效交换。'}</p>
+      <h2>${heading}</h2>
+      <p>${message}</p>
       ${won ? `<div class="match-review">${game.level.room.words.map(word => `<div>${object(word)}<div>
         <strong lang="en">${word.en}</strong><p>${word.zh}</p>${audioButton(word.audio, '听 ' + word.en, 'secondary', word.en)}
       </div></div>`).join('')}</div>` : ''}
       <div class="match-actions">
         ${won && next ? `<a class="primary" href="#sound-match/${next.id}">下一关</a>` : ''}
         ${button('再玩一次', 'retry', won && next ? 'secondary' : 'primary')}
-        <a class="link" href="#sound-match">返回关卡</a>
+        ${rescue ? button('发给朋友挑战', 'share', 'soft') : ''}
+        <a class="link" href="#sound-match${rescue ? '/puzzles' : ''}">返回关卡</a>
       </div>
+      ${rescue ? `<p class="match-share-status" role="status">${escape(game.shareMessage)}</p>` : ''}
+      ${game.showShareLink ? `<div class="match-share-link">
+        <label for="match-share-url">长按或选中复制残局链接</label>
+        <input class="field" id="match-share-url" type="url" value="${escape(shareUrl(game))}" readonly>
+      </div>` : ''}
     </div>`;
   }
 
   function view(id) {
-    const index = levels.findIndex(level => level.id === id);
-    if (index < 0 || !isUnlocked(index)) return hub();
-    if (run?.level.id !== id) start(levels[index]);
+    if (id === 'puzzles') return hub(true);
+    const level = allLevels.find(item => item.id === id);
+    if (!level || (!level.puzzle && !isUnlocked(levels.indexOf(level)))) return hub();
+    if (run?.level.id !== id) start(level);
     const game = run;
     return `<section class="sound-match-page">
-      <a class="back" href="#sound-match">${icon('chevron-left')} 听音三消</a>
+      <a class="back" href="#sound-match${level.puzzle ? '/puzzles' : ''}">${icon('chevron-left')} ${level.puzzle ? '两步救小羊' : '听音三消'}</a>
       <div class="match-heading match-run-heading">
         <h1>${game.level.name}</h1>
         <span class="match-moves">剩余步数 <strong>${game.moves}</strong></span>
@@ -187,7 +212,7 @@ window.createSoundMatch = function createSoundMatch({escape, icon, object, audio
       refresh('[data-match-action="listen"]');
       return;
     }
-    game.board = boardRules.create(game.level.palette, word);
+    game.board = game.level.puzzle ? game.level.puzzle.board.slice() : boardRules.create(game.level.palette, word);
     game.phase = 'board';
     game.message = '听对了，交换棋子开始收集！';
     refresh('[data-match-action="tile"][tabindex="0"]');
@@ -201,14 +226,16 @@ window.createSoundMatch = function createSoundMatch({escape, icon, object, audio
 
   function resolve(game) {
     const cleared = boardRules.matches(game.board);
-    if (cleared.length && game.chain < 16) {
+    const puzzle = game.level.puzzle;
+    if (cleared.length && game.chain < boardRules.maxCascades) {
       game.chain++;
       game.clearing = cleared;
       game.falling = [];
       game.collected += cleared.filter(index => game.board[index] === target(game).en).length;
       render();
       afterFrame(game, () => {
-        const next = boardRules.refill(game.board, cleared, game.level.palette);
+        const next = puzzle ? puzzleRules.refill(puzzle, game.board, cleared, game.moves, game.chain)
+          : boardRules.refill(game.board, cleared, game.level.palette);
         game.board = next.board;
         game.falling = next.falling;
         game.clearing = [];
@@ -239,8 +266,11 @@ window.createSoundMatch = function createSoundMatch({escape, icon, object, audio
     } else if (game.moves === 0) {
       game.phase = 'lost';
     } else if (cleared.length || !boardRules.findMove(game.board)) {
-      game.board = boardRules.create(game.level.palette, target(game).en);
-      game.message = '棋盘已重新排列，可以继续收集。';
+      if (puzzle) game.phase = 'lost';
+      else {
+        game.board = boardRules.create(game.level.palette, target(game).en);
+        game.message = '棋盘已重新排列，可以继续收集。';
+      }
     }
     refresh(game.phase === 'listen' ? '[data-match-action="listen"]'
       : game.phase === 'board' ? '[data-match-action="tile"][tabindex="0"]' : '.match-result .primary');
@@ -282,11 +312,53 @@ window.createSoundMatch = function createSoundMatch({escape, icon, object, audio
     if (run.phase !== 'board' || run.busy) return;
     run.selected = -1;
     const word = target(run);
-    const direct = boardRules.findMove(run.board, word.en);
-    run.hinted = direct || boardRules.findMove(run.board) || [];
-    run.message = direct ? '交换虚线框的两格，就能收集' + word.zh + '。'
-      : '先交换虚线框的两格，让棋子落下后再找目标。';
+    const puzzle = run.level.puzzle;
+    if (puzzle) {
+      run.hinted = puzzleRules.winningMove(puzzle, run.board, run.collected, run.moves) || [];
+      run.message = run.hinted.length ? '交换虚线框标出的两格，就能走向解法。'
+        : '当前棋盘已经来不及收齐，可以点重来换个走法。';
+    } else {
+      const direct = boardRules.findMove(run.board, word.en);
+      run.hinted = direct || boardRules.findMove(run.board) || [];
+      run.message = direct ? '交换虚线框的两格，就能收集' + word.zh + '。'
+        : '先交换虚线框的两格，让棋子落下后再找目标。';
+    }
     refresh('[data-match-action="hint"]');
+  }
+
+  function shareUrl(game) {
+    const route = new URL('https://lukadoncic-magic.github.io/soundsprout-english/index.html');
+    route.hash = 'sound-match/' + game.level.id;
+    return route.href;
+  }
+
+  async function share(game) {
+    if (!game.level.puzzle || game.sharing) return;
+    game.sharing = true;
+    const url = shareUrl(game);
+    try {
+      if (navigator.share) {
+        try {
+          await navigator.share({title:'两步救小羊 · 声芽英语', text:'你能在两步内解开这张残局吗？', url});
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        if (run !== game) return;
+        game.shareMessage = '残局链接已复制。';
+        refresh('[data-match-action="share"]');
+      } catch {
+        if (run !== game) return;
+        game.showShareLink = true;
+        refresh('#match-share-url');
+        document.querySelector('#match-share-url')?.select();
+      }
+    } finally {
+      game.sharing = false;
+    }
   }
 
   function action(control, event) {
@@ -308,6 +380,7 @@ window.createSoundMatch = function createSoundMatch({escape, icon, object, audio
         swiped = false;
         break;
       case 'hint': showHint(); break;
+      case 'share': share(game); break;
       case 'retry':
         stopAudio();
         start(game.level);

@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://lukadoncic-magic.github.io/soundsprout-english/challenge/"><strong>在线玩一局</strong></a> ·
+  <a href="https://lukadoncic-magic.github.io/soundsprout-english/index.html#sound-match/puzzles">两步救小羊</a> ·
   <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest">下载安装包</a> ·
   <a href="#体验主分支">体验主分支</a> ·
   <a href="#学习路线">学习路线</a> ·
@@ -100,6 +101,7 @@ AI 通过安装版或本机网页连接器访问。网页在项目目录运行 `
 | 听发音拼单词，可挑战 60 秒纪录或不限时练习 | **60 秒听音拼词** |
 | 听相近音开机关、听证词找物，或在同一设备上轮流用英语描述图片 | **互动练习** |
 | 听英文认物，交换相邻棋子，三连消除并收集目标物品 | **听音三消** |
+| 听清英语目标，在两步内解开固定残局，再把同一关发给朋友 | **两步救小羊** |
 | 在机场、酒店和公交站练回应，通关后收集印章 | **旅行英语护照**（互动练习） |
 | 每天听音、找线索和练旅行回应，记录连续练习天数 | **每日三分钟任务** |
 | 看图配词、拼句、听写或找出语法错误 | **专项训练** |

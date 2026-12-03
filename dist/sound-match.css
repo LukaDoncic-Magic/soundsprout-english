@@ -12,6 +12,7 @@
 .match-run-heading { display: flex; align-items: center; gap: 8px 18px; justify-content: space-between; flex-wrap: wrap; }
 .match-moves { padding: 5px 12px; border-radius: 10px; color: var(--match-ink); background: #e5eddf; font-size: .9rem; }
 .match-moves strong { margin-left: 4px; font-size: 1.1rem; }
+.match-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 
 .match-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
 .match-level { padding: 18px; display: grid; gap: 9px; justify-items: start; }
@@ -83,6 +84,10 @@
 .match-review > div { display: flex; align-items: center; gap: 5px; padding: 7px; border-radius: 10px; background: #eff5e8; }
 .match-review .object { width: 44px; height: 44px; flex: none; font-size: 31px; }
 .match-review p { margin: 0 0 5px; }
+.match-share-status { margin: 8px 0 0; }
+.match-share-status:empty { margin: 0; }
+.match-share-link { margin-top: 10px; }
+.match-share-link label { display: block; color: var(--match-muted); font-size: .9rem; }
 
 @media (max-width: 710px) {
   .match-levels { grid-template-columns: 1fr; gap: 9px; }
