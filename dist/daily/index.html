@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5eb">
+  <meta name="description" content="每天三道英语听音题。看图认物、听懂整句，再把同一道挑战发给朋友。">
+  <meta property="og:title" content="声芽每日挑战 · 60 秒听懂英语">
+  <meta property="og:description" content="不装 App，打开就能听英语。每天三道题，和朋友玩同一组。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lukadoncic-magic.github.io/soundsprout-english/art/harbor.jpg">
+  <link rel="canonical" href="https://lukadoncic-magic.github.io/soundsprout-english/daily/">
+  <link rel="stylesheet" href="../challenge/challenge.css">
+  <link rel="stylesheet" href="daily.css">
+  <script src="../practice-games-data.js" defer></script>
+  <script src="day-data.js" defer></script>
+  <script src="daily.js" defer></script>
+  <title>声芽每日挑战 · 60 秒听懂英语</title>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="../index.html#home"><span class="brand-mark" aria-hidden="true">声</span>声芽英语</a>
+    <a class="text-link" href="../index.html#arcade">更多小游戏</a>
+  </header>
+  <main class="layout daily-layout">
+    <section class="scene" aria-labelledby="title">
+      <div class="scene-copy">
+        <p class="context">每日三题 <span aria-hidden="true">·</span> 约 60 秒</p>
+        <h1 id="title">声芽每日挑战</h1>
+        <p>听英语找物品，再听懂一句话。每天和朋友玩同一组题。</p>
+      </div>
+      <img id="cover" src="../art/harbor.jpg" width="1100" height="733" alt="戴船长帽的小羊站在渡船上">
+    </section>
+    <div class="game daily-game">
+      <noscript><p>请启用 JavaScript 开始挑战，或先看看<a href="../index.html#lesson/p1">第一课</a>。</p></noscript>
+      <div id="daily-content" hidden>
+        <div class="daily-meta">
+          <time id="day"></time>
+          <span id="streak"></span>
+        </div>
+        <p id="date-note" class="instruction" hidden>这个日期暂时不可用，已打开今天的挑战。</p>
+        <section data-stage="intro">
+          <h2 id="scene-title" tabindex="-1"></h2>
+          <p class="instruction">两道单词听辨，一道整句听辨。需要时可以重复播放。</p>
+          <button class="primary wide" type="button" data-daily="start">开始挑战 <span aria-hidden="true">→</span></button>
+        </section>
+        <section data-stage="question" hidden>
+          <p id="question-count" class="question-number"></p>
+          <h2 id="question-title" tabindex="-1"></h2>
+          <div class="question-controls">
+            <button class="secondary" type="button" data-daily="play"><span class="sound-icon" aria-hidden="true"></span><span id="listen-label">播放题目</span></button>
+          </div>
+          <div id="options" class="paired" role="group" aria-label="听音选图"></div>
+          <div id="explanation" class="daily-explanation" hidden aria-live="polite">
+            <strong id="answer-note"></strong>
+            <p id="answer-en" lang="en"></p>
+            <p id="answer-zh"></p>
+          </div>
+          <button class="primary wide" type="button" data-daily="next" hidden>下一题</button>
+        </section>
+        <section data-stage="result" hidden>
+          <h2 tabindex="-1">挑战完成</h2>
+          <p id="result-label" class="instruction"></p>
+          <canvas id="score-card" width="720" height="420" role="img" aria-label="声芽每日挑战成绩卡" hidden></canvas>
+          <div class="actions daily-result-actions">
+            <button class="primary" type="button" data-daily="share">发给朋友做同一组</button>
+            <button class="secondary" type="button" data-daily="save" hidden>保存成绩卡</button>
+          </div>
+          <p id="share-status" class="feedback" role="status"></p>
+          <div id="share-fallback" hidden>
+            <label for="share-url">长按或选中复制同题链接</label>
+            <input id="share-url" type="url" readonly>
+          </div>
+          <div class="actions daily-result-links">
+            <button class="text-link" type="button" data-daily="start">再玩一次</button>
+            <a class="text-link" href="https://github.com/LukaDoncic-Magic/soundsprout-english" target="_blank" rel="noopener noreferrer">喜欢这关？在 GitHub 点 Star</a>
+          </div>
+        </section>
+        <p id="audio-status" class="audio-status" role="status"></p>
+        <audio id="player" preload="none"></audio>
+        <nav class="daily-past" aria-label="其他日期的挑战">
+          <a id="today-link" class="text-link" href="./" hidden>玩今天的题</a>
+          <details>
+            <summary>选日期重玩</summary>
+            <form method="get">
+              <label for="past-date">挑战日期（北京时间）</label>
+              <input id="past-date" name="date" type="date" required>
+              <button class="secondary" type="submit">打开</button>
+            </form>
+          </details>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><a href="../licenses/notices.txt">素材与许可</a></footer>
+</body>
+</html>
