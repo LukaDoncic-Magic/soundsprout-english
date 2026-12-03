@@ -9,7 +9,8 @@
 <p align="center">给中文零基础学习者的美式英语应用。用小羊和小船记读音，<br>再把学过的声音、单词和句子用到点单、问路、配音和职场对话里。</p>
 
 <p align="center">
-  <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest"><strong>下载安装包</strong></a> ·
+  <a href="https://lukadoncic-magic.github.io/soundsprout-english/challenge/"><strong>在线玩一局</strong></a> ·
+  <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest">下载安装包</a> ·
   <a href="#体验主分支">体验主分支</a> ·
   <a href="#学习路线">学习路线</a> ·
   <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/issues">问题反馈</a>
@@ -20,6 +21,8 @@
 </p>
 
 ## 快速上手
+
+打开[小羊坐错船](https://lukadoncic-magic.github.io/soundsprout-english/challenge/)就能试玩。约一分钟内先看图认识 sheep 和 ship，再做两道听辨题，最后跟说一句英语。通关后可以分享试玩链接，或继续学第一课。
 
 到 [GitHub Releases](https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest) 下载适合设备的安装包。打开声芽英语后，点击「开始学习」进入第一课《绵羊和小船》。课程、插图和示范音频随应用提供，学完可以在「今日复练」回顾练习中答错的内容。
 
