@@ -8,7 +8,7 @@ https://github.com/ZuodaoTech/everyone-can-use-english
 Earthworm — 整句输入和听写
 https://github.com/cuixueshe/earthworm
 课程、联想提示与练习界面为独立实现。咖啡店饮品、听力场景、寻物房间、短剧场景和职场英语闯关和声芽小镇地图的插画由 ImageGen 生成。
-短剧、职场英语闯关、小店接单、互动练习、专项训练、挑战工坊、开口俱乐部、声芽小镇和学习工作室的示范音频使用 Bryce Beattie 发布的 LJSpeech（medium）及 John 美式英语声线合成。两款声线的来源说明见 https://brycebeattie.com/files/tts/ 。
+短剧、职场英语闯关、小店接单、互动练习、专项训练、挑战工坊、开口俱乐部、声芽小镇、学习工作室和「小羊坐错船」的示范音频使用 Bryce Beattie 发布的 LJSpeech（medium）及 John 美式英语声线合成。两款声线的来源说明见 https://brycebeattie.com/files/tts/ 。
 
 素材许可
 
