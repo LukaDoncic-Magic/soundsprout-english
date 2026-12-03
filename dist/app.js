@@ -426,9 +426,12 @@ document.addEventListener('pointerup',e=>aiCoach.holdEnd(e));
 document.addEventListener('pointercancel',e=>aiCoach.holdEnd(e));
 document.addEventListener('change',e=>{
  if(parts()[0]==='ai'&&e.target.id==='ai-provider')aiCoach.providerChange(e.target.value);
+ if(parts()[0]==='ai'&&e.target.id==='ai-gateway-auth')aiCoach.gatewayChange(e.target.form);
  if(parts()[0]==='studio'&&e.target.matches('[data-studio-file]'))studio.file(parts()[1],e.target);
 });
 document.addEventListener('input',e=>{
+ if(parts()[0]==='ai'&&e.target.id==='ai-gateway-url')aiCoach.gatewayChange(e.target.form);
+ if(parts()[0]==='ai'&&e.target.id==='ai-key')aiCoach.bindDraftKey(e.target);
  if(e.target.id==='sprint-input'&&!e.isComposing)wordSprint.input(e.target.value);
  if(e.target.id==='picture-input')pictureSentence.input(e.target);
  if(e.target.id==='reply-input')listenReply.input(e.target.value);

@@ -40,5 +40,8 @@
     "url": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
     "keyUrl": "https://ark.cn-beijing.volces.com/region:cn-beijing/apikey",
     "options": {"thinking":{"type":"disabled"}}
+  },
+  {
+    "id": "custom", "name": "自定义网关", "model": "", "url": ""
   }
 ]

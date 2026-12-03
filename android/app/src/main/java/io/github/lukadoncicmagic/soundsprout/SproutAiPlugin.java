@@ -11,6 +11,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.SocketTimeoutException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
@@ -59,6 +61,24 @@ public class SproutAiPlugin extends Plugin {
         throw new IllegalArgumentException("Unknown provider");
     }
 
+    private static String customTarget(PluginCall call) {
+        String endpoint = call.getString("endpoint", "");
+        if (endpoint.length() > 600 || !endpoint.regionMatches(true, 0, "https://", 0, 8)
+            || endpoint.chars().anyMatch(c -> c <= 32 || c == 127 || c == '\\' || c == '?' || c == '#')) {
+            throw new IllegalArgumentException("Invalid endpoint");
+        }
+        try {
+            URI url = new URI(endpoint);
+            if (url.getHost() == null || url.getRawUserInfo() != null || url.getPort() == 0
+                || url.getPort() > 65535 || !url.getRawPath().endsWith("/chat/completions")) {
+                throw new IllegalArgumentException("Invalid endpoint");
+            }
+            return url.toASCIIString();
+        } catch (URISyntaxException invalid) {
+            throw new IllegalArgumentException("Invalid endpoint");
+        }
+    }
+
     private JSObject forward(PluginCall call) throws IOException, JSONException {
         JSONObject provider = provider(call.getString("provider", ""));
         String key = call.getString("key", "");
@@ -68,6 +88,14 @@ public class SproutAiPlugin extends Plugin {
         byte[] body;
 
         String operation = call.getString("operation", "");
+        String auth = "bearer";
+        if ("custom".equals(provider.getString("id"))) {
+            auth = call.getString("auth", "");
+            if (!"chat".equals(operation) || !("bearer".equals(auth) || "x-api-key".equals(auth) || "api-key".equals(auth))) {
+                return result(400, "");
+            }
+            endpoint = customTarget(call);
+        }
         if ("chat".equals(operation)) {
             JSObject payload = call.getObject("payload");
             if (payload == null) return result(400, "");
@@ -111,6 +139,8 @@ public class SproutAiPlugin extends Plugin {
             if ("anthropic".equals(provider.optString("protocol"))) {
                 connection.setRequestProperty("x-api-key", key);
                 connection.setRequestProperty("anthropic-version", "2023-06-01");
+            } else if (!"bearer".equals(auth)) {
+                connection.setRequestProperty(auth, key);
             } else {
                 connection.setRequestProperty("Authorization", "Bearer " + key);
             }

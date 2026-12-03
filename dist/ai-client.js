@@ -11,6 +11,20 @@ window.createAiClient = function createAiClient(resource) {
     return providers;
   }
 
+  function gatewayEndpoint(value) {
+    const text = typeof value==='string' ? value.trim() : '';
+    if (text.length>600 || !/^https:\/\//i.test(text) || /[\x00-\x20\x7f\\?#]/.test(text)) return '';
+    try {
+      const url = new URL(text);
+      if (!url.hostname || url.username || url.password || url.port==='0') return '';
+      const base = url.pathname.replace(/\/+$/,'') || '/v1';
+      url.pathname = base.endsWith('/chat/completions') ? base : base+'/chat/completions';
+      return url.href.length<=600 ? url.href : '';
+    } catch {
+      return '';
+    }
+  }
+
   function transport() {
     const invoke = window.__TAURI__?.core?.invoke;
     if (typeof invoke==='function') return (input)=>invoke('ai_request',{input});
@@ -53,6 +67,7 @@ window.createAiClient = function createAiClient(resource) {
       },{once:true}));
       const reply = await Promise.race([request({
         provider:config.provider.id,key:config.key,operation,...fields,
+        ...(config.provider.id==='custom' ? {endpoint:config.endpoint,auth:config.auth} : {}),
       },abort.signal),cancelled]);
       if (!Number.isInteger(reply?.status)) throw new AiFailure(502);
       if (reply.status<200 || reply.status>=300) throw new AiFailure(reply.status);
@@ -97,5 +112,5 @@ window.createAiClient = function createAiClient(resource) {
     return data.text.trim();
   }
 
-  return {list,transport,complete,transcribe};
+  return {list,transport,complete,transcribe,gatewayEndpoint};
 };

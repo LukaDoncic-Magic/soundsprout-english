@@ -17,23 +17,76 @@ window.createAiCoach = function createAiCoach({escape,icon,object,render,notify,
   ];
   const preferencesKey = 'soundsprout.zh.ai.preferences.v1';
   const credentials = new Map();
+  const authLabels = new Map([
+    ['bearer','Authorization: Bearer'], ['x-api-key','X-API-Key'], ['api-key','api-key'],
+  ]);
   const limit = 3;
   let preferences = {};
   try {
     const raw = JSON.parse(localStorage.getItem(preferencesKey));
     if (raw && typeof raw==='object' && !Array.isArray(raw)) preferences = raw;
   } catch {}
-  let providers = [], loading = false, loadFailed = false, editing = '', draftModel = '', run = null;
+  let providers = [], loading = false, loadFailed = false, editing = '', draftModel = '', draftGateway = null, run = null;
   let pending = null, status = '', recognition = null, press = null, suppressVoiceTap = 0;
 
   function selected() {
     return providers.find(provider=>provider.id===preferences.active) || providers[0];
   }
 
-  function config(provider=selected()) {
+  function gateway(values=preferences.gateway) {
+    return {
+      address:typeof values?.address==='string' ? values.address : '',
+      auth:authLabels.has(values?.auth) ? values.auth : 'bearer',
+    };
+  }
+
+  function keyScope(provider, endpoint, auth) {
+    return provider.id==='custom' ? JSON.stringify(['custom',endpoint,auth]) : provider.id;
+  }
+
+  function config(provider=selected(), settings=gateway()) {
     if (!provider) return null;
     const model = preferences.models?.[provider.id];
-    return {provider,key:credentials.get(provider.id)||'',model:typeof model==='string' ? model : provider.model};
+    const endpoint = provider.id==='custom' ? client.gatewayEndpoint(settings.address) : '';
+    const scope = keyScope(provider,endpoint,settings.auth);
+    return {provider,endpoint,auth:settings.auth,scope,key:credentials.get(scope)||'',
+      model:typeof model==='string' ? model : provider.model};
+  }
+
+  function formGateway(form) {
+    return gateway({address:form.elements['gateway-url']?.value,auth:form.elements['gateway-auth']?.value});
+  }
+
+  function gatewayPreview(address) {
+    const endpoint = client.gatewayEndpoint(address);
+    if (endpoint) return '请求地址为 '+endpoint;
+    return address ? '请输入有效的 HTTPS 地址。' : '可以填写 Base URL，或完整的 /chat/completions 请求地址。';
+  }
+
+  function gatewayChange(form) {
+    const provider = providers.find(item=>item.id===form.elements.provider.value);
+    if (provider?.id!=='custom') return;
+    draftGateway = formGateway(form);
+    const current = config(provider,draftGateway);
+    const preview = form.querySelector('#ai-gateway-preview');
+    if (preview) preview.textContent = gatewayPreview(draftGateway.address);
+    const field = form.elements.key;
+    if (field.dataset.gatewayScope && field.dataset.gatewayScope!==current.scope) {
+      field.value = '';
+      delete field.dataset.gatewayScope;
+    }
+    field.placeholder = current.key ? '本次已设置，留空沿用' : '粘贴网关提供的 Key';
+    const forget = form.querySelector('[data-ai-action="forget"]');
+    if (forget) forget.hidden = !current.key;
+  }
+
+  function bindDraftKey(field) {
+    const form = field.form;
+    if (!form?.elements['gateway-url']) return;
+    const values = formGateway(form);
+    const endpoint = client.gatewayEndpoint(values.address);
+    if (field.value && endpoint) field.dataset.gatewayScope = keyScope({id:'custom'},endpoint,values.auth);
+    else delete field.dataset.gatewayScope;
   }
 
   function btn(label,action,value='',style='secondary',attrs='') {
@@ -65,7 +118,9 @@ window.createAiCoach = function createAiCoach({escape,icon,object,render,notify,
   function connectionLabel() {
     if (!client.transport()) return '可在安装版或本机 AI 网页启动模式下连线。';
     const active = config();
-    return active?.key ? `当前使用 ${active.provider.name} · ${active.model}` : '从 AI 设置选择服务商，并填入你自己的 API Key。';
+    if (!active?.key) return '从 AI 设置选择服务商，并填入你自己的 API Key。';
+    const service = active.endpoint ? new URL(active.endpoint).host : active.provider.name;
+    return `当前使用 ${service} · ${active.model}`;
   }
 
   function notice() {
@@ -81,7 +136,9 @@ window.createAiCoach = function createAiCoach({escape,icon,object,render,notify,
     const open = `<div class="ai ai-flow">${heading('AI 设置')}<p class="intro">用自己的 API Key 连到选中的服务商。相应调用会计入你的 API 配额。</p>`;
     if (!provider) return open+`<p>${loadFailed ? '服务商配置读取失败。' : '正在读取服务商…'}</p>
       ${loadFailed ? btn('重新读取','reload') : ''}</div>`;
-    const current = config(provider);
+    const custom = provider.id==='custom';
+    const values = draftGateway || gateway();
+    const current = config(provider,values);
     const busy = !!pending;
     return open+`<section class="panel ai-panel">
       ${!client.transport() ? '<p class="ai-callout">请用安装版，或在项目目录运行 <code>npm run web:ai</code> 后打开本机页面。</p>' : ''}
@@ -89,20 +146,28 @@ window.createAiCoach = function createAiCoach({escape,icon,object,render,notify,
         <label>API 服务商<select class="field" id="ai-provider" name="provider" ${busy?'disabled':''}>
           ${providers.map(item=>`<option value="${item.id}" ${item.id===provider.id?'selected':''}>${escape(item.name)}</option>`).join('')}
         </select></label>
+        ${custom ? `<label>网关地址<input class="field" id="ai-gateway-url" name="gateway-url" type="url" maxlength="600"
+          value="${escape(values.address)}" placeholder="https://ai.example.com/v1" required autocomplete="off" spellcheck="false"
+          aria-describedby="ai-gateway-preview" ${busy?'disabled':''}></label>
+          <p class="sub ai-gateway-preview" id="ai-gateway-preview">${escape(gatewayPreview(values.address))}</p>
+          <label>Key 发送方式<select class="field" id="ai-gateway-auth" name="gateway-auth" ${busy?'disabled':''}>
+            ${[...authLabels].map(([id,name])=>`<option value="${id}" ${id===values.auth?'selected':''}>${name}</option>`).join('')}
+          </select></label>` : ''}
         <label>模型名<input class="field" id="ai-model" name="model" value="${escape(draftModel || current.model)}" maxlength="128" required
-          spellcheck="false" ${busy?'disabled':''}></label>
+          spellcheck="false" placeholder="${custom?'填写公司网关的模型标识':''}" ${busy?'disabled':''}></label>
         <label>你的 API Key<input class="field" id="ai-key" name="key" type="password" maxlength="512" autocomplete="off" spellcheck="false"
-          placeholder="${current.key?'本次已设置，留空沿用':'粘贴服务商提供的 Key'}" ${busy?'disabled':''}></label>
-        <p class="sub">Key 只留在本次打开的应用里。刷新网页或关闭应用后重新填写。更换服务商或模型会开始新一局。</p>
+          placeholder="${current.key?'本次已设置，留空沿用':custom?'粘贴网关提供的 Key':'粘贴服务商提供的 Key'}" ${busy?'disabled':''}></label>
+        <p class="sub">Key 只留在本次打开的应用里。刷新网页或关闭应用后重新填写。更换服务商、网关或模型会开始新一局。</p>
         ${provider.id==='qwen' ? '<p class="sub">这里使用通义千问中国内地接口，需要该区域的 Key。</p>' : ''}
         ${provider.id==='doubao' ? '<p class="sub">如果账户配置了专属推理接入点，可把模型名改为接入点 ID。</p>' : ''}
         <div class="controls">
           <button type="submit" value="save" class="primary" ${busy?'disabled':''}>使用此配置</button>
           <button type="submit" value="test" class="secondary" ${busy || !client.transport()?'disabled':''}>测试连接</button>
-          ${current.key ? btn('清除这个 Key','forget',provider.id,'link',busy?'disabled':'') : ''}
+          ${current.key || custom ? btn('清除这个 Key','forget',provider.id,'link',
+            [busy?'disabled':'',current.key?'':'hidden'].join(' ')) : ''}
         </div>
       </form>${notice()}
-      <div class="controls"><a class="link" href="${escape(provider.keyUrl)}" target="_blank" rel="noopener noreferrer">去服务商获取 API Key</a>
+      <div class="controls">${provider.keyUrl ? `<a class="link" href="${escape(provider.keyUrl)}" target="_blank" rel="noopener noreferrer">去服务商获取 API Key</a>` : ''}
       <a class="secondary" href="#ai">返回练习</a></div></section></div>`;
   }
 
@@ -217,6 +282,7 @@ window.createAiCoach = function createAiCoach({escape,icon,object,render,notify,
     if (!provider) return;
     editing = provider.id;
     draftModel = config(provider).model;
+    draftGateway = null;
     status = '';
     redraw('#ai-provider');
   }
@@ -227,19 +293,38 @@ window.createAiCoach = function createAiCoach({escape,icon,object,render,notify,
     const provider = providers.find(item=>item.id===data.get('provider'));
     if (!provider) return;
     const model = String(data.get('model')||'').trim();
-    const key = String(data.get('key')||'').trim() || credentials.get(provider.id) || '';
+    const custom = provider.id==='custom';
+    const values = formGateway(form);
+    const current = config(provider,values);
+    const field = form.elements.key;
+    const binding = field.dataset.gatewayScope;
+    const changedWhileTyping = custom && binding && binding!==current.scope;
+    const key = changedWhileTyping ? '' : String(data.get('key')||'').trim() || current.key;
+    if (changedWhileTyping) {
+      field.value = '';
+      delete field.dataset.gatewayScope;
+    }
     draftModel = model;
     editing = provider.id;
-    if (!/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$/.test(model) || !/^[!-~]{1,512}$/.test(key)) {
-      status = '请填写有效的模型名和 API Key，Key 中间不能有空格。';
+    draftGateway = custom ? values : null;
+    let problem = '';
+    if (custom && !current.endpoint) problem = '请填写有效的 HTTPS 网关地址。地址里不要放账号、密码、查询参数或片段。';
+    else if (!/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$/.test(model)) problem = '请填写服务商或公司网关支持的模型名。';
+    else if (!/^[!-~]{1,512}$/.test(key)) problem = custom ? '请为这个地址和 Key 发送方式填写 API Key。' : '请填写有效的 API Key，Key 中间不能有空格。';
+    if (problem) {
+      status = problem;
       const line = document.querySelector('#ai-status');
       if (line) {line.textContent=status;line.focus();}
       return;
     }
     const old = config();
-    if (run && (old?.provider.id!==provider.id || old?.model!==model)) run = null;
-    credentials.set(provider.id,key);
-    preferences = {active:provider.id,models:{...preferences.models,[provider.id]:model}};
+    if (run && (old?.scope!==current.scope || old?.model!==model)) run = null;
+    credentials.set(current.scope,key);
+    preferences = {
+      ...preferences,active:provider.id,models:{...preferences.models,[provider.id]:model},
+      ...(custom ? {gateway:{address:current.endpoint,auth:current.auth}} : {}),
+    };
+    if (custom) draftGateway = gateway();
     try {localStorage.setItem(preferencesKey,JSON.stringify(preferences));} catch {}
     if (intent!=='test') {
       status = 'AI 配置已就绪。';
@@ -250,7 +335,7 @@ window.createAiCoach = function createAiCoach({escape,icon,object,render,notify,
     status = '正在测试连接…';
     redraw();
     try {
-      await client.complete({provider,key,model},'Respond with a brief acknowledgement.',
+      await client.complete({...current,key,model},'Respond with a brief acknowledgement.',
         [{role:'user',content:'Say ready.'}],operation.controller.signal,96);
       if (finish(operation)) {status='连接成功，这个服务可以使用。';redraw();}
     } catch (error) {
@@ -373,7 +458,13 @@ Return only JSON matching: {"reply":"English reply","zh":"Chinese translation","
     const {aiAction:command,value} = control.dataset;
     if (command==='reload') {loadFailed=false;mount();return;}
     if (command==='forget') {
-      credentials.delete(value);
+      const provider = providers.find(item=>item.id===value);
+      if (!provider) return;
+      const form = control.closest('form');
+      const model = form?.elements.model.value.trim();
+      if (model) draftModel = model;
+      if (provider.id==='custom' && form) draftGateway = formGateway(form);
+      credentials.delete(config(provider,draftGateway || gateway()).scope);
       status='已清除本次使用的 Key。';
     } else if (command==='start') {
       const scene=scenarios.find(scene=>scene.id===value);
@@ -436,7 +527,7 @@ Return only JSON matching: {"reply":"English reply","zh":"Chinese translation","
       const current=recognition;recognition=null;current.abort();
     }
     status='';
-    if (!staying) {editing='';draftModel='';}
+    if (!staying) {editing='';draftModel='';draftGateway=null;}
   }
 
   function submit(form,intent) {
@@ -444,5 +535,5 @@ Return only JSON matching: {"reply":"English reply","zh":"Chinese translation","
     if (form.id==='ai-reply') void replySubmit(form);
   }
 
-  return {entry,view,mount,submit,action,providerChange,holdStart,holdEnd,leave};
+  return {entry,view,mount,submit,action,providerChange,gatewayChange,bindDraftKey,holdStart,holdEnd,leave};
 };
