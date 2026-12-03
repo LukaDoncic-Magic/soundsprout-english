@@ -9,7 +9,8 @@
 <p align="center">给中文零基础学习者的美式英语应用。用小羊和小船记读音，<br>再把学过的声音、单词和句子用到点单、问路、配音和职场对话里。</p>
 
 <p align="center">
-  <a href="https://lukadoncic-magic.github.io/soundsprout-english/challenge/"><strong>在线玩一局</strong></a> ·
+  <a href="https://lukadoncic-magic.github.io/soundsprout-english/index.html#arcade"><strong>在线玩英语小游戏</strong></a> ·
+  <a href="https://lukadoncic-magic.github.io/soundsprout-english/challenge/">小羊坐错船</a> ·
   <a href="https://lukadoncic-magic.github.io/soundsprout-english/index.html#sound-match/puzzles">两步救小羊</a> ·
   <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest">下载安装包</a> ·
   <a href="#体验主分支">体验主分支</a> ·
@@ -22,6 +23,8 @@
 </p>
 
 ## 快速上手
+
+打开[一分钟英语游戏](https://lukadoncic-magic.github.io/soundsprout-english/index.html#arcade)即可试玩。用节奏机敲出英文重音，在误会剧场选句子改变剧情，或在声音拍卖会听音选物。每关结束后都可以把这局的链接发给朋友。
 
 打开[小羊坐错船](https://lukadoncic-magic.github.io/soundsprout-english/challenge/)就能试玩。约一分钟内先看图认识 sheep 和 ship，再做两道听辨题，最后跟说一句英语。通关后可以分享试玩链接，或继续学第一课。
 
@@ -102,6 +105,7 @@ AI 通过安装版或本机网页连接器访问。网页在项目目录运行 `
 | 听相近音开机关、听证词找物，或在同一设备上轮流用英语描述图片 | **互动练习** |
 | 听英文认物，交换相邻棋子，三连消除并收集目标物品 | **听音三消** |
 | 听清英语目标，在两步内解开固定残局，再把同一关发给朋友 | **两步救小羊** |
+| 敲重音、化解日常误会，或听音出价拍齐采购清单 | **一分钟英语游戏** |
 | 在机场、酒店和公交站练回应，通关后收集印章 | **旅行英语护照**（互动练习） |
 | 每天听音、找线索和练旅行回应，记录连续练习天数 | **每日三分钟任务** |
 | 看图配词、拼句、听写或找出语法错误 | **专项训练** |
