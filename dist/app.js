@@ -40,13 +40,13 @@ function home(){
  const heroImg=first?'<img class="heroArt" src="'+resource('art/harbor.jpg')+'" alt="戴船长帽的小羊站在橘红色渡船上">':'<div class="heroArt nextArt">'+object(l.cards[0])+'</div>';
  return '<div class="heading"><h1>学习工作台</h1><span class="date">'+icon('calendar-days')+esc(date)+'</span></div>'+
  '<section class="hero">'+heroImg+'<div class="heroCopy"><div class="heroKicker"><span class="kickerDot"></span>今日推荐 <small>LESSON '+fmtIdx(lessons.indexOf(l)+1)+'</small></div><h2>'+esc(first?'一只羊，一艘船':l.title)+'</h2><p>'+esc(first?'想象小羊站在船头，用 sheep 和 ship 听出 /i/ 和 /ɪ/ 的区别。':l.intro)+'</p><div class="meta">'+icon(stages[l.stage].icon)+stages[l.stage].name+'<span>·</span>'+icon('clock-3')+'约 '+l.minutes+' 分钟</div><div class="heroBottom">'+btn(label,'start','primary','data-id="'+l.id+'"','play')+'</div></div></section>'+
- '<div class="homePractice homeGames">'+officeEnglish.entry()+shortDrama.entry()+seekRoom.entry()+wordSprint.entry()+pictureSentence.entry()+dailyPractice.entry()+'</div>'+
+ '<div class="homePractice homeGames">'+aiCoach.entry()+studio.entry()+town.entry()+speakingClub.entry()+challengeWorkshop.entry()+practiceLab.entry()+practiceGames.entry()+practiceGames.entry(true)+shopOrders.entry()+officeEnglish.entry()+shortDrama.entry()+seekRoom.entry()+wordSprint.entry()+pictureSentence.entry()+dailyPractice.entry()+'</div>'+
  '<div class="homeGrid"><section><div class="sectionHead"><h2>学习路线</h2><span class="sub">已完成 '+learned+' / '+lessons.length+' 课</span></div><div class="panel routeList">'+Object.entries(stages).map(([id,s])=>{const ls=lessons.filter(l=>l.stage===id);return '<button class="stageRow" data-action="stage" data-stage="'+id+'">'+badge(id)+'<span class="stageText"><strong>'+s.name+'</strong><small>'+s.desc+'</small></span><span class="stageCount">'+ls.filter(l=>state.done.includes(l.id)).length+' / '+ls.length+' 课</span>'+icon('chevron-right')+'</button>'}).join('')+'</div></section>'+
  '<section><div class="sectionHead"><h2>联想卡片</h2><a class="link" href="#cards">全部卡片 '+icon('chevron-right')+'</a></div><div class="memoryTile"><div class="memoryTop"><span class="inline">'+icon('layers-3')+' 画面记忆</span><span>'+fmtIdx(previewIdx+1)+' / 03</span></div><div class="memoryBody">'+object(c)+'<div class="symbolWord" lang="en">'+esc(c.en)+'</div><div class="trans">'+(c.ipa?'/'+esc(c.ipa)+'/　·　':'')+esc(c.zh)+'</div></div><div class="memoryFoot">'+audioButton(c.audio,'听例词','link',c.en)+btn('换一张','preview','link','','shuffle')+'</div></div></section></div>'
 }
 function route(stage,talkOnly=false){if(!stages[stage])stage='sound';const ls=lessons.filter(l=>l.stage===stage);const title=talkOnly?'情景对话':'学习路线';
  return '<h1>'+title+'</h1><p class="intro">'+(talkOnly?'听对方怎么说，想象自己就在现场，再用英语回答。':'从音标启蒙到生活对话。按顺序学，也可以打开感兴趣的一课。')+'</p>'+
- (stage==='talk'?'<div class="homePractice">'+officeEnglish.entry()+shortDrama.entry()+seekRoom.entry()+pictureSentence.entry()+listenReply.entry()+'</div>':'')+
+ (stage==='talk'?'<div class="homePractice">'+speakingClub.entry()+practiceGames.entry()+shopOrders.entry()+officeEnglish.entry()+shortDrama.entry()+seekRoom.entry()+pictureSentence.entry()+listenReply.entry()+'</div>':'')+
  (!talkOnly?'<div class="tabs">'+Object.keys(stages).map(s=>'<a class="pill '+(s===stage?'on':'')+'" href="#route/'+s+'">'+stages[s].name+'</a>').join('')+'</div>':'')+
  '<div class="lessonGrid">'+ls.map((l,i)=>'<button class="lessonItem panel '+stage+'" data-action="start" data-id="'+l.id+'"><span class="topline"><span class="miniObj" aria-hidden="true">'+object(l.cards[0])+'</span><span>'+ (state.done.includes(l.id)?'✓ 已完成':state.sessions[l.id]!=null?'学习中':'约 '+l.minutes+' 分钟')+'</span></span><span class="tag">第 '+fmtIdx(i+1)+' 课</span><h3>'+esc(l.title)+'</h3><p>'+esc(l.intro)+'</p></button>').join('')+'</div>'
 }
@@ -61,7 +61,7 @@ function mnemonic(c){return cleanCue(c.anchor||c.cue)}
 function noteView(key){return state.notes[key]?'<p class="userNote">我的联想 · '+esc(state.notes[key])+'</p>':''}
 function noteEdit(key){return '<details><summary>写下自己的联想</summary><label for="memo">什么画面最能帮你想起它？</label><textarea id="memo" class="field" rows="2" maxlength="240">'+esc(state.notes[key]||'')+'</textarea>'+btn('保存联想','note','soft','data-key="'+key+'"')+'</details>'}
 function recorder(label='录下我的跟读',seconds=45){return '<div class="controls recorder">'+btn(esc(label),'record','secondary','data-record-label="'+esc(label)+'" data-record-seconds="'+seconds+'"','mic')+'<span class="ownPlayback"></span></div>'}
-function studyCard(l,i){const c=cards[keyFor(l,i)];return '<div class="learnTop"><span class="inline">'+icon('layers-3')+' 联想卡 '+(i+1)+' / '+l.cards.length+'</span>'+btn(state.saved[c.key]?'已加入复习':'加入复习','bookmark','link','data-key="'+c.key+'"','bookmark')+'</div>'+
+function studyCard(l,i){const c=cards[keyFor(l,i)];return '<div class="learnTop"><span class="inline">'+icon('layers-3')+' 联想卡 '+(i+1)+' / '+l.cards.length+'</span><span>'+btn(state.saved[c.key]?'已加入复习':'加入复习','bookmark','link','data-key="'+c.key+'"','bookmark')+practiceLab.wordButton(c.key)+'</span></div>'+
  '<div class="learnHero">'+object(c)+'<div>'+(c.symbol?'<div class="bigIPA">/'+esc(c.symbol)+'/</div><div><b lang="en">'+esc(c.en)+'</b>　/'+esc(c.ipa)+'/　'+esc(c.zh)+'</div>':'<div class="bigEn" lang="en">'+esc(c.en)+'</div><div>'+esc(c.zh)+'</div>')+'</div></div>'+
  '<div class="cueBox"><strong>'+ (c.symbol?'用动作找到这个音':'想象这个场景')+'</strong><p>'+esc(c.anchor||c.cue)+'</p></div>'+
  (c.symbol?'<p class="detailText">'+esc(c.cue)+'</p>':'')+'<p class="detailText">'+esc(c.note)+'</p>'+
@@ -147,13 +147,15 @@ function progress(){
 }
 function sources(){openDialog('开源项目与素材','<div class="source"><strong>Qwerty Learner · 约 2.4 万星</strong><p>借鉴发音、音标提示和默写练习，用画面与声音引导英文拼写。</p><a href="https://github.com/RealKai42/qwerty-learner" target="_blank" rel="noreferrer">查看 GitHub 项目</a></div><div class="source"><strong>Enjoy · 所在仓库约 4.0 万星</strong><p>借鉴逐句听读与录音对比，用自己的声音练习对话。星数核对于 2026 年 12 月 1 日。</p><a href="https://github.com/ZuodaoTech/everyone-can-use-english" target="_blank" rel="noreferrer">查看 GitHub 项目</a></div><div class="source"><strong>课程、词典与音频</strong><p>中文联想和情景为本应用编写。美式例词参考 CMUdict，例词与课句使用 Piper 合成。音标示范包含真人录音和合成音频，部分辅音带有辅助元音。</p><a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noreferrer">CMUdict</a> · <a href="https://github.com/NewDanishPhonetics/IPA-sound-files" target="_blank" rel="noreferrer">IPA 音频</a> · <a href="https://github.com/OHF-Voice/piper1-gpl" target="_blank" rel="noreferrer">Piper</a></div><div class="source"><strong>插画与图标</strong><p>首课场景和咖啡店饮品图由 ImageGen 生成。记忆图示来自 OpenMoji（CC BY-SA 4.0），界面图标来自 Lucide（ISC / MIT）。</p><a href="https://openmoji.org/" target="_blank" rel="noreferrer">OpenMoji</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">图示许可</a> · <a href="https://lucide.dev/license" target="_blank" rel="noreferrer">Lucide 许可</a></div>'+ (window.LICENSE_TEXT?'<details><summary>素材授权原文</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(window.LICENSE_TEXT)+'</pre></details>':'<a href="licenses/notices.txt" target="_blank">素材授权原文</a>'))}
 function render(top=false){
- const [page,arg]=parts();const l=byId[arg];let active=['daily','word-sprint'].includes(page)?'home':['picture','listen-reply','seek-room','short-drama','office-english'].includes(page)?'talk':page==='lesson'?(l?.stage==='talk'?'talk':'route'):page||'home';
+ const [page,arg,extra]=parts();const l=byId[arg];let active=['daily','word-sprint','play','lab','challenges','town','studio'].includes(page)?'home':['picture','listen-reply','seek-room','short-drama','office-english','shop-orders','club','ai'].includes(page)?'talk':page==='lesson'?(l?.stage==='talk'?'talk':'route'):page||'home';
  if(!navs.some(n=>n[0]===active))active='home';
  $('#nav').innerHTML=navs.map(([id,ic,name])=>'<a class="'+(active===id?'active':'')+'" '+(active===id?'aria-current="page"':'')+' href="#'+id+'">'+icon(ic)+name+'</a>').join('');
- $('#main-content').innerHTML=page==='office-english'?officeEnglish.view():page==='short-drama'?shortDrama.view():page==='word-sprint'?wordSprint.view():page==='seek-room'?seekRoom.view():page==='listen-reply'?listenReply.view():page==='daily'?dailyPractice.view():page==='picture'?pictureSentence.view():page==='lesson'&&l?study(l):page==='route'?route(arg):page==='talk'?route('talk',true):page==='cards'?review(arg||'all'):home();
+ $('#main-content').innerHTML=page==='ai'?aiCoach.view(arg):page==='studio'?studio.view(arg):page==='town'?town.view(arg,extra):page==='club'?speakingClub.view(arg):page==='challenges'?challengeWorkshop.view(arg):page==='lab'?practiceLab.view(arg):page==='play'?practiceGames.view(arg):page==='shop-orders'?shopOrders.view():page==='office-english'?officeEnglish.view():page==='short-drama'?shortDrama.view():page==='word-sprint'?wordSprint.view():page==='seek-room'?seekRoom.view():page==='listen-reply'?listenReply.view():page==='daily'?dailyPractice.view():page==='picture'?pictureSentence.view():page==='lesson'&&l?study(l):page==='route'?route(arg):page==='talk'?route('talk',true):page==='cards'?review(arg||'all'):home();
  window.writingPad.setContext(page==='picture'?pictureSentence.writingContext():writingExercise(page,l));
  document.title=($('#main h1')?.textContent||'学习工作台')+' · 声芽英语';
  if(top){window.scrollTo(0,0);$('#main').focus({preventScroll:true})}
+ if(page==='studio')studio.mount(arg);
+ if(page==='ai')aiCoach.mount();
  syncRecorder()
 }
 let currentAudio=null,mediaStream=null,rec=null,ownUrl='',pendingMic=false,generation=0,recordTimer=0,recordStart=0;
@@ -176,12 +178,68 @@ function takeRecording(){
  ownUrl='';
  return url;
 }
-function play(src,button,word='',rate=1){
- if(!src)return;const playing=button?.classList.contains('isPlaying');silence();if(playing)return;
- if(rec||pendingMic){toast('先完成录音，再播放示范。');return}
- const audio=new Audio(resource(src));currentAudio=audio;audio.playbackRate=rate;button?.classList.add('isPlaying');
- audio.onended=()=>{button?.classList.remove('isPlaying');if(currentAudio===audio)currentAudio=null};
- audio.play().catch(e=>{button?.classList.remove('isPlaying');if(e.name==='AbortError'||currentAudio!==audio)return;if(word&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=rate*.9;u.onerror=()=>toast('音频未能播放，请检查浏览器的音频设置。');speechSynthesis.speak(u)}else toast('音频未能播放，请检查浏览器的音频设置。')})
+function play(src,button,word='',rate=1,repeats=1,onComplete,player){
+ if(!src)return;
+ const playing=button?.classList.contains('isPlaying');
+ silence();
+ if(playing)return;
+ if(rec||pendingMic){
+  toast('先完成录音，再播放示范。');
+  onComplete?.(false);
+  return;
+ }
+ const audio=player||new Audio();
+ audio.src=resource(src);
+ currentAudio=audio;
+ audio.playbackRate=rate;
+ button?.classList.add('isPlaying');
+ const playAudio=()=>audio.play().catch(error=>{
+  button?.classList.remove('isPlaying');
+  if(error.name==='AbortError'||currentAudio!==audio)return;
+  if(onComplete){
+   toast('当前句子未能播放，可以重新播放句单。');
+   onComplete(false);
+  }else if(word&&window.speechSynthesis){
+   const utterance=new SpeechSynthesisUtterance(word);
+   utterance.lang='en-US';
+   utterance.rate=rate*.9;
+   utterance.onerror=()=>toast('音频未能播放，请检查浏览器的音频设置。');
+   speechSynthesis.speak(utterance);
+  }else{
+   toast('音频未能播放，请检查浏览器的音频设置。');
+  }
+ });
+ audio.onended=()=>{
+  if(currentAudio!==audio)return;
+  if(--repeats>0){
+   audio.currentTime=0;
+   playAudio();
+   return;
+  }
+  button?.classList.remove('isPlaying');
+  currentAudio=null;
+  onComplete?.(true);
+ };
+ playAudio();
+}
+function speakEnglish(line,rate=1,onComplete){
+ if(rec||pendingMic){toast('先结束录音，再听示范。');onComplete?.(false);return;}
+ if(!window.SpeechSynthesisUtterance||!window.speechSynthesis){
+  toast('这台设备暂时没有可用的英文语音。');onComplete?.(false);return;
+ }
+ silence();
+ const utterance=new SpeechSynthesisUtterance(line);
+ utterance.lang='en-US';
+ utterance.rate=rate;
+ const voice=speechSynthesis.getVoices().find(item=>item.localService&&/^en[-_]/i.test(item.lang));
+ if(voice)utterance.voice=voice;
+ utterance.onend=()=>onComplete?.(true);
+ utterance.onerror=error=>{
+  if(['canceled','interrupted'].includes(error.error))return;
+  toast('英文示范暂时无法播放。');
+  onComplete?.(false);
+ };
+ speechSynthesis.speak(utterance);
 }
 async function record(seconds=45){
  if(rec?.state==='recording'){
@@ -207,7 +265,7 @@ async function record(seconds=45){
  r.start();recordStart=performance.now();recordTimer=setTimeout(()=>{if(r.state==='recording'){r.stop();syncRecorder();}},seconds*1000)
  }catch(e){if(gen===generation){mediaStream?.getTracks().forEach(t=>t.stop());mediaStream=null;rec=null;toast(e.name==='NotAllowedError'?'麦克风未获授权。你可以直接跟读，或在对话框中打字。':'麦克风不可用，可以直接跟读或打字。')}}finally{if(gen===generation){pendingMic=false;syncRecorder()}}
 }
-function advance(l,dir){const all=steps(l);const pos=Number(state.sessions[l.id])||0;if(pos+dir<0){navigate(l.stage==='talk'?'talk':'route/'+l.stage);return}const next=Math.min(all.length-1,pos+dir);state.sessions[l.id]=next;state.last=l.id;if(all[next].type==='finish'){if(!state.done.includes(l.id))state.done.push(l.id);l.cards.forEach((_,i)=>{const k=keyFor(l,i);if(!state.saved[k])state.saved[k]={due:0,level:0}})}save();resetInteractions();silence();cleanupRecording();render(true)}
+function advance(l,dir){const all=steps(l);const pos=Number(state.sessions[l.id])||0;if(pos+dir<0){navigate(l.stage==='talk'?'talk':'route/'+l.stage);return}const next=Math.min(all.length-1,pos+dir);state.sessions[l.id]=next;state.last=l.id;if(all[next].type==='finish'){speakingClub.recordLesson(l.id);if(!state.done.includes(l.id))state.done.push(l.id);l.cards.forEach((_,i)=>{const k=keyFor(l,i);if(!state.saved[k])state.saved[k]={due:0,level:0}})}save();resetInteractions();silence();cleanupRecording();render(true)}
 function start(l){if(!l)return;if(currentStep(l).type==='finish')state.sessions[l.id]=0;else state.sessions[l.id]??=0;state.last=l.id;save();navigate('lesson/'+l.id)}
 function checkChoice(l,n){
  const st=currentStep(l);const q=st.type==='quiz'?l.quiz:null;
@@ -241,9 +299,13 @@ const officeEnglish=window.createOfficeEnglish({
  escape:esc,icon,resource,audioButton,recorder,render,clearMedia:clearPracticeMedia,notify:toast,
  onMiss:id=>dailyPractice.record('office',id)
 });
+const shopOrders=window.createShopOrders({
+ escape:esc,resource,photo:pictureSentence.drinkPhoto,audioButton,recorder,play,render,clearMedia:clearPracticeMedia,notify:toast,
+ onMiss:id=>dailyPractice.record('shop',id)
+});
 const dailyPractice=window.createDailyPractice({
  escape:esc,audioButton,object,icon,mnemonic,recorder,render,clearMedia:clearPracticeMedia,notify:toast,
- cards,lessons:byId,pictureSentence,listenReply,officeEnglish
+ cards,lessons:byId,pictureSentence,listenReply,officeEnglish,shopOrders
 });
 const seekRoom=window.createSeekRoom({escape:esc,audioButton,icon,object,resource,recorder,render,clearMedia:clearPracticeMedia});
 const wordSprint=window.createWordSprint({
@@ -251,7 +313,53 @@ const wordSprint=window.createWordSprint({
  onMiss:key=>dailyPractice.record('card',key)
 });
 const shortDrama=window.createShortDrama({escape:esc,icon,resource,audioButton,play,recorder,takeRecording,clearMedia:clearPracticeMedia,render});
+const practiceGames=window.createPracticeGames({escape:esc,object,icon,audioButton,recorder,render,clearMedia:clearPracticeMedia,notify:toast});
+const practiceLab=window.createPracticeLab({escape:esc,object,icon,audioButton,recorder,play,render,clearMedia:clearPracticeMedia,notify:toast,cards});
+const challengeWorkshop=window.createChallengeWorkshop({escape:esc,object,icon,audioButton,render,clearMedia:clearPracticeMedia,notify:toast});
+const speakingClub=window.createSpeakingClub({escape:esc,object,icon,audioButton,recorder,play,stopAudio:silence,render,clearMedia:clearPracticeMedia,notify:toast,lessons:byId,speak:speakEnglish});
+const town=window.createTown({escape:esc,icon,object,resource,audioButton,play,render,clearMedia:clearPracticeMedia,navigate,notify:toast,lessons:byId,onComplete:speakingClub.recordTown,onMistake:id=>studio.remember(id)});
+const studio=window.createStudio({escape:esc,icon,object,resource,audioButton,play,stopAudio:silence,render,clearMedia:clearPracticeMedia,recorder,notify:toast,isRecording:()=>!!rec||pendingMic,cards});
+const aiCoach=window.createAiCoach({escape:esc,icon,object,render,notify:toast,navigate,speak:speakEnglish,recorder,
+ recordedBlob:async()=>ownUrl ? (await fetch(ownUrl)).blob() : null,clearMedia:clearPracticeMedia,
+ client:window.createAiClient(resource),savePhrase:speakingClub.saveAiPhrase,recordCompletion:speakingClub.recordAi});
 document.addEventListener('click',e=>{
+ const aiControl=e.target.closest('[data-ai-action]');
+ if(aiControl&&!aiControl.disabled&&parts()[0]==='ai'){aiCoach.action(aiControl);return;}
+ if(parts()[0]==='studio'){
+  const control=e.target.closest('[data-studio-action]');
+  if(control&&!control.disabled){studio.action(parts()[1],control);return;}
+  if(e.target.matches('[data-studio-photo-image]')){studio.photoPoint(e.target,e);return;}
+ }
+ const townControl=e.target.closest('[data-town-action]');
+ if(townControl&&!townControl.disabled&&parts()[0]==='town'){
+  town.action(parts()[1],parts()[2],townControl);
+  return;
+ }
+ const clubControl=e.target.closest('[data-club-action]');
+ if(clubControl&&!clubControl.disabled&&parts()[0]==='club'){
+  speakingClub.action(parts()[1],clubControl);
+  return;
+ }
+ const challengeControl=e.target.closest('[data-challenge-action]');
+ if(challengeControl&&!challengeControl.disabled&&parts()[0]==='challenges'){
+  challengeWorkshop.action(parts()[1],challengeControl);
+  return;
+ }
+ const labControl=e.target.closest('[data-lab-action]');
+ if(labControl&&!labControl.disabled&&parts()[0]==='lab'){
+  practiceLab.action(parts()[1],labControl);
+  return;
+ }
+ const gameControl=e.target.closest('[data-game-action]');
+ if(gameControl&&!gameControl.disabled&&parts()[0]==='play'){
+  practiceGames.action(parts()[1],gameControl);
+  return;
+ }
+ const shopControl=e.target.closest('[data-shop-action]');
+ if(shopControl&&!shopControl.disabled&&parts()[0]==='shop-orders'){
+  shopOrders.action(shopControl);
+  return;
+ }
  const officeControl=e.target.closest('[data-office-action]');
  if(officeControl&&!officeControl.disabled&&parts()[0]==='office-english'){
   officeEnglish.action(officeControl);
@@ -295,10 +403,11 @@ document.addEventListener('click',e=>{
  case 'progress':progress();break;
  case 'sources':sources();break;
  case 'close':$('#modal').close();break;
- case 'audio':play(d.src,b,d.word,Number(d.rate)||1);break;
- case 'record':record(Number(d.recordSeconds)||45);break;
- case 'own':if(ownUrl)play(ownUrl,b);break;
+ case 'audio':speakingClub.interruptPlayback();play(d.src,b,d.word,Number(d.rate)||1);break;
+ case 'record':studio.pauseVideo();speakingClub.interruptPlayback();record(Number(d.recordSeconds)||45);break;
+ case 'own':studio.pauseVideo();speakingClub.interruptPlayback();if(ownUrl)play(ownUrl,b);break;
  case 'bookmark':remember(d.key);toast('已加入我的复习');b.innerHTML=icon('bookmark')+'已加入复习';break;
+ case 'lab-collect':practiceLab.collect(d.key,b);break;
  case 'note':state.notes[d.key]=$('#memo').value.trim().slice(0,240);save();render();toast('已保存你的联想');break;
  case 'prev':if(l)advance(l,-1);break;
  case 'next':if(l)advance(l,1);break;
@@ -310,7 +419,19 @@ document.addEventListener('click',e=>{
  case 'rate':gradeReview(d.level==='good');break
  }
 });
+document.addEventListener('pointerdown',e=>{
+ if(parts()[0]==='ai'&&e.target.closest('[data-ai-action="voice"]:enabled'))aiCoach.holdStart(e);
+});
+document.addEventListener('pointerup',e=>aiCoach.holdEnd(e));
+document.addEventListener('pointercancel',e=>aiCoach.holdEnd(e));
+document.addEventListener('change',e=>{
+ if(parts()[0]==='ai'&&e.target.id==='ai-provider')aiCoach.providerChange(e.target.value);
+ if(parts()[0]==='ai'&&e.target.id==='ai-gateway-auth')aiCoach.gatewayChange(e.target.form);
+ if(parts()[0]==='studio'&&e.target.matches('[data-studio-file]'))studio.file(parts()[1],e.target);
+});
 document.addEventListener('input',e=>{
+ if(parts()[0]==='ai'&&e.target.id==='ai-gateway-url')aiCoach.gatewayChange(e.target.form);
+ if(parts()[0]==='ai'&&e.target.id==='ai-key')aiCoach.bindDraftKey(e.target);
  if(e.target.id==='sprint-input'&&!e.isComposing)wordSprint.input(e.target.value);
  if(e.target.id==='picture-input')pictureSentence.input(e.target);
  if(e.target.id==='reply-input')listenReply.input(e.target.value);
@@ -319,15 +440,31 @@ document.addEventListener('compositionend',e=>{
  if(e.target.id==='sprint-input')wordSprint.input(e.target.value);
 });
 document.addEventListener('submit',e=>{
+ if(parts()[0]==='ai'&&['ai-settings','ai-reply'].includes(e.target.id)){
+  e.preventDefault();aiCoach.submit(e.target,e.submitter?.value);return;
+ }
+ if(parts()[0]==='studio'&&['studio-photo-point','studio-race-form'].includes(e.target.id)){
+  e.preventDefault();studio.submit(parts()[1],e.target);return;
+ }
+ if(e.target.id==='town-date'&&parts()[0]==='town'){
+  e.preventDefault();town.submit(e.target);return;
+ }
+ if(e.target.id==='club-search'&&parts()[0]==='club'){
+  e.preventDefault();speakingClub.submit(e.target);return;
+ }
+ if(e.target.id==='challenge-form'||e.target.id==='challenge-diary'){
+  e.preventDefault();challengeWorkshop.submit(parts()[1],e.target);return;
+ }
+ if(e.target.id==='lab-form'){e.preventDefault();practiceLab.submit(parts()[1],$('#lab-input').value);return}
  if(e.target.id==='sprint-answer'){e.preventDefault();wordSprint.submit($('#sprint-input').value);return}
  if(e.target.id==='seek-answer'){e.preventDefault();seekRoom.submit($('#seek-input').value);return}
  if(e.target.id==='reply-answer'){e.preventDefault();listenReply.submit($('#reply-input').value);return}
  if(e.target.id==='daily-answer'){e.preventDefault();dailyPractice.submit($('#daily-input').value);return}
  if(e.target.id==='picture-answer'){e.preventDefault();pictureSentence.submit(e.target);return}
  if(e.target.id!=='spell')return;e.preventDefault();const l=byId[parts()[1]],c=cards[keyFor(l,currentStep(l).i)];const val=$('#spelling').value.trim();passed=val.toLowerCase()===c.en.toLowerCase();feedback=passed?'拼对了！ '+c.en:'再听一遍，回想画面，试着重新拼写。';if(!passed){remember(c.key);if(val&&dailyPractice.record('card',c.key))feedback+=' 已加入今日复练。'}render();const field=$('#spelling');field.value=val;if(passed){$('.lessonFoot [data-action=next]')?.focus()}else{field.focus();field.select()}});
-window.addEventListener('hashchange',()=>{officeEnglish.leave();shortDrama.leave();wordSprint.leave();silence();cleanupRecording();resetInteractions();pictureSentence.leave();listenReply.leave();dailyPractice.leave();reviewIdx=0;render(true)});
-window.addEventListener('pagehide',()=>{officeEnglish.leave();shortDrama.leave();silence();cleanupRecording()});
-window.addEventListener('pageshow',e=>{if(e.persisted&&['short-drama','office-english'].includes(parts()[0]))render(true)});
+window.addEventListener('hashchange',()=>{aiCoach.leave(parts()[0]==='ai');studio.leave();town.leave();speakingClub.leave();challengeWorkshop.leave();practiceLab.leave();practiceGames.leave();shopOrders.leave();officeEnglish.leave();shortDrama.leave();wordSprint.leave();silence();cleanupRecording();resetInteractions();pictureSentence.leave();listenReply.leave();dailyPractice.leave();reviewIdx=0;render(true)});
+window.addEventListener('pagehide',()=>{aiCoach.leave();studio.leave();town.leave();speakingClub.leave();challengeWorkshop.leave();practiceLab.leave();practiceGames.leave();shopOrders.leave();officeEnglish.leave();shortDrama.leave();silence();cleanupRecording()});
+window.addEventListener('pageshow',e=>{if(e.persisted&&['short-drama','office-english','shop-orders','play','lab','challenges','club','town','studio','ai'].includes(parts()[0]))render(true)});
 $('#modal').addEventListener('click',e=>{if(e.target===$('#modal')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
 $('.skip').addEventListener('click',e=>{e.preventDefault();$('#main').focus()});
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));render();
