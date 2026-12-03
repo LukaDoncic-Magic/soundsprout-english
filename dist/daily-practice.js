@@ -2,7 +2,7 @@
 
 window.createDailyPractice = function createDailyPractice({
   escape, audioButton, object, icon, mnemonic, recorder, render, clearMedia, notify,
-  cards, lessons, pictureSentence, listenReply, officeEnglish
+  cards, lessons, pictureSentence, listenReply, officeEnglish, shopOrders
 }) {
   const storageKey = 'soundsprout.zh.daily-practice.v1';
   const roundSize = 5;
@@ -18,6 +18,7 @@ window.createDailyPractice = function createDailyPractice({
     if (kind === 'quiz') return Object.hasOwn(lessons,id);
     if (kind === 'listen') return id === 'cafe-service';
     if (kind === 'office') return officeEnglish.hasTurn(id);
+    if (kind === 'shop') return shopOrders.hasOrder(id);
     return kind === 'picture' && (id === 'ending' || id === 'sentence');
   }
 
@@ -134,6 +135,7 @@ window.createDailyPractice = function createDailyPractice({
     if (item.kind==='quiz') return quizTask(lessons[item.id].quiz);
     if (item.kind==='listen') return listenReply.reviewExercise();
     if (item.kind==='office') return officeEnglish.reviewExercise(item.id,shuffle);
+    if (item.kind==='shop') return shopOrders.reviewExercise(item.id,shuffle);
     return {...pictureSentence.reviewExercise(item.drink,item.reviews),recordLabel:'录下我的点单'};
   }
 

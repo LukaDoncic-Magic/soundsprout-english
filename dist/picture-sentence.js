@@ -281,5 +281,5 @@ window.createPictureSentence = function createPictureSentence({
     render(true);
   }
 
-  return {action, entry, input, leave, reviewExercise, submit, view, writingContext};
+  return {action, entry, input, leave, reviewExercise, submit, view, writingContext, drinkPhoto:photo};
 };

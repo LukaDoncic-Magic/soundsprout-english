@@ -9,6 +9,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "web:ai": "node scripts/serve-ai.mjs",
     "desktop": "tauri dev",
     "package:mac": "tauri build --bundles dmg",
     "package:win": "tauri build --bundles nsis",

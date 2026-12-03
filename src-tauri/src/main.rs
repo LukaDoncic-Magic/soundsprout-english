@@ -1,5 +1,6 @@
 #![cfg_attr(all(not(debug_assertions), target_os = "windows"), windows_subsystem = "windows")]
 
+mod ai;
 mod legacy;
 
 use tauri::{
@@ -16,6 +17,7 @@ fn app_origin(url: &Url) -> bool {
 
 fn main() {
     tauri::Builder::default()
+        .invoke_handler(tauri::generate_handler![ai::ai_request])
         .setup(|app| {
             let progress = app.path().config_dir().ok().and_then(|root| {
                 match legacy::read_progress(&root) {
