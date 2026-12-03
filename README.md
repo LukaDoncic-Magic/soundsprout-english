@@ -62,6 +62,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 在「开口俱乐部 → AI 情景陪练 → AI 设置」选择 OpenAI、DeepSeek、Google Gemini、Anthropic Claude、通义千问、Kimi 或豆包，填入自己的 API Key。模型名可按服务商账户权限修改。通义千问预设使用中国内地接口。
 
+公司网关可选「自定义网关」。填 OpenAI 兼容的 HTTPS Base URL，例如 `https://ai.example.com/v1`，或填完整的 `/chat/completions` 地址。按公司配置输入模型标识和 Key，选择 Bearer、X-API-Key 或 api-key。Key 按实际请求地址和发送方式分别使用。
+
 选择点咖啡、处理拿错的外卖或问路，用自己的话接三轮。可以打字，或在设备提供语音识别时使用语音输入。OpenAI 还支持录完一小段再转写。复盘建议的英文句可以收藏到口袋句库和到期复习。
 
 AI 通过安装版或本机网页连接器访问。网页在项目目录运行 `npm run web:ai`，再打开 [http://127.0.0.1:8787](http://127.0.0.1:8787)。Key 只保留在本次打开的应用中。调用计入所选服务商的配额。发送对话时会向该服务商提交练习文字，选择 OpenAI 转写时会发送那一段录音。

@@ -39,13 +39,29 @@ async function readRequest(stream) {
   catch {throw new RequestError(400);}
 }
 
+function customTarget(input) {
+  if (input.operation !== 'chat' || typeof input.endpoint !== 'string' || input.endpoint.length > 600 ||
+    !/^https:\/\//i.test(input.endpoint) || /[\x00-\x20\x7f\\?#]/.test(input.endpoint)) throw new RequestError(400);
+  let url;
+  try {url = new URL(input.endpoint);}
+  catch {throw new RequestError(400);}
+  if (!url.hostname || url.username || url.password || url.port === '0' ||
+    !url.pathname.endsWith('/chat/completions')) throw new RequestError(400);
+  if (!['bearer','x-api-key','api-key'].includes(input.auth)) throw new RequestError(400);
+  return url.href;
+}
+
 function prepare(input) {
   const provider = providers.get(input?.provider);
   if (!provider || typeof input.key !== 'string' || !/^[!-~]{1,512}$/.test(input.key)) throw new RequestError(400);
+  const custom = provider.id === 'custom';
+  const url = custom ? customTarget(input) : provider.url;
   const headers = new Headers({Accept:'application/json'});
   if (provider.protocol === 'anthropic') {
     headers.set('x-api-key',input.key);
     headers.set('anthropic-version','2023-06-01');
+  } else if (custom && input.auth !== 'bearer') {
+    headers.set(input.auth,input.key);
   } else {
     headers.set('Authorization','Bearer '+input.key);
   }
@@ -68,7 +84,7 @@ function prepare(input) {
   const body = JSON.stringify(input.payload);
   if (Buffer.byteLength(body) > 32 * 1024) throw new RequestError(413);
   headers.set('Content-Type','application/json');
-  return {url:provider.url,headers,body};
+  return {url,headers,body};
 }
 
 export async function upstream(input, fetchImpl=fetch) {

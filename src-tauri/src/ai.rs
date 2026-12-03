@@ -20,6 +20,8 @@ pub(crate) struct Input {
     provider: String,
     key: String,
     operation: String,
+    endpoint: Option<String>,
+    auth: Option<String>,
     payload: Option<Value>,
     mime: Option<String>,
     audio: Option<String>,
@@ -87,19 +89,58 @@ fn audio_part(input: &Input) -> Result<multipart::Part, u16> {
         .map_err(|_| 400)
 }
 
+fn custom_target(input: &Input) -> Result<(reqwest::Url, &'static str), u16> {
+    if input.operation != "chat" {
+        return Err(400);
+    }
+    let endpoint = input.endpoint.as_deref().ok_or(400u16)?;
+    if endpoint.len() > 600
+        || !endpoint.get(..8).is_some_and(|prefix| prefix.eq_ignore_ascii_case("https://"))
+        || endpoint.bytes().any(|byte| byte <= 32 || matches!(byte, 127 | b'\\' | b'?' | b'#'))
+    {
+        return Err(400);
+    }
+    let url = reqwest::Url::parse(endpoint).map_err(|_| 400u16)?;
+    if url.scheme() != "https"
+        || url.host_str().is_none()
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.port() == Some(0)
+        || !url.path().ends_with("/chat/completions")
+    {
+        return Err(400);
+    }
+    let auth = match input.auth.as_deref() {
+        Some("bearer") => "bearer",
+        Some("x-api-key") => "x-api-key",
+        Some("api-key") => "api-key",
+        _ => return Err(400),
+    };
+    Ok((url, auth))
+}
+
 async fn forward(input: Input) -> Result<Output, u16> {
     let provider = provider(&input.provider).ok_or(400u16)?;
     if input.key.is_empty() || input.key.len() > 512 || !input.key.bytes().all(|b| b.is_ascii_graphic()) {
         return Err(400);
     }
 
+    let custom = if provider.id == "custom" {
+        Some(custom_target(&input)?)
+    } else {
+        None
+    };
     let request = match input.operation.as_str() {
         "chat" => {
             let payload = input.payload.as_ref().filter(|p| p.is_object()).ok_or(400u16)?;
             if payload.to_string().len() > 32 * 1024 {
                 return Err(413);
             }
-            client()?.post(&provider.url).json(payload)
+            let client = client()?;
+            match &custom {
+                Some((url, _)) => client.post(url.clone()).json(payload),
+                None => client.post(&provider.url).json(payload),
+            }
         }
         "transcribe" => {
             let url = provider.transcription.as_deref().ok_or(400u16)?;
@@ -115,6 +156,8 @@ async fn forward(input: Input) -> Result<Output, u16> {
         request
             .header("x-api-key", input.key)
             .header("anthropic-version", "2023-06-01")
+    } else if let Some((_, auth @ ("x-api-key" | "api-key"))) = custom {
+        request.header(auth, input.key)
     } else {
         request.bearer_auth(input.key)
     };
@@ -141,4 +184,48 @@ pub(crate) async fn ai_request(window: tauri::WebviewWindow, input: Input) -> Ou
         return Output::failure(403);
     }
     forward(input).await.unwrap_or_else(Output::failure)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn gateway(endpoint: &str, auth: &str, operation: &str) -> Input {
+        Input {
+            provider: "custom".into(),
+            key: "fixture-key".into(),
+            operation: operation.into(),
+            endpoint: Some(endpoint.into()),
+            auth: Some(auth.into()),
+            payload: None,
+            mime: None,
+            audio: None,
+        }
+    }
+
+    #[test]
+    fn custom_gateway_keeps_company_host_port_and_chat_path() {
+        let endpoint = "https://ai.company.test:9443/openai/v1/chat/completions";
+        for auth in ["bearer", "x-api-key", "api-key"] {
+            let (url, selected) = custom_target(&gateway(endpoint, auth, "chat")).unwrap();
+            assert_eq!(url.as_str(), endpoint);
+            assert_eq!(selected, auth);
+        }
+    }
+
+    #[test]
+    fn custom_gateway_rejects_http_embedded_credentials_and_other_operations() {
+        for endpoint in [
+            "http://ai.company.test/v1/chat/completions",
+            "https://user:pass@ai.company.test/v1/chat/completions",
+            "https://ai.company.test/v1/chat/completions?key=x",
+            "https://ai.company.test:0/v1/chat/completions",
+            "https://ai.company.test/v1/responses",
+        ] {
+            assert_eq!(custom_target(&gateway(endpoint, "bearer", "chat")), Err(400));
+        }
+        let endpoint = "https://ai.company.test/v1/chat/completions";
+        assert_eq!(custom_target(&gateway(endpoint, "cookie", "chat")), Err(400));
+        assert_eq!(custom_target(&gateway(endpoint, "bearer", "transcribe")), Err(400));
+    }
 }
