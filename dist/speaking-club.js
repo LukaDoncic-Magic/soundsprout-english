@@ -63,6 +63,7 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
           lessons:cleanList(entry.lessons,id => Object.hasOwn(lessons,id)),
           paired:entry.paired === true,
           checked:entry.checked === true,
+          town:entry.town === true,
         };
       }
       if (Array.isArray(stored.placement) && stored.placement.length === placement.length &&
@@ -87,7 +88,7 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
   }
 
   function activity(state) {
-    return state.days[dayKey()] ||= {scenes:[], reviews:[], lessons:[], paired:false, checked:false};
+    return state.days[dayKey()] ||= {scenes:[], reviews:[], lessons:[], paired:false, checked:false, town:false};
   }
 
   function recordLesson(id) {
@@ -95,6 +96,10 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
       const ids = activity(state).lessons;
       if (!ids.includes(id)) ids.push(id);
     });
+  }
+
+  function recordTown() {
+    update(state => {activity(state).town = true;});
   }
 
   function shuffle(list) {
@@ -442,7 +447,7 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
       ['六个场景都练过',scenes.every(scene => data.endings.some(id => id.startsWith(scene.id+'-')))],
     ];
     const dateLabel = date => new Intl.DateTimeFormat('zh-CN',{month:'long',day:'numeric'}).format(date);
-    return `<div class="club club-flow">${heading('练习日历与周挑战','完成主线课、起点测、生活对话、翻牌或复习口袋句，就会在日历上留下记录。')}
+    return `<div class="club club-flow">${heading('练习日历与周挑战','完成主线课、起点测、生活对话、翻牌、复习口袋句或小镇任务，就会在日历上留下记录。')}
       <section class="panel club-stage"><div class="sectionHead"><h2>最近五周</h2><span class="sub">共练习 ${Object.keys(data.days).length} 天</span></div>
       <div class="club-calendar" role="group" aria-label="最近五周练习日历">
         ${['一','二','三','四','五','六','日'].map(label => `<span class="sub">${label}</span>`).join('')}
@@ -695,5 +700,5 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
     session = null;
   }
 
-  return {entry,view,action,submit,leave,recordLesson,interruptPlayback};
+  return {entry,view,action,submit,leave,recordLesson,recordTown,interruptPlayback};
 };
