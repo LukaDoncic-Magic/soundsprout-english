@@ -9,7 +9,8 @@
 <p align="center">给中文零基础学习者的美式英语应用。用小羊和小船记读音，<br>再把学过的声音、单词和句子用到点单、问路、配音和职场对话里。</p>
 
 <p align="center">
-  <a href="https://lukadoncic-magic.github.io/soundsprout-english/index.html#arcade"><strong>在线玩英语小游戏</strong></a> ·
+  <a href="https://lukadoncic-magic.github.io/soundsprout-english/daily/"><strong>玩今日英语挑战</strong></a> ·
+  <a href="https://lukadoncic-magic.github.io/soundsprout-english/index.html#arcade">英语小游戏</a> ·
   <a href="https://lukadoncic-magic.github.io/soundsprout-english/challenge/">小羊坐错船</a> ·
   <a href="https://lukadoncic-magic.github.io/soundsprout-english/index.html#sound-match/puzzles">两步救小羊</a> ·
   <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest">下载安装包</a> ·
@@ -23,6 +24,8 @@
 </p>
 
 ## 快速上手
+
+[声芽每日挑战](https://lukadoncic-magic.github.io/soundsprout-english/daily/)每天轮换三道听力题，打开网页就能玩。通关后可保存成绩卡、把当天的同题链接发给朋友，或查看本机的连续挑战天数。
 
 打开[一分钟英语游戏](https://lukadoncic-magic.github.io/soundsprout-english/index.html#arcade)即可试玩。用节奏机敲出英文重音，在误会剧场选句子改变剧情，或在声音拍卖会听音选物。每关结束后都可以把这局的链接发给朋友。
 

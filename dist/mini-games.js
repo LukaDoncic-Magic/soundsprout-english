@@ -29,6 +29,7 @@ window.createMiniGames = function createMiniGames({escape, icon, object, audioBu
         <h2>${mode.title}</h2><p>${mode.desc}</p>
         <a class="primary" href="#arcade/${id}/${mode.levels[0].id}">开始玩<span class="game-sr"> · ${mode.title}</span></a>
       </article>`).join('')}</div>
+      <p><a class="link" href="daily/index.html">玩今天的三道听力挑战 ${icon('chevron-right')}</a></p>
     </section>`;
   }
 
