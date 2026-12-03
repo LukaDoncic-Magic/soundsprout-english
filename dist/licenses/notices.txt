@@ -12,6 +12,8 @@ https://github.com/cuixueshe/earthworm
 
 素材许可
 
+「一分钟英语游戏」的节奏示范和误会剧场台词使用 Piper en_US-ljspeech-medium 合成，声音来源见 https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium 。
+
 
 OpenMoji.txt
 
