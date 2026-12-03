@@ -1,6 +1,6 @@
 'use strict';
 
-window.createSpeakingClub = function createSpeakingClub({escape, object, icon, audioButton, recorder, play, stopAudio, render, clearMedia, notify, lessons}) {
+window.createSpeakingClub = function createSpeakingClub({escape, object, icon, audioButton, recorder, play, stopAudio, render, clearMedia, notify, lessons, speak}) {
   const {scenes, placement, rescue} = window.SPEAKING_CLUB_DATA;
   const sceneById = new Map(scenes.map(scene => [scene.id, scene]));
   const rescuePhrases = rescue.map(([id, title, en, zh, hint, cue, emoji]) => ({
@@ -24,13 +24,16 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
   ];
   const storageKey = 'soundsprout.zh.speaking-club.v1';
   const intervals = [1,3,7,14,30];
-  const categories = [...new Set(phrases.map(phrase => phrase.category))];
-  const initial = () => ({saved:{}, endings:[], missed:[], days:{}, placement:null, best:{}});
+  const initial = () => ({saved:{}, endings:[], missed:[], days:{}, placement:null, best:{}, personal:{}});
   let data = read(initial());
   let session = null;
   let filters = {query:'', category:'', saved:false};
   let playlist = null;
   let listeningGap = 0;
+  const allPhrases = () => [...phrases,...Object.values(data.personal)];
+  const findPhrase = id => phraseById.get(id) || data.personal[id];
+  const identity = en => en.toLowerCase().trim().replaceAll('’',"'").replace(/[.!?]+$/,'');
+
 
   function dayKey(date = new Date()) {
     const two = n => String(n).padStart(2,'0');
@@ -51,19 +54,27 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
       const out = initial();
       out.endings = cleanList(stored.endings, id => endings.has(id));
       out.missed = cleanList(stored.missed, id => sceneById.has(id));
+      for (const [id, item] of Object.entries(stored.personal || {})) {
+        if (/^ai-[a-z0-9-]+$/i.test(id) && typeof item?.en === 'string' && typeof item?.zh === 'string' &&
+          item.en.length <= 180 && item.zh.length <= 120 && typeof item.title === 'string') {
+          out.personal[id] = personalPhrase(id,item,item.title.slice(0,50),typeof item.emoji==='string' ? item.emoji.slice(0,10) : '💬');
+        }
+      }
+      const known = id => phraseById.has(id) || Object.hasOwn(out.personal,id);
       for (const [id, item] of Object.entries(stored.saved || {})) {
-        if (phraseById.has(id) && Number.isInteger(item?.step) && item.step >= 0 && item.step <= intervals.length &&
+        if (known(id) && Number.isInteger(item?.step) && item.step >= 0 && item.step <= intervals.length &&
           Number.isFinite(item.due) && item.due >= 0) out.saved[id] = {step:item.step, due:item.due};
       }
       for (const [date, entry] of Object.entries(stored.days || {})) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !entry || typeof entry !== 'object') continue;
         out.days[date] = {
           scenes:cleanList(entry.scenes,id => sceneById.has(id)),
-          reviews:cleanList(entry.reviews,id => phraseById.has(id)),
+          reviews:cleanList(entry.reviews,known),
           lessons:cleanList(entry.lessons,id => Object.hasOwn(lessons,id)),
           paired:entry.paired === true,
           checked:entry.checked === true,
           town:entry.town === true,
+          ai:entry.ai === true,
         };
       }
       if (Array.isArray(stored.placement) && stored.placement.length === placement.length &&
@@ -88,7 +99,7 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
   }
 
   function activity(state) {
-    return state.days[dayKey()] ||= {scenes:[], reviews:[], lessons:[], paired:false, checked:false, town:false};
+    return state.days[dayKey()] ||= {scenes:[], reviews:[], lessons:[], paired:false, checked:false, town:false, ai:false};
   }
 
   function recordLesson(id) {
@@ -100,6 +111,26 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
 
   function recordTown() {
     update(state => {activity(state).town = true;});
+  }
+
+  function recordAi() {
+    update(state => {activity(state).ai = true;});
+  }
+
+  function personalPhrase(id,item,title,emoji) {
+    return {id,en:item.en,zh:item.zh,title,emoji,category:'AI 情景陪练',hint:item.en,
+      cue:'回想当时说这句话的场景，再说一遍。',generated:true};
+  }
+
+  function saveAiPhrase(item,title,emoji) {
+    if (!item?.en || !item.zh || item.en.length > 180 || item.zh.length > 120) return false;
+    update(state => {
+      const match = [...phrases,...Object.values(state.personal)].find(phrase => identity(phrase.en)===identity(item.en));
+      const id = match?.id || 'ai-'+(window.crypto?.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2));
+      if (!match) state.personal[id] = personalPhrase(id,item,title,emoji);
+      state.saved[id] ||= {step:0,due:0};
+    });
+    return true;
   }
 
   function shuffle(list) {
@@ -145,7 +176,7 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
 
   function duePhrases() {
     const now = Date.now();
-    return phrases.filter(phrase => data.saved[phrase.id]?.due <= now)
+    return allPhrases().filter(phrase => data.saved[phrase.id]?.due <= now)
       .sort((a,b) => data.saved[a.id].due - data.saved[b.id].due);
   }
 
@@ -165,6 +196,7 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
         <div><h1>开口俱乐部</h1><p>先听对方说，选一句接上。想试另一种说法，就走另一条对话路线。</p>${link(next[0],next[1],'primary')}</div>
         <div class="club-banner-art" aria-hidden="true">${art('👋')}<span>${icon('messages-square')}</span>${art('🔑')}</div>
       </section>
+      <div class="panel ai-club-entry"><div><h2>AI 情景陪练</h2><p>用自己的话接住三轮对话。</p></div><a class="primary" href="#ai">打开陪练</a></div>
       <section class="club-section"><div class="sectionHead"><h2>生活对话</h2><span class="sub">已完成 ${total} / ${scenes.length} 个场景</span></div>
         <div class="club-scene-grid">${scenes.map(scene => {
           const count = scene.turns.slice(1).flatMap(turn => turn.choices).filter(choice => data.endings.includes(choice.id)).length;
@@ -183,7 +215,12 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
   function saveButton(id) {
     const saved = !!data.saved[id];
     return button(saved ? '已收藏' : '收藏这句','save',id,'secondary',
-      `aria-pressed="${saved}" aria-label="${saved ? '取消收藏' : '收藏'} ${escape(phraseById.get(id).en)}"`);
+      `aria-pressed="${saved}" aria-label="${saved ? '取消收藏' : '收藏'} ${escape(findPhrase(id).en)}"`);
+  }
+
+  function phraseAudio(phrase,label,slow=false) {
+    return phrase.generated ? button(label,'voice',phrase.id,'soft',slow?'data-voice-slow="true"':'')
+      : audio(phrase.id,label,phrase.en,slow);
   }
 
   function phraseCard(phrase, showTitle = true) {
@@ -191,7 +228,7 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
       ${showTitle ? `<span class="tag">${escape(phrase.title)}</span>` : ''}
       <p class="club-en" lang="en">${escape(phrase.en)}</p><p>${escape(phrase.zh)}</p>
       <p class="club-cue">${escape(phrase.cue)}</p>
-      <div class="controls">${audio(phrase.id,'听整句',phrase.en)}${audio(phrase.id,'慢速听',phrase.en,true)}${saveButton(phrase.id)}</div>
+      <div class="controls">${phraseAudio(phrase,'听整句')}${phraseAudio(phrase,'慢速听',true)}${saveButton(phrase.id)}</div>
     </article>`;
   }
 
@@ -297,12 +334,13 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
 
   function bookResults() {
     const query = filters.query.toLocaleLowerCase().replaceAll('’',"'");
-    return phrases.filter(phrase =>
+    return allPhrases().filter(phrase =>
       (!filters.category || phrase.category === filters.category) && (!filters.saved || data.saved[phrase.id]) &&
       [phrase.en,phrase.zh,phrase.title,phrase.hint].some(text => text.toLocaleLowerCase().replaceAll('’',"'").includes(query)));
   }
 
   function bookView() {
+    const categories = [...new Set(allPhrases().map(phrase => phrase.category))];
     const results = bookResults();
     const listening = !!playlist;
     return `<div class="club">${heading('口袋句库','找到适合一个场景的句子，收藏起来反复用。')}
@@ -344,7 +382,7 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
     document.querySelector('.club-phrase.is-listening')?.classList.remove('is-listening');
     const row = document.querySelector(`[data-club-phrase="${phrase.id}"]`);
     row?.classList.add('is-listening');
-    play(`phrases/speaking-club/${phrase.id}.mp3`,row?.querySelector('[data-action="audio"]'),phrase.en,1,1,ok => {
+    const next = ok => {
       if (playlist !== current) return;
       if (!ok || current.index+1 === current.items.length) {
         interruptPlayback();
@@ -355,7 +393,9 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
         current.index++;
         playNext();
       }, listeningGap);
-    }, current.player);
+    };
+    if (phrase.generated) speak(phrase.en,1,next);
+    else play(`phrases/speaking-club/${phrase.id}.mp3`,row?.querySelector('[data-action="audio"]'),phrase.en,1,1,next,current.player);
   }
 
   function interruptPlayback() {
@@ -370,7 +410,7 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
   function reviewView() {
     const run = selectMode('review');
     const open = `<div class="club club-flow">${heading('口袋句间隔复习','先看画面线索说整句，再翻开核对。')}<section class="panel club-stage">`;
-    const phrase = phraseById.get(run.queue?.[0]);
+    const phrase = findPhrase(run.queue?.[0]);
     const count = duePhrases().length;
     if (!phrase) return open+`<h2 id="club-focus" tabindex="-1">${run.completed ? '这一轮复习结束' : `今天有 ${count} 句到期`}</h2>
       <p>${run.completed ? `已经复习 ${run.completed} 句。说得出的句子会晚些再见，记不住的句子十分钟后回来。`
@@ -380,7 +420,7 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
       <div class="club-scene-title">${art(phrase.emoji)}<h2 id="club-focus" tabindex="-1">${escape(phrase.zh)}</h2></div>
       <p class="club-cue">${escape(phrase.cue)}</p>
       ${run.show ? `<p class="club-en" lang="en">${escape(phrase.en)}</p><div class="controls">
-        ${audio(phrase.id,'听示范',phrase.en)}${audio(phrase.id,'慢速听示范',phrase.en,true)}</div>
+        ${phraseAudio(phrase,'听示范')}${phraseAudio(phrase,'慢速听示范',true)}</div>
         <div class="controls">${button('我说出来了','grade','good','primary')}${button('还需要练','grade','again')}</div>` :
         `<div class="controls">${button('翻开核对','reveal','','primary')}</div>`}
       </section></div>`;
@@ -447,7 +487,7 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
       ['六个场景都练过',scenes.every(scene => data.endings.some(id => id.startsWith(scene.id+'-')))],
     ];
     const dateLabel = date => new Intl.DateTimeFormat('zh-CN',{month:'long',day:'numeric'}).format(date);
-    return `<div class="club club-flow">${heading('练习日历与周挑战','完成主线课、起点测、生活对话、翻牌、复习口袋句或小镇任务，就会在日历上留下记录。')}
+    return `<div class="club club-flow">${heading('练习日历与周挑战','完成主线课、起点测、生活对话、翻牌、复习口袋句、完成小镇任务或 AI 陪练，就会在日历上留下记录。')}
       <section class="panel club-stage"><div class="sectionHead"><h2>最近五周</h2><span class="sub">共练习 ${Object.keys(data.days).length} 天</span></div>
       <div class="club-calendar" role="group" aria-label="最近五周练习日历">
         ${['一','二','三','四','五','六','日'].map(label => `<span class="sub">${label}</span>`).join('')}
@@ -659,7 +699,12 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
 
   function action(mode, control) {
     const {clubAction:command,value} = control.dataset;
-    if (command === 'save' && phraseById.has(value)) {
+    if (command === 'voice' && findPhrase(value)) {
+      interruptPlayback();
+      speak(findPhrase(value).en,control.dataset.voiceSlow ? .75 : 1);
+      return;
+    }
+    if (command === 'save' && findPhrase(value)) {
       stopPlaylist();
       update(state => {
         if (state.saved[value]) delete state.saved[value];
@@ -700,5 +745,5 @@ window.createSpeakingClub = function createSpeakingClub({escape, object, icon, a
     session = null;
   }
 
-  return {entry,view,action,submit,leave,recordLesson,recordTown,interruptPlayback};
+  return {entry,view,action,submit,leave,recordLesson,recordTown,recordAi,saveAiPhrase,interruptPlayback};
 };
