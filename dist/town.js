@@ -1,6 +1,6 @@
 'use strict';
 
-window.createTown = function createTown({escape,icon,object,resource,audioButton,play,render,clearMedia,navigate,notify,lessons,onComplete}) {
+window.createTown = function createTown({escape,icon,object,resource,audioButton,play,render,clearMedia,navigate,notify,lessons,onComplete,onMistake}) {
   const {places,goods,errands,shelves} = window.TOWN_DATA;
   const errandsById = new Map(errands.map(errand => [errand.id,errand]));
   const key = 'soundsprout.zh.town.v1';
@@ -147,7 +147,7 @@ window.createTown = function createTown({escape,icon,object,resource,audioButton
       <section class="town-hero">
         <div class="town-hero-text"><h1>声芽小镇</h1>
           <p>听懂一句，就能在镇上办成一件事。沿街找一找，把居民要的东西送到手里。</p>
-          <div class="controls">${link(next?.id || 'sort',next ? (earned ? '接下一单' : '接第一单') : '玩今天的听词分拣','primary')}${link('stamps','我的小镇图鉴')}</div>
+          <div class="controls">${link(next?.id || 'sort',next ? (earned ? '接下一单' : '接第一单') : '玩今天的听词分拣','primary')}${link('stamps','我的小镇图鉴')}<a href="#studio/return" class="link">错词返场</a></div>
         </div>
         <img src="${resource('art/town-neighborhood.webp')}" alt="海边小镇的集市、图书馆、车站、面包店、咖啡馆和公园">
       </section>
@@ -388,7 +388,8 @@ window.createTown = function createTown({escape,icon,object,resource,audioButton
           feedback('还要去'+short.map(stop => places[stop.place][1]).join('、')+'取货。');
         } else if (wrong.length) {
           run.misses++;
-          feedback('背包里的东西先留着。回'+wrong.map(stop => places[stop.place][1]).join('、')+'重新听线索，换对物品。',true);
+          wrong.forEach(stop=>onMistake(stop.need));
+          feedback('背包里的东西先留着。回'+wrong.map(stop => places[stop.place][1]).join('、')+'重新听线索，换对物品。相关表达已加入错词返场。',true);
         } else {
           run.done = true;
           saveBest(run);
