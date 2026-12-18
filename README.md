@@ -2,7 +2,7 @@
 
 <p><strong>简体中文</strong> · <a href="README_EN.md"><strong>🌏 English (Learn Mandarin Chinese 🐼)</strong></a></p>
 
-<img src="build/icon.png" alt="声芽 SoundSprout Logo" width="76">
+<img src="build/icon.png" alt="声芽 SoundSprout Logo" width="88">
 
 <h1>声芽 · SoundSprout</h1>
 
@@ -10,9 +10,9 @@
 不用背抽象音标表，也不用先注册账号——看画面、做口形、玩小游戏，从第一个音一路练到真实开口与文化交流</p>
 
 <p>
-  <a href="https://lukadoncic-magic.github.io/soundsprout-english/welcome/"><img src="https://img.shields.io/badge/在线体验-学英语-1d573b?style=for-the-badge&logo=googlechrome&logoColor=white" alt="在线学英语"></a>
-  <a href="https://lukadoncic-magic.github.io/soundsprout-english/en/"><img src="https://img.shields.io/badge/Learn_Chinese-声芽中文-c84b26?style=for-the-badge" alt="Learn Chinese"></a>
-  <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest"><img src="https://img.shields.io/github/v/release/LukaDoncic-Magic/soundsprout-english?style=for-the-badge&label=安装包&color=e0701f" alt="最新版本"></a>
+  <a href="https://lukadoncic-magic.github.io/soundsprout-english/welcome/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-%E5%AD%A6%E8%8B%B1%E8%AF%AD-1d573b?style=for-the-badge&logo=googlechrome&logoColor=white" alt="在线学英语"></a>
+  <a href="https://lukadoncic-magic.github.io/soundsprout-english/en/"><img src="https://img.shields.io/badge/Learn_Chinese-%E5%A3%B0%E8%8A%BD%E4%B8%AD%E6%96%87-c84b26?style=for-the-badge" alt="Learn Chinese"></a>
+  <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest"><img src="https://img.shields.io/github/v/release/LukaDoncic-Magic/soundsprout-english?style=for-the-badge&label=Release&color=e0701f" alt="最新版本"></a>
   <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/stargazers"><img src="https://img.shields.io/github/stars/LukaDoncic-Magic/soundsprout-english?style=for-the-badge&color=f4b400" alt="GitHub Stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3b6e52?style=for-the-badge" alt="MIT 许可"></a>
 </p>

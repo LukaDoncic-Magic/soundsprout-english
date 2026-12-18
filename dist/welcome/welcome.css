@@ -29,8 +29,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline
 .bar { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 20px; letter-spacing: -.5px; white-space: nowrap; }
 .brand em { font-style: normal; font-weight: 500; font-size: 14px; color: var(--muted); margin-left: 2px; }
-.mark { width: 36px; height: 36px; border-radius: 11px; background: #23593e; display: grid; place-items: center; flex: none; }
-.mark svg { width: 32px; height: 32px; }
+.mark { width: 38px; height: 38px; border-radius: 10px; overflow: hidden; display: grid; place-items: center; flex: none; }
+.mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .nav { display: flex; gap: 6px; }
 .nav a { text-decoration: none; color: var(--muted); font-size: 14.5px; font-weight: 550; padding: 7px 12px; border-radius: 8px; }
 .nav a:hover { background: #eaf2e3; color: var(--green); }

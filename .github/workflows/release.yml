@@ -1,0 +1,156 @@
+name: Publish release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-15
+          - arch: x64
+            runner: macos-15-intel
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build the installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=${{ matrix.arch == 'x64' && 'x86_64-apple-darwin' || 'aarch64-apple-darwin' }}
+          rustup target add "$target"
+          npm run package:mac -- --target "$target" -- --locked
+          dmg=$(find "src-tauri/target/$target/release/bundle/dmg" -maxdepth 1 -name '*.dmg' -type f -print -quit)
+          test -n "$dmg"
+          version=$(node -p 'require("./package.json").version')
+          mkdir -p packages
+          mv "$dmg" "packages/SoundSprout-$version-mac-${{ matrix.arch }}.dmg"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: release-macos-${{ matrix.arch }}
+          path: packages/*.dmg
+          compression-level: 0
+          if-no-files-found: error
+
+  windows:
+    name: Windows (${{ matrix.arch }})
+    runs-on: windows-2025
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $target = '${{ matrix.arch == 'x64' && 'x86_64-pc-windows-msvc' || 'aarch64-pc-windows-msvc' }}'
+          rustup target add $target
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run package:win -- --target $target -- --locked
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $installers = Get-ChildItem "src-tauri/target/$target/release/bundle/nsis" -Filter '*.exe' -File
+          if ($installers.Count -ne 1) { throw 'Expected one Windows installer' }
+          $version = node -p 'require("./package.json").version'
+          New-Item -ItemType Directory -Path packages -Force | Out-Null
+          Move-Item $installers[0].FullName "packages/SoundSprout-$version-win-${{ matrix.arch }}.exe"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: release-windows-${{ matrix.arch }}
+          path: packages/*.exe
+          compression-level: 0
+          if-no-files-found: error
+
+  android:
+    name: Android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - run: npm ci --no-audit --no-fund
+      - run: npm run android:sync
+      - name: Install Android build tools
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: 'platforms;android-36 build-tools;36.0.0'
+      - name: Build Android APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Package APK
+        run: |
+          set -euo pipefail
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          version=$(node -p 'require("./package.json").version')
+          mkdir -p packages
+          cp "$apk" "packages/SoundSprout-$version-android.apk"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: release-android
+          path: packages/*.apk
+          compression-level: 0
+          if-no-files-found: error
+
+  publish:
+    name: Create GitHub Release
+    needs: [macos, windows, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          path: release-assets
+          pattern: release-*
+          merge-multiple: true
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" release-assets/* --clobber
+          else
+            gh release create "$tag" release-assets/* \
+              --title "声芽 SoundSprout $tag" \
+              --generate-notes
+          fi

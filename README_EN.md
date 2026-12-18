@@ -2,7 +2,7 @@
 
 <p><a href="README.md"><strong>🇨🇳 简体中文（学英语）</strong></a> · <strong>🌏 English (Learn Mandarin Chinese 🐼)</strong></p>
 
-<img src="build/icon.png" alt="SoundSprout Logo" width="76">
+<img src="build/icon.png" alt="SoundSprout Logo" width="88">
 
 <h1>SoundSprout · 声芽</h1>
 
@@ -11,7 +11,7 @@ Tell <code>mā</code> (mom) from <code>mǎ</code> (horse) in 60 seconds, trace a
 
 <p>
   <a href="https://lukadoncic-magic.github.io/soundsprout-english/en/"><img src="https://img.shields.io/badge/Live_Demo-Learn_Chinese-c84b26?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Learn Chinese Demo"></a>
-  <a href="https://lukadoncic-magic.github.io/soundsprout-english/zh-challenge/"><img src="https://img.shields.io/badge/60s_Challenge-mā_vs_mǎ-1d573b?style=for-the-badge" alt="60s Mandarin Challenge"></a>
+  <a href="https://lukadoncic-magic.github.io/soundsprout-english/zh-challenge/"><img src="https://img.shields.io/badge/60s_Challenge-m%C4%81_vs_m%C7%8E-1d573b?style=for-the-badge" alt="60s Mandarin Challenge"></a>
   <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest"><img src="https://img.shields.io/github/v/release/LukaDoncic-Magic/soundsprout-english?style=for-the-badge&label=Installers&color=e0701f" alt="Latest Release"></a>
   <a href="https://github.com/LukaDoncic-Magic/soundsprout-english/stargazers"><img src="https://img.shields.io/github/stars/LukaDoncic-Magic/soundsprout-english?style=for-the-badge&color=f4b400" alt="GitHub Stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3b6e52?style=for-the-badge" alt="MIT License"></a>

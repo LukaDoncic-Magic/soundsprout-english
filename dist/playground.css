@@ -1,4 +1,5 @@
 /* ===== 首页改版 + 游乐场 ===== */
+.mark{background:none;overflow:hidden}.mark img{width:100%;height:100%;display:block;object-fit:cover}
 .heading{align-items:flex-end;flex-wrap:wrap}
 .heading h1{margin-bottom:2px}
 .homeStats{display:flex;gap:8px;flex-wrap:wrap}
