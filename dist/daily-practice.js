@@ -323,5 +323,5 @@ window.createDailyPractice = function createDailyPractice({
     }
   }
 
-  return {action, entry, leave:()=>{round=null}, record, recordQuiz, submit, view};
+  return {action, entry, dueCount:()=>dueItems().length, leave:()=>{round=null}, record, recordQuiz, submit, view};
 };
