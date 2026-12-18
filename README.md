@@ -40,6 +40,7 @@
 | [**每日挑战**](https://lukadoncic-magic.github.io/soundsprout-english/daily/) | 听音找物、听懂整句。每天轮换三题，可以保存成绩卡、邀请朋友做同一组。 |
 | [**两步救小羊**](https://lukadoncic-magic.github.io/soundsprout-english/index.html#sound-match/puzzles) | 先听清目标，再用两步交换棋子，解开可以分享的三消残局。 |
 | [**一分钟英语游戏**](https://lukadoncic-magic.github.io/soundsprout-english/index.html#arcade) | 跟着音频敲重音、用英语化解误会，或听音出价拍齐采购清单。 |
+| [**英语动作岛**](https://lukadoncic-magic.github.io/soundsprout-english/index.html#action-island) | 指挥小羊走迷宫、听线索猜物、玩单词接龙、复现听力顺序、排英语指令改变房间，或走进互动故事。好友每日挑战使用分享链接同步题组；自制关卡可保存并分享。答错的单词会加入今日复练。 |
 | [**给短剧配音**](https://lukadoncic-magic.github.io/soundsprout-english/index.html#short-drama) | 在《拿错雨伞》或《火车换站台》中选角色，录下自己的台词，回听整段对话。 |
 | [**职场英语闯关**](https://lukadoncic-magic.github.io/soundsprout-english/index.html#office-english) | Boss 说每件事都急，你用 **Which one should I do first?** 问清优先级，通关后解锁下一关。 |
 
