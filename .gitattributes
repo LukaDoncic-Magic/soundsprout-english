@@ -1,1 +1,7 @@
 android/gradlew.bat text eol=crlf
+
+# GitHub Linguist 默认把 dist/ 当成第三方产物，导致仓库被识别为 Rust 项目
+dist/** linguist-vendored=false
+dist/** linguist-generated=false
+src-tauri/Cargo.lock linguist-generated=true
+android/** linguist-vendored=true

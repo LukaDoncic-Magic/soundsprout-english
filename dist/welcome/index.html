@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#184c38">
+  <meta name="description" content="声芽英语（SoundSprout）：给中文零基础学习者的免费开源美式英语启蒙。23 节音标到对话课程 + 22 种英语小游戏，免注册、无广告、完全离线可用。">
+  <meta property="og:title" content="声芽英语 · 零基础也能玩着学的免费开源英语启蒙">
+  <meta property="og:description" content="看着小羊和小船记住第一个美式音标，用 22 种小游戏一路练到点单、问路和职场开口。免注册、真离线、MIT 开源。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lukadoncic-magic.github.io/soundsprout-english/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://lukadoncic-magic.github.io/soundsprout-english/welcome/">
+  <link rel="stylesheet" href="welcome.css">
+  <script src="welcome.js" defer></script>
+  <title>声芽英语 SoundSprout · 从第一个音标，到第一次用英语接话</title>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="./" aria-label="声芽英语主页">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42"><path d="M10 25c-6-5-4-15 5-18 9-3 19 1 21 10 2 10-8 17-19 14l-7 4z" fill="#d8ecac"/><path d="M15 22v-4m5 8V14m5 10v-7m5 3v-2" stroke="#1b5039" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </span>
+        <span>声芽英语 <em>SoundSprout</em></span>
+      </a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#why">为什么有效</a>
+        <a href="#path">4 步路线</a>
+        <a href="#games">22 种玩法</a>
+        <a href="#download">全平台下载</a>
+      </nav>
+      <div class="bar-actions">
+        <a class="btn-ghost" href="https://github.com/LukaDoncic-Magic/soundsprout-english" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+        <a class="btn-primary" href="../index.html#home">免费开练 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="pill-badge">🌱 免费开源 · 免注册 · 真离线 · 零基础美式英语</div>
+          <h1>零基础学英语，<br>先从听懂<em>第一只羊</em>开始</h1>
+          <p class="lead">
+            不用硬背 48 个抽象音标，也不用先填手机号。看着生活画面、跟着做嘴型、玩 1 分钟小游戏——从听清 <code>sheep</code> 和 <code>ship</code>，一路练到点咖啡、问路、给短剧配音和职场接话。
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary lg" href="../index.html#home">▶ 立刻免费开练</a>
+            <a class="btn-amber lg" href="../challenge/index.html">🎮 60 秒听辨试玩</a>
+            <a class="btn-outline lg" href="https://github.com/LukaDoncic-Magic/soundsprout-english" target="_blank" rel="noopener noreferrer">⭐ 去 GitHub 点 Star</a>
+          </div>
+          <dl class="metrics" aria-label="课程与玩法规模">
+            <div><dt>完整课程</dt><dd><strong>23</strong> 节</dd></div>
+            <div><dt>美式基础音标</dt><dd><strong>41</strong> 个</dd></div>
+            <div><dt>互动小游戏</dt><dd><strong>22</strong> 种</dd></div>
+            <div><dt>全平台支持</dt><dd><strong>Web / Win / Mac / Android</strong></dd></div>
+          </dl>
+        </div>
+
+        <!-- 现场 10 秒可玩试听卡 -->
+        <aside class="demo-card" aria-labelledby="demo-title">
+          <div class="demo-art">
+            <img src="../art/harbor.jpg" width="1100" height="733" alt="戴船长帽的小羊站在橘红色渡船上">
+            <span class="demo-ribbon">🎧 10 秒现场试听</span>
+          </div>
+          <div class="demo-body">
+            <h2 id="demo-title">你听得出「绵羊」和「小船」的区别吗？</h2>
+            <p class="demo-sub">先分别点一下听发音，再点下方盲听测试考考自己：</p>
+            <div class="pair-grid">
+              <button class="sound-btn" type="button" data-play="sheep" aria-pressed="false">
+                <span class="sound-emoji" aria-hidden="true">🐑</span>
+                <span class="sound-word">
+                  <strong lang="en">sheep</strong>
+                  <span>/i/ · 绵羊</span>
+                  <em>微笑拉长</em>
+                </span>
+                <span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>
+              </button>
+              <button class="sound-btn" type="button" data-play="ship" aria-pressed="false">
+                <span class="sound-emoji" aria-hidden="true">🚢</span>
+                <span class="sound-word">
+                  <strong lang="en">ship</strong>
+                  <span>/ɪ/ · 小船</span>
+                  <em>放松短促</em>
+                </span>
+                <span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>
+              </button>
+            </div>
+
+            <div class="quiz-box">
+              <div class="quiz-head">
+                <button class="btn-quiz" type="button" id="quiz-play">🔊 随机播一个，考考我</button>
+                <a class="text-more" href="../challenge/index.html">完整 60 秒关卡 →</a>
+              </div>
+              <div class="quiz-choices" id="quiz-choices" hidden>
+                <button class="choice-btn" type="button" data-guess="sheep">🐑 刚才听见的是 sheep（绵羊）</button>
+                <button class="choice-btn" type="button" data-guess="ship">🚢 刚才听见的是 ship（小船）</button>
+              </div>
+              <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+          <audio id="demo-audio" preload="none"></audio>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pain points vs SoundSprout -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">WHY SOUNDSPROUT</span>
+          <h2>为什么零基础学英语，总坚持不到第三天？</h2>
+          <p>市面上的英语软件大多是为“已经有基础、准备考四六级”的人设计的。声芽专门给完全没接触过英语、或者早就还给老师的人做减法。</p>
+        </div>
+        <div class="why-grid">
+          <article class="why-card">
+            <span class="why-icon" aria-hidden="true">🐑</span>
+            <h3>画面 + 嘴型，不背抽象音标</h3>
+            <p class="old">传统做法：上来甩一张 48 个音标表，看得头皮发麻。</p>
+            <p class="new">声芽做法：看见小羊就微笑拉长 <code>/i/</code>，看见小船就放松嘴角 <code>/ɪ/</code>，85 张生活联想卡一看就忘不掉。</p>
+          </article>
+          <article class="why-card">
+            <span class="why-icon" aria-hidden="true">🔓</span>
+            <h3>点开就练，没有登录墙和氪金套路</h3>
+            <p class="old">传统做法：先绑手机号、填问卷、弹出 298 元年卡。</p>
+            <p class="new">声芽做法：打开网页或安装包直接学第一课。无广告、无弹窗、MIT 协议完全开源免费。</p>
+          </article>
+          <article class="why-card">
+            <span class="why-icon" aria-hidden="true">🎭</span>
+            <h3>22 种情景游戏，玩着就把嘴张开了</h3>
+            <p class="old">传统做法：对着单词列表机械点“认识 / 不认识”。</p>
+            <p class="new">声芽做法：在咖啡店听单配饮品、给雨天短剧配音、用英语回怼每件事都说急的 Boss，每局只要 1～4 分钟。</p>
+          </article>
+          <article class="why-card">
+            <span class="why-icon" aria-hidden="true">💾</span>
+            <h3>内置全部音频与插图，断网也能练</h3>
+            <p class="old">传统做法：进地铁就转圈加载，语音录音全上传服务器。</p>
+            <p class="new">声芽做法：示范音频、手绘插图与间隔复习算法全部内置本地，数据只保存在你自己的设备里。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-stage Learning Path -->
+    <section class="section tinted" id="path">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">LEARNING PATH · 23 LESSONS</span>
+          <h2>从 0 到开口接话，只有 4 个清晰阶段</h2>
+          <p>按顺序学最稳妥，也可以直接点进你最想练的那一阶段。答错的词和句子会自动收入「今日复练」。</p>
+        </div>
+        <ol class="path-grid">
+          <li class="path-card c-sound">
+            <a href="../index.html#route/sound">
+              <div class="path-top"><span class="path-num">01</span><span class="path-tag">11 节课 · 41 个音标</span></div>
+              <h3>音标启蒙</h3>
+              <p>用画面、口形和对比听辨掌握所有美式基础音标，彻底告别“中文谐音标英语”。</p>
+              <span class="path-go">去学音标 →</span>
+            </a>
+          </li>
+          <li class="path-card c-words">
+            <a href="../index.html#route/words">
+              <div class="path-top"><span class="path-num">02</span><span class="path-tag">4 节课 · 画面记词</span></div>
+              <h3>生活词汇</h3>
+              <p>把高频生活词放进看得见的房间、咖啡馆和街道里，先联想，再遮住答案亲手拼一次。</p>
+              <span class="path-go">去学词汇 →</span>
+            </a>
+          </li>
+          <li class="path-card c-lines">
+            <a href="../index.html#route/lines">
+              <div class="path-top"><span class="path-num">03</span><span class="path-tag">4 节课 · 句型换词</span></div>
+              <h3>开口短句</h3>
+              <p>用同一个万能句型替换不同词，配跟读录音和本机回放，从蹦单词走到看图说整句。</p>
+              <span class="path-go">去练短句 →</span>
+            </a>
+          </li>
+          <li class="path-card c-talk">
+            <a href="../index.html#route/talk">
+              <div class="path-top"><span class="path-num">04</span><span class="path-tag">4 节课 + AI 陪练</span></div>
+              <h3>情景对话</h3>
+              <p>听懂对方问什么再接一句：见面打招呼、点单、问路、约朋友，还能接自己的 AI 自由聊三轮。</p>
+              <span class="path-go">去练对话 →</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 22 Games Bento Showcase -->
+    <section class="section" id="games">
+      <div class="wrap">
+        <div class="sec-head row-head">
+          <div>
+            <span class="eyebrow">PLAYGROUND · 22 MODES</span>
+            <h2>不想上课？挑一个英语小游戏玩两分钟</h2>
+            <p>所有玩法都内置示范音频，点击任意卡片就能立刻在浏览器里开玩。</p>
+          </div>
+          <a class="btn-outline" href="../index.html#playground">逛全部 22 种玩法 →</a>
+        </div>
+
+        <div class="bento">
+          <a class="bento-card span-2" href="../index.html#town">
+            <img src="../art/town-neighborhood.webp" alt="声芽小镇水彩插画" loading="lazy">
+            <div class="bento-copy">
+              <span class="tag">沉浸探索</span>
+              <h3>声芽小镇</h3>
+              <p>逛集市、咖啡店和车站，听居民英语留言跑腿送货，和朋友挑战当天词卡。</p>
+            </div>
+          </a>
+          <a class="bento-card" href="../index.html#office-english">
+            <img src="../art/office-english.webp" alt="职场英语闯关插画" loading="lazy">
+            <div class="bento-copy">
+              <span class="tag">人气必玩</span>
+              <h3>职场英语闯关</h3>
+              <p>Boss 每件事都说急？用 <code>Which one should I do first?</code> 稳稳接招。</p>
+            </div>
+          </a>
+          <a class="bento-card" href="../index.html#short-drama">
+            <img src="../art/drama-umbrella.webp" alt="给短剧配音雨伞插画" loading="lazy">
+            <div class="bento-copy">
+              <span class="tag">开口演</span>
+              <h3>给短剧配音</h3>
+              <p>在《拿错雨伞》《火车换站台》里选角色，录下你的声音回听整段剧。</p>
+            </div>
+          </a>
+          <a class="bento-card" href="../index.html#seek-room">
+            <img src="../art/seek-room.webp" alt="英语寻物闯关卧室插画" loading="lazy">
+            <div class="bento-copy">
+              <span class="tag">听音寻宝</span>
+              <h3>英语寻物闯关</h3>
+              <p>听懂方位英文线索，找出房间里藏起来的小物件。</p>
+            </div>
+          </a>
+          <a class="bento-card" href="../index.html#shop-orders">
+            <img src="../art/cafe-menu.webp" alt="小店接单咖啡插画" loading="lazy">
+            <div class="bento-copy">
+              <span class="tag">实战点单</span>
+              <h3>小店接单</h3>
+              <p>听懂顾客点单，配齐饮品再用英语确认堂食或外带。</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="mini-strip" aria-label="更多热门玩法">
+          <a href="../daily/index.html"><span>📅</span> <strong>每日三题挑战</strong> <small>每天轮换三题，发给朋友做同一组</small></a>
+          <a href="../index.html#action-island"><span>🏝️</span> <strong>英语动作岛</strong> <small>走迷宫、单词接龙、互动故事和自制关卡</small></a>
+          <a href="../index.html#sound-match/puzzles"><span>🐑</span> <strong>两步救小羊</strong> <small>听懂英文目标，两步解开三消残局</small></a>
+          <a href="../index.html#challenges"><span>🕰️</span> <strong>挑战工坊</strong> <small>听音拨钟、找零钱、读菜单等 20 个小挑战</small></a>
+          <a href="../index.html#studio"><span>🎬</span> <strong>学习工作室</strong> <small>用自己的照片做关卡，导入短片字幕逐句练</small></a>
+          <a href="../index.html#ai"><span>🤖</span> <strong>AI 情景陪练</strong> <small>支持 DeepSeek / Kimi / 通义 / OpenAI / 自定义网关</small></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Platforms -->
+    <section class="section tinted" id="download">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">EVERYWHERE · OFFLINE FIRST</span>
+          <h2>浏览器打开就能玩，也能装进电脑和手机</h2>
+          <p>纯原生 HTML / CSS / JS 打造，桌面端基于 Tauri 轻巧省内存，Android 端基于 Capacitor，所有安装包均由 GitHub Actions 自动公开构建。</p>
+        </div>
+        <div class="dl-grid">
+          <a class="dl-card featured" href="../index.html#home">
+            <span class="dl-icon" aria-hidden="true">🌐</span>
+            <strong>网页直接开练</strong>
+            <small>免安装、手机电脑都能用，支持离线缓存和麦克风跟读。</small>
+            <span class="dl-cta">打开网页版 →</span>
+          </a>
+          <a class="dl-card" href="https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest" target="_blank" rel="noopener noreferrer">
+            <span class="dl-icon" aria-hidden="true">🍎</span>
+            <strong>macOS 桌面版</strong>
+            <small>提供 Apple 芯片 (arm64) 与 Intel (x64) <code>.dmg</code> 安装包。</small>
+            <span class="dl-cta">下载 .dmg →</span>
+          </a>
+          <a class="dl-card" href="https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest" target="_blank" rel="noopener noreferrer">
+            <span class="dl-icon" aria-hidden="true">🪟</span>
+            <strong>Windows 桌面版</strong>
+            <small>提供 x64 与 ARM64 <code>.exe</code> 安装程序，内置全部音频。</small>
+            <span class="dl-cta">下载 .exe →</span>
+          </a>
+          <a class="dl-card" href="https://github.com/LukaDoncic-Magic/soundsprout-english/releases/latest" target="_blank" rel="noopener noreferrer">
+            <span class="dl-icon" aria-hidden="true">🤖</span>
+            <strong>Android 安装包</strong>
+            <small>支持 Android 7.0 及以上，装好就能在地铁上完全离线练。</small>
+            <span class="dl-cta">下载 .apk →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Star CTA -->
+    <section class="section">
+      <div class="wrap">
+        <div class="final-banner">
+          <div class="final-copy">
+            <h2>准备好听懂你的第一句英语了吗？</h2>
+            <p>如果声芽帮你分清了一个音标、开口说出了一句话，或者你希望更多零基础朋友看到这个免费开源项目，欢迎去 GitHub 给仓库点一颗 Star ⭐</p>
+            <div class="cta-row">
+              <a class="btn-amber lg" href="../index.html#lesson/p1">▶ 开始第 1 课《一只羊，一艘船》</a>
+              <a class="btn-light lg" href="https://github.com/LukaDoncic-Magic/soundsprout-english" target="_blank" rel="noopener noreferrer">⭐ 给项目点 Star</a>
+            </div>
+          </div>
+          <img class="final-art" src="../art/harbor.jpg" alt="戴船长帽的小羊站在船上" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>声芽英语 <em>SoundSprout</em> · MIT 开源许可证</span>
+      <div class="footer-links">
+        <a href="../index.html#home">打开学习工作台</a>
+        <a href="../challenge/index.html">60 秒试玩</a>
+        <a href="../daily/index.html">每日挑战</a>
+        <a href="../licenses/notices.txt">素材授权说明</a>
+        <a href="https://github.com/LukaDoncic-Magic/soundsprout-english" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
