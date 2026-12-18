@@ -13,6 +13,7 @@ https://github.com/cuixueshe/earthworm
 素材许可
 
 「一分钟英语游戏」的节奏示范和误会剧场台词使用 Piper en_US-ljspeech-medium 合成，声音来源见 https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium 。
+「声芽中文（Learn Chinese）」的声调、汉字、对话、诗词与文化示范音频使用 Piper zh_CN-huayan-medium 合成，声音来源见 https://huggingface.co/rhasspy/piper-voices/tree/main/zh/zh_CN/huayan/medium 。
 
 
 OpenMoji.txt
