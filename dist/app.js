@@ -31,6 +31,7 @@ function parts(){return location.hash.slice(1).split('/')}
 function readyLesson(){if(byId[state.last]&&!state.done.includes(state.last))return byId[state.last];return lessons.find(l=>!state.done.includes(l.id))||lessons[0]}
 function fmtIdx(n){return String(n).padStart(2,'0')}
 const navs=[['home','layout-dashboard','首页'],['route','route','学习路线'],['playground','gamepad-2','游乐场'],['cards','layers-3','联想卡片'],['talk','messages-square','情景对话']];
+const zhNavs=[['zh','layout-dashboard','Overview'],['zh/tones','audio-lines','4 Tones'],['zh/hanzi','book-open','Hanzi'],['zh/scenes','messages-square','Dialogues'],['zh/culture','layers-3','Culture']];
 const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function markActive(){if(!Array.isArray(state.days))state.days=[];const k=dayKey();if(!state.days.includes(k)){state.days.push(k);state.days=state.days.slice(-400);save()}}
 function streak(){const set=new Set(state.days||[]);const d=new Date();if(!set.has(dayKey(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -161,7 +162,25 @@ function progress(){
 }
 function sources(){openDialog('开源项目与素材','<div class="source"><strong>Qwerty Learner · 约 2.4 万星</strong><p>借鉴发音、音标提示和默写练习，用画面与声音引导英文拼写。</p><a href="https://github.com/RealKai42/qwerty-learner" target="_blank" rel="noreferrer">查看 GitHub 项目</a></div><div class="source"><strong>Enjoy · 所在仓库约 4.0 万星</strong><p>借鉴逐句听读与录音对比，用自己的声音练习对话。星数核对于 2026 年 12 月 1 日。</p><a href="https://github.com/ZuodaoTech/everyone-can-use-english" target="_blank" rel="noreferrer">查看 GitHub 项目</a></div><div class="source"><strong>课程、词典与音频</strong><p>中文联想和情景为本应用编写。美式例词参考 CMUdict，例词与课句使用 Piper 合成。音标示范包含真人录音和合成音频，部分辅音带有辅助元音。</p><a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noreferrer">CMUdict</a> · <a href="https://github.com/NewDanishPhonetics/IPA-sound-files" target="_blank" rel="noreferrer">IPA 音频</a> · <a href="https://github.com/OHF-Voice/piper1-gpl" target="_blank" rel="noreferrer">Piper</a></div><div class="source"><strong>插画与图标</strong><p>首课场景和咖啡店饮品图由 ImageGen 生成。记忆图示来自 OpenMoji（CC BY-SA 4.0），界面图标来自 Lucide（ISC / MIT）。</p><a href="https://openmoji.org/" target="_blank" rel="noreferrer">OpenMoji</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">图示许可</a> · <a href="https://lucide.dev/license" target="_blank" rel="noreferrer">Lucide 许可</a></div>'+ (window.LICENSE_TEXT?'<details><summary>素材授权原文</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(window.LICENSE_TEXT)+'</pre></details>':'<a href="licenses/notices.txt" target="_blank">素材授权原文</a>'))}
 function render(top=false){
- const [page,arg,extra]=parts();const l=byId[arg];if(page&&!['home','route','cards','talk','playground'].includes(page))markActive();let active=['daily','word-sprint','play','lab','challenges','town','studio','sound-match','arcade','action-island','playground'].includes(page)?'playground':['picture','listen-reply','seek-room','short-drama','office-english','shop-orders','club','ai'].includes(page)?'talk':page==='lesson'?(l?.stage==='talk'?'talk':'route'):page||'home';
+ const [page,arg,extra]=parts();const l=byId[arg];const isZh=page==='zh';
+ if(!isZh)window.zhHub?.stopAudio();
+ if(page&&!['home','route','cards','talk','playground','zh'].includes(page))markActive();
+ const sw=$('#track-switch'), br=$('.brand'), brTxt=$('.brand > span:last-child');
+ if(sw){sw.href=isZh?'#home':'#zh';sw.textContent=isZh?'🇨🇳 学英语':'🌏 Learn 中文';sw.classList.toggle('is-zh',isZh)}
+ if(br){br.href=isZh?'#zh':'#home'}
+ if(brTxt){brTxt.textContent=isZh?'SoundSprout 中文':'声芽英语'}
+ if(isZh){
+  const cur=arg?'zh/'+arg:'zh';
+  $('#nav').innerHTML=zhNavs.map(([id,ic,name])=>'<a class="'+(cur===id?'active':'')+'" '+(cur===id?'aria-current="page"':'')+' href="#'+id+'">'+icon(ic)+name+'</a>').join('');
+  $('#main-content').innerHTML=window.zhHub.view(arg);
+  window.writingPad.setContext(null);
+  document.title=($('#main h1')?.textContent||'Learn Chinese')+' · SoundSprout';
+  if(top){window.scrollTo(0,0);$('#main').focus({preventScroll:true})}
+  window.zhHub.mount(arg);
+  syncRecorder();
+  return;
+ }
+ let active=['daily','word-sprint','play','lab','challenges','town','studio','sound-match','arcade','action-island','playground'].includes(page)?'playground':['picture','listen-reply','seek-room','short-drama','office-english','shop-orders','club','ai'].includes(page)?'talk':page==='lesson'?(l?.stage==='talk'?'talk':'route'):page||'home';
  if(!navs.some(n=>n[0]===active))active='home';
  $('#nav').innerHTML=navs.map(([id,ic,name])=>'<a class="'+(active===id?'active':'')+'" '+(active===id?'aria-current="page"':'')+' href="#'+id+'">'+icon(ic)+name+'</a>').join('');
  $('#main-content').innerHTML=page==='arcade'?miniGames.view(arg,extra):page==='action-island'?actionIsland.view(arg):page==='sound-match'?soundMatch.view(arg):page==='ai'?aiCoach.view(arg):page==='studio'?studio.view(arg):page==='town'?town.view(arg,extra):page==='club'?speakingClub.view(arg):page==='challenges'?challengeWorkshop.view(arg):page==='lab'?practiceLab.view(arg):page==='play'?practiceGames.view(arg):page==='shop-orders'?shopOrders.view():page==='office-english'?officeEnglish.view():page==='short-drama'?shortDrama.view():page==='word-sprint'?wordSprint.view():page==='seek-room'?seekRoom.view():page==='listen-reply'?listenReply.view():page==='daily'?dailyPractice.view():page==='picture'?pictureSentence.view():page==='lesson'&&l?study(l):page==='route'?route(arg):page==='talk'?route('talk',true):page==='cards'?review(arg||'all'):page==='playground'?playground.view(arg):home();
@@ -173,7 +192,7 @@ function render(top=false){
  syncRecorder()
 }
 let currentAudio=null,mediaStream=null,rec=null,ownUrl='',pendingMic=false,generation=0,recordTimer=0,recordStart=0;
-function silence(){if(currentAudio){currentAudio.pause();currentAudio=null}document.querySelectorAll('.isPlaying').forEach(e=>e.classList.remove('isPlaying'));if(window.speechSynthesis)window.speechSynthesis.cancel()}
+function silence(){if(currentAudio){currentAudio.pause();currentAudio=null}window.zhHub?.stopAudio();document.querySelectorAll('.isPlaying').forEach(e=>e.classList.remove('isPlaying'));if(window.speechSynthesis)window.speechSynthesis.cancel()}
 function cleanupRecording(){generation++;pendingMic=false;clearTimeout(recordTimer);if(rec?.state==='recording')rec.stop();rec=null;mediaStream?.getTracks().forEach(t=>t.stop());mediaStream=null;if(ownUrl)URL.revokeObjectURL(ownUrl);ownUrl=''}
 function syncRecorder(){
  const on=rec?.state==='recording', busy=pendingMic||Boolean(rec);
@@ -391,6 +410,11 @@ document.addEventListener('click',e=>{
  const dubControl=e.target.closest('[data-dub-action]');
  if(dubControl&&!dubControl.disabled&&parts()[0]==='short-drama'){
   shortDrama.action(dubControl);
+  return;
+ }
+ const zhControl=e.target.closest('[data-zh]');
+ if(zhControl&&parts()[0]==='zh'){
+  window.zhHub.handleClick(zhControl,()=>render());
   return;
  }
  const sprintControl=e.target.closest('[data-sprint-action]');
