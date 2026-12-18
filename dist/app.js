@@ -18,6 +18,14 @@ const cards = Object.fromEntries(lessons.flatMap(l => l.cards.map((c,i) => [l.id
 const keyFor = (l,i) => l.id+'_'+i;
 const initialState = () => ({done:[],sessions:{},notes:{},saved:{},last:''});
 const storageKey='soundsprout.zh.v1';
+const themeKey='soundsprout.theme';
+function applyTheme(t){
+ const dark=t==='dark'||(t!=='light'&&window.matchMedia?.('(prefers-color-scheme: dark)').matches);
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ const tb=$('#theme-toggle');if(tb){tb.textContent=dark?'☀️':'🌙';tb.setAttribute('aria-label',dark?'切换浅色模式':'切换深色模式')}
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#0b1120':'#f5f7fb';
+}
+applyTheme(localStorage.getItem(themeKey));
 let state=initialState();
 try {const data=JSON.parse(localStorage.getItem(storageKey));if(data && Array.isArray(data.done) && data.sessions && data.notes && data.saved) state={...state,...data}}catch{}
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{toast('浏览器无法保存进度，本次仍可继续学习。')}}
@@ -448,6 +456,7 @@ document.addEventListener('click',e=>{
  case 'stage':navigate('route/'+d.stage);break;
  case 'preview':previewIdx=(previewIdx+1)%3;silence();render();break;
  case 'progress':progress();break;
+ case 'theme':{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(themeKey,next)}catch{}applyTheme(next);break}
  case 'sources':sources();break;
  case 'close':$('#modal').close();break;
  case 'audio':speakingClub.interruptPlayback();play(d.src,b,d.word,Number(d.rate)||1);break;
