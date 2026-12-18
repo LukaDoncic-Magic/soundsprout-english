@@ -13,12 +13,13 @@
       {
         "label": "main",
         "create": false,
-        "title": "声芽英语",
-        "width": 1200,
-        "height": 850,
-        "minWidth": 360,
-        "minHeight": 500,
-        "backgroundColor": "#fafbf7",
+        "title": "声芽 · SoundSprout",
+        "width": 1280,
+        "height": 860,
+        "minWidth": 390,
+        "minHeight": 600,
+        "center": true,
+        "backgroundColor": "#f5f7fb",
         "useHttpsScheme": true,
         "dragDropEnabled": false
       }

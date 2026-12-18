@@ -22,7 +22,7 @@ const themeKey='soundsprout.theme';
 function applyTheme(t){
  const dark=t==='dark'||(t!=='light'&&window.matchMedia?.('(prefers-color-scheme: dark)').matches);
  document.documentElement.dataset.theme=dark?'dark':'light';
- const tb=$('#theme-toggle');if(tb){tb.textContent=dark?'☀️':'🌙';tb.setAttribute('aria-label',dark?'切换浅色模式':'切换深色模式')}
+ const tb=$('#theme-toggle');if(tb){tb.innerHTML=icon(dark?'sun':'moon');tb.setAttribute('aria-label',dark?'切换浅色模式':'切换深色模式')}
  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#0b1120':'#f5f7fb';
 }
 applyTheme(localStorage.getItem(themeKey));
@@ -168,6 +168,13 @@ function openDialog(title,body){$('#dialogTitle').textContent=title;$('#dialogBo
 function progress(){
  openDialog('我的学习进度','<div class="stats"><div><b class="count">'+state.done.length+' / '+lessons.length+'</b><small>已完成课数</small></div><div><b class="count">'+Object.keys(state.saved).length+'</b><small>复习卡片</small></div></div><div class="progressList">'+Object.entries(stages).map(([k,s])=>{const ls=lessons.filter(l=>l.stage===k);return '<div class="spread"><b>'+s.name+'</b><span>'+ls.filter(l=>state.done.includes(l.id)).length+' / '+ls.length+' 课</span></div>'}).join('')+'</div><p class="footnote">进度和个人联想保存在当前浏览器。跟读录音仅供当次回放。</p>')
 }
+function shortcutsHelp(){
+ const isZh=parts()[0]==='zh';
+ const rows=isZh
+  ?[['1 – 5','Switch sidebar tabs (Overview → Culture)'],['D','Toggle Dark / Light mode'],['L','Switch Learn Chinese ⇄ Learn English'],['?','Show this keyboard shortcuts guide'],['Esc','Close dialog']]
+  :[['1 – 5','切换左侧主导航（首页 → 情景对话）'],['Space / R','播放或重听当前卡片示范音频'],['← / →','课内上一步 / 下一步，或切换复习卡片'],['D','一键切换深色 / 浅色模式'],['L','一键切换 学英语 ⇄ Learn 中文'],['?','打开快捷键说明'],['Esc','关闭当前弹窗']];
+ openDialog(isZh?'Keyboard Shortcuts':'键盘快捷键','<div class="kbdList">'+rows.map(([k,d])=>'<div class="kbdRow"><kbd>'+k+'</kbd><span>'+d+'</span></div>').join('')+'</div>')
+}
 function sources(){openDialog('开源项目与素材','<div class="source"><strong>Qwerty Learner · 约 2.4 万星</strong><p>借鉴发音、音标提示和默写练习，用画面与声音引导英文拼写。</p><a href="https://github.com/RealKai42/qwerty-learner" target="_blank" rel="noreferrer">查看 GitHub 项目</a></div><div class="source"><strong>Enjoy · 所在仓库约 4.0 万星</strong><p>借鉴逐句听读与录音对比，用自己的声音练习对话。星数核对于 2026 年 12 月 1 日。</p><a href="https://github.com/ZuodaoTech/everyone-can-use-english" target="_blank" rel="noreferrer">查看 GitHub 项目</a></div><div class="source"><strong>课程、词典与音频</strong><p>中文联想和情景为本应用编写。美式例词参考 CMUdict，例词与课句使用 Piper 合成。音标示范包含真人录音和合成音频，部分辅音带有辅助元音。</p><a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noreferrer">CMUdict</a> · <a href="https://github.com/NewDanishPhonetics/IPA-sound-files" target="_blank" rel="noreferrer">IPA 音频</a> · <a href="https://github.com/OHF-Voice/piper1-gpl" target="_blank" rel="noreferrer">Piper</a></div><div class="source"><strong>插画与图标</strong><p>首课场景和咖啡店饮品图由 ImageGen 生成。记忆图示来自 OpenMoji（CC BY-SA 4.0），界面图标来自 Lucide（ISC / MIT）。</p><a href="https://openmoji.org/" target="_blank" rel="noreferrer">OpenMoji</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">图示许可</a> · <a href="https://lucide.dev/license" target="_blank" rel="noreferrer">Lucide 许可</a></div>'+ (window.LICENSE_TEXT?'<details><summary>素材授权原文</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(window.LICENSE_TEXT)+'</pre></details>':'<a href="licenses/notices.txt" target="_blank">素材授权原文</a>'))}
 function render(top=false){
  const [page,arg,extra]=parts();const l=byId[arg];const isZh=page==='zh';
@@ -179,7 +186,7 @@ function render(top=false){
  if(brTxt){brTxt.textContent=isZh?'SoundSprout 中文':'声芽英语'}
  if(isZh){
   const cur=arg?'zh/'+arg:'zh';
-  $('#nav').innerHTML=zhNavs.map(([id,ic,name])=>'<a class="'+(cur===id?'active':'')+'" '+(cur===id?'aria-current="page"':'')+' href="#'+id+'">'+icon(ic)+name+'</a>').join('');
+  $('#nav').innerHTML=zhNavs.map(([id,ic,name],i)=>'<a class="'+(cur===id?'active':'')+'" '+(cur===id?'aria-current="page"':'')+' href="#'+id+'">'+icon(ic)+'<span class="navLabel">'+name+'</span><kbd class="navKey">'+(i+1)+'</kbd></a>').join('');
   $('#main-content').innerHTML=window.zhHub.view(arg);
   window.writingPad.setContext(null);
   document.title=($('#main h1')?.textContent||'Learn Chinese')+' · SoundSprout';
@@ -190,7 +197,7 @@ function render(top=false){
  }
  let active=['daily','word-sprint','play','lab','challenges','town','studio','sound-match','arcade','action-island','playground'].includes(page)?'playground':['picture','listen-reply','seek-room','short-drama','office-english','shop-orders','club','ai'].includes(page)?'talk':page==='lesson'?(l?.stage==='talk'?'talk':'route'):page||'home';
  if(!navs.some(n=>n[0]===active))active='home';
- $('#nav').innerHTML=navs.map(([id,ic,name])=>'<a class="'+(active===id?'active':'')+'" '+(active===id?'aria-current="page"':'')+' href="#'+id+'">'+icon(ic)+name+'</a>').join('');
+ $('#nav').innerHTML=navs.map(([id,ic,name],i)=>'<a class="'+(active===id?'active':'')+'" '+(active===id?'aria-current="page"':'')+' href="#'+id+'">'+icon(ic)+'<span class="navLabel">'+name+'</span><kbd class="navKey">'+(i+1)+'</kbd></a>').join('');
  $('#main-content').innerHTML=page==='arcade'?miniGames.view(arg,extra):page==='action-island'?actionIsland.view(arg):page==='sound-match'?soundMatch.view(arg):page==='ai'?aiCoach.view(arg):page==='studio'?studio.view(arg):page==='town'?town.view(arg,extra):page==='club'?speakingClub.view(arg):page==='challenges'?challengeWorkshop.view(arg):page==='lab'?practiceLab.view(arg):page==='play'?practiceGames.view(arg):page==='shop-orders'?shopOrders.view():page==='office-english'?officeEnglish.view():page==='short-drama'?shortDrama.view():page==='word-sprint'?wordSprint.view():page==='seek-room'?seekRoom.view():page==='listen-reply'?listenReply.view():page==='daily'?dailyPractice.view():page==='picture'?pictureSentence.view():page==='lesson'&&l?study(l):page==='route'?route(arg):page==='talk'?route('talk',true):page==='cards'?review(arg||'all'):page==='playground'?playground.view(arg):home();
  window.writingPad.setContext(page==='picture'?pictureSentence.writingContext():writingExercise(page,l));
  document.title=($('#main h1')?.textContent||'学习工作台')+' · 声芽英语';
@@ -456,6 +463,7 @@ document.addEventListener('click',e=>{
  case 'stage':navigate('route/'+d.stage);break;
  case 'preview':previewIdx=(previewIdx+1)%3;silence();render();break;
  case 'progress':progress();break;
+ case 'shortcuts':shortcutsHelp();break;
  case 'theme':{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(themeKey,next)}catch{}applyTheme(next);break}
  case 'sources':sources();break;
  case 'close':$('#modal').close();break;
@@ -523,6 +531,35 @@ document.addEventListener('pointerup',soundMatch.pointerEnd);
 document.addEventListener('pointercancel',soundMatch.pointerEnd);
 document.addEventListener('keydown',soundMatch.key);
 document.addEventListener('keydown',miniGames.key);
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return;
+ const tag=e.target?.tagName;
+ if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||e.target?.isContentEditable)return;
+ if($('#modal')?.open)return;
+ const [page]=parts();
+ const k=e.key;
+ if(k==='?'||(k==='/'&&e.shiftKey)){e.preventDefault();shortcutsHelp();return}
+ if(k==='d'||k==='D'){e.preventDefault();$('#theme-toggle')?.click();return}
+ if(k==='l'||k==='L'){e.preventDefault();navigate(page==='zh'?'home':'zh');return}
+ if(/^[1-5]$/.test(k)&&!['sound-match','arcade','action-island'].includes(page)){
+  const list=page==='zh'?zhNavs:navs;
+  const target=list[Number(k)-1]?.[0];
+  if(target){e.preventDefault();navigate(target)}
+  return;
+ }
+ if(page==='lesson'||page==='cards'){
+  if((k===' '||k==='r'||k==='R')&&tag!=='BUTTON'&&tag!=='A'){
+   const ab=$('#main-content [data-action="audio"]');
+   if(ab){e.preventDefault();ab.click()}
+  }else if(k==='ArrowRight'){
+   const nx=$('#main-content .lessonFoot [data-action="next"]:not(:disabled), #main-content [data-action="reviewNext"]');
+   if(nx){e.preventDefault();nx.click()}
+  }else if(k==='ArrowLeft'){
+   const pv=$('#main-content .lessonFoot [data-action="prev"], #main-content [data-action="reviewPrev"]');
+   if(pv){e.preventDefault();pv.click()}
+  }
+ }
+});
 window.addEventListener('hashchange',()=>{miniGames.leave();actionIsland.leave();aiCoach.leave(parts()[0]==='ai');studio.leave();town.leave();speakingClub.leave();challengeWorkshop.leave();practiceLab.leave();practiceGames.leave();soundMatch.leave();shopOrders.leave();officeEnglish.leave();shortDrama.leave();wordSprint.leave();silence();cleanupRecording();resetInteractions();pictureSentence.leave();listenReply.leave();dailyPractice.leave();reviewIdx=0;render(true)});
 window.addEventListener('pagehide',()=>{aiCoach.leave();studio.leave();town.leave();speakingClub.leave();challengeWorkshop.leave();practiceLab.leave();practiceGames.leave();shopOrders.leave();officeEnglish.leave();shortDrama.leave();silence();cleanupRecording()});
 window.addEventListener('pageshow',e=>{if(e.persisted&&['short-drama','office-english','shop-orders','play','lab','challenges','club','town','studio','ai'].includes(parts()[0]))render(true)});

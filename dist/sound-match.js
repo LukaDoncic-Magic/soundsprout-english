@@ -411,7 +411,7 @@ window.createSoundMatch = function createSoundMatch({escape, icon, object, audio
   }
 
   function key(event) {
-    const current = event.target.closest('[data-match-action="tile"]');
+    const current = event.target?.closest?.('[data-match-action="tile"]');
     if (!current || !arrows[event.key] || run?.phase !== 'board' || run.busy) return;
     event.preventDefault();
     const index = boardRules.neighbor(Number(current.dataset.index), ...arrows[event.key]);
