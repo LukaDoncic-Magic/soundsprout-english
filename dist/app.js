@@ -288,7 +288,7 @@ function gradeReview(remembered){
 }
 function clearPracticeMedia(){silence();cleanupRecording()}
 const miniGames=window.createMiniGames({escape:esc,object,icon,audioButton,play,recorder,render,stopAudio:clearPracticeMedia});
-const actionIsland=window.createActionIsland({escape:esc,icon,object,render,speak:speakEnglish,stopAudio:silence,onMiss:word=>{const card=Object.values(cards).find(item=>item.en?.toLowerCase()===String(word).toLowerCase());if(card){dailyPractice.record('card',card.key);return true}return false}});
+const actionIsland=window.createActionIsland({escape:esc,icon,object,render,speak:speakEnglish,stopAudio:silence,onMiss:word=>{const target=String(word).toLowerCase();const card=Object.values(cards).find(item=>{const en=String(item.en||'').toLowerCase().replace(/[^a-z]+/g,' ').trim();return en===target||en.split(' ')[0]===target});if(card){dailyPractice.record('card',card.key);return true}return false}});
 const pictureSentence=window.createPictureSentence({
  escape:esc,audioButton,resource,recorder,writingToggle,render,clearMedia:clearPracticeMedia,notify:toast,
  onMistake:(drink,reason)=>dailyPractice.record('picture',reason,drink)
